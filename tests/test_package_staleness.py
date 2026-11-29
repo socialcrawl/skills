@@ -53,6 +53,14 @@ class PackageStaleness(unittest.TestCase):
     def test_a_broken_package_is_stale(self) -> None:
         self.assertFalse(build_skill.package_is_current(b"not a zip", pack(FILES, 9)))
 
+    def test_entries_are_in_the_same_order_on_every_platform(self) -> None:
+        # Windows paths sort case-insensitively (assets/ before SKILL.md),
+        # Linux paths by codepoint, so the order is fixed on the string.
+        names = list(build_skill.tree_files(build_skill.CANONICAL))
+        self.assertEqual(names, sorted(names))
+        held = build_skill.package_entries(build_skill.PACKAGE.read_bytes())
+        self.assertEqual([e[0] for e in held], [f"socialcrawl/{n}" for n in sorted(names)])
+
     def test_the_built_package_is_current(self) -> None:
         self.assertTrue(
             build_skill.package_is_current(build_skill.PACKAGE.read_bytes(), build_skill.package_bytes())

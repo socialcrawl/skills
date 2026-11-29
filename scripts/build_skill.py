@@ -116,11 +116,14 @@ BANNED_KEY_GUIDANCE = (
 
 
 def tree_files(root: Path) -> dict[str, bytes]:
-    return {
-        path.relative_to(root).as_posix(): path.read_bytes()
-        for path in sorted(root.rglob("*"))
+    # Sorted on the POSIX string: Windows paths compare case-insensitively,
+    # so sorting Path objects packs a different order there than on CI.
+    files = {
+        path.relative_to(root).as_posix(): path
+        for path in root.rglob("*")
         if path.is_file()
     }
+    return {relative: files[relative].read_bytes() for relative in sorted(files)}
 
 
 def package_bytes() -> bytes:
