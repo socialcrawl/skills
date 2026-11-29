@@ -161,7 +161,7 @@ curl -G "https://www.socialcrawl.dev/v1/twitter/community/tweets" \
 
 ## GET /v1/twitter/profile - 1 credit (standard)
 
-Returns public profile information for a Twitter/X user including follower count, following count, tweet count, bio, profile image URL, verification status, account privacy flag, and join date. The banner image is `author.ext.cover_url` and the website from the bio is `author.ext.bio_link`, resolved to its destination rather than the t.co shortener. Every link in the bio text is in `author.ext.links`, in order, each at its destination. `author.url` is the profile permalink; X publishes no total-likes-received figure, so `author.likes_count` is always null. For the same reason `computed.engagement_rate` is null, and `computed.estimated_reach` is null because a profile carries no view count; `/v1/twitter/profile/full` measures both from the account's recent posts (`computed.avg_engagement_rate`, `computed.avg_engagement_rate_by_followers`, `computed.avg_views` and `computed.avg_estimated_reach`).
+Returns public profile information for a Twitter/X user including follower count, following count, tweet count, bio, profile image URL, verification status, account privacy flag, and join date. The banner image is `author.ext.cover_url` and the website from the bio is `author.ext.bio_link`, resolved to its destination rather than the t.co shortener. Every link in the bio text is in `author.ext.links`, in order, each at its destination. `author.url` is the profile permalink; X publishes no total-likes-received figure, so `author.likes_count` is always null. For the same reason `computed.engagement_rate` is null, and `computed.estimated_reach` is null because a profile carries no view count; `/v1/twitter/profile/full` measures both from the account's recent posts (`computed.avg_engagement_rate`, `computed.avg_engagement_rate_by_followers`, `computed.avg_views` and `computed.avg_estimated_reach`). `author.ext.verification_type` and `author.ext.media_count` are filled whichever source answers. `author.ext.affiliates_count` and `author.ext.affiliate_label` come from the main source and are null when some backups answer in its place.
 
 **Use when** you have a handle and want a quick account snapshot before pulling its tweets.
 **Cost** cache 900 s · multi-source (billed once)
@@ -318,7 +318,7 @@ Searches X (Twitter) for tweets matching a keyword or phrase, each result with t
 **Use when** you want to track a topic or brand across X. Operators like from:, quoted phrases, filter:images, and since:/until: work inside query; sort picks latest (default) or top, the cursor pages deeper.
 **Cost** price moves with `label` · cache 120 s · multi-source (billed once)
 **Pricing** 1 credit per page. Relevance against your query (by default, or with relevance=) is free. Adding relevant_to= holds 4 extra credits and refunds down to 1 credit per started 25 rows that were newly judged: rows already judged for the same topic are free, a page where nothing could be judged refunds the whole extra, and a cached page is free. The default labels (sponsored, intent, niche) are free. label=mention, quality, ai_style, ai_written, injection, or label=intent with offer=, holds 4 extra credits and refunds down to 1 credit per started 25 posts that were newly judged: posts already labelled are free, a page where nothing could be judged refunds the whole extra, and a cached page is free. With `max_pages`, `max_items` or `max_credits`, each page walked is billed at this price (a cached page is free), and `max_credits` caps the total. With `seen`, a page's price falls with its share of rows you already received under that id; credits for joined data (`include=`) are never discounted.
-**Paging** cursor · page size not measured · depth unknown · typical 2.8-6.7 s
+**Paging** cursor · ≈20/page (observed once) · depth unknown · price per N items not proven · typical 2.8-6.7 s
 
 **Query params**
 
@@ -635,7 +635,7 @@ Returns the tweets on a Twitter/X account's Media tab: only the tweets carrying 
 
 **Use when** you want to pull an account's visual output without the text-only tweets user/tweets includes; the cursor pages deeper into the media grid.
 **Cost** cache 600 s
-**Paging** cursor · ≈14/page (observed once) · depth unknown · N items ≈ ceil(N/14) x 1 credits · typical 1.8-3.6 s
+**Paging** cursor · ≈18/page (observed once) · depth unknown · N items ≈ ceil(N/18) x 1 credits · typical 1.8-3.6 s
 
 **Query params**
 
@@ -672,7 +672,7 @@ Returns the most recent tweets posted by a Twitter/X user in descending chronolo
 **Use when** you want to read a timeline: pages come newest first, retweets and self-threads included, and you can page deeper by sending pagination.next_cursor back as cursor.
 **Cost** price moves with `label` · cache 600 s · multi-source (billed once)
 **Pricing** 1 credit per page. The default labels (sponsored, intent, niche) are free. label=mention, quality, ai_style, ai_written, injection, or label=intent with offer=, holds 4 extra credits and refunds down to 1 credit per started 25 posts that were newly judged: posts already labelled are free, a page where nothing could be judged refunds the whole extra, and a cached page is free. With `max_pages`, `max_items` or `max_credits`, each page walked is billed at this price (a cached page is free), and `max_credits` caps the total.
-**Paging** cursor · ≈14/page (observed once) · depth unknown · price per N items not proven · typical 2.0-4.6 s
+**Paging** cursor · ≈16/page (observed once) · depth unknown · price per N items not proven · typical 2.0-4.6 s
 
 **Query params**
 

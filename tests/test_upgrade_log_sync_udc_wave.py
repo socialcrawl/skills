@@ -143,11 +143,15 @@ class XArticles(NoteCase):
 
 
 class XCardsAndAuthors(NoteCase):
-    def test_api_318_card_on_every_post_lane(self) -> None:
-        for endpoint in X_POST_LANES:
-            self.assertLedNote(endpoint, "post.ext.card")
-        self.assertNote("twitter/tweet/replies", "comment.ext.card")
-        self.assertNote("twitter/tweet", "broadcast", "site_username", "summary_large_image")
+    def test_api_318_card_is_in_the_generated_schemas(self) -> None:
+        # Batch 2 (ceb7610e2) generates the card shape, so the notes row retired.
+        posts = ref("schemas/PostList.md")
+        for fragment in ("`post.ext.card`", "broadcast", "site_username", "summary_large_image", "`post.ext.card.url`"):
+            with self.subTest(fragment=fragment):
+                self.assertIn(fragment, posts)
+        self.assertIn("`post.ext.card`", ref("schemas/Post.md"))
+        self.assertIn("`comment.ext.card`", ref("schemas/CommentList.md"))
+        self.assertNotIn("post.ext.card", notes())
 
     def test_api_319_author_leaves_on_the_four_lanes_that_carry_them(self) -> None:
         # Scope corrected in the upgrade log 29/11/2026 after the example
@@ -165,13 +169,21 @@ class XCardsAndAuthors(NoteCase):
         self.assertIn("post.ext.author_joined_at", ref("schemas/PostList.md"))
 
     def test_api_320_profile_leaves_are_not_promised_on_a_backup(self) -> None:
+        # Batch 2 generates which source fills each leaf on twitter/profile.
+        self.assertSection(
+            "GET", "twitter/profile",
+            "`author.ext.verification_type` and `author.ext.media_count` are filled whichever source answers",
+            "null when some backups answer",
+        )
+        # The 22/11 "not returned today" lists still name them, and
+        # twitter/profile/about's own text does not say who fills them.
         for endpoint in ("twitter/profile", "twitter/profile/about"):
             self.assertNote(
                 endpoint,
                 "author.ext.verification_type", "author.ext.affiliates_count",
-                "author.ext.affiliate_label", "author.ext.media_count",
-                "null when a backup answers",
+                "author.ext.affiliate_label", "author.ext.media_count", "predate",
             )
+        self.assertNote("twitter/profile/about", "can be null when a backup answers")
 
 
 class SearchWarnings(SkillCase):
@@ -191,17 +203,18 @@ class RedditRows(NoteCase):
             self.assertSection("GET", endpoint, "edited_at")
 
     def test_api_323_post_leaves_on_every_post_lane(self) -> None:
+        # Batch 2 generates the null-not-0 rule and the search lane's empty
+        # leaves (req-5e1J6EIyv9mhVUXo measured them null on 29/11/2026).
+        for endpoint in ("reddit/subreddit", "reddit/post", "reddit/search"):
+            self.assertSection("GET", endpoint, "null otherwise, never 0")
+        self.assertSection("GET", "reddit/search", "Never filled", "`post.ext.locked`", "`post.ext.archived`")
+        self.assertSection("GET", "reddit/post", "`flags.nsfw`")
+        self.assertNotIn("never 0", note("reddit/search"))
+        # Still a note: the subreddit text calls post_type null on most
+        # answers, but every row carried it (req-cAf5dttAVrZnIGku, 24 of 24).
         for endpoint in REDDIT_POST_LANES:
-            self.assertNote(
-                endpoint,
-                "post.ext.post_type", "post.ext.link_domain", "post.ext.locked",
-                "post.ext.archived", "post.ext.award_count", "post.ext.crosspost_count",
-                "post.ext.edited_at", "post.ext.share_count",
-            )
-        self.assertNote("reddit/post", "post.flags.nsfw")
-        # Measured 29/11/2026 (req-5e1J6EIyv9mhVUXo): search rows leave the new
-        # counts null, so the skill must not promise them there.
-        self.assertNote("reddit/search", "null otherwise, never 0", "do not filter search rows on them")
+            self.assertNote(endpoint, "post.ext.post_type", "post.ext.link_domain")
+        self.assertNote("reddit/subreddit", "post.ext.award_count", "post.ext.share_count", "out of date")
 
     def test_api_324_titled_empty_thread_is_retried_not_cached(self) -> None:
         for endpoint in ("reddit/post", "reddit/post/comments"):
@@ -236,10 +249,12 @@ class YouTubeRows(NoteCase):
             with self.subTest(fragment=fragment):
                 self.assertIn(fragment, s)
         self.assertNotIn("backup_queued", s)
-        self.assertNote(
-            "youtube/channel/about",
-            "`about` or `button`", "null when it was not checked", "never as queued",
-        )
+        # Batch 2 generates what the two email leaves mean.
+        authors = ref("schemas/Author.md")
+        self.assertIn("`button` is the address behind its View email address button", authors)
+        self.assertIn("null when it was not checked on this call", authors)
+        self.assertNotIn("`about` or `button`", note("youtube/channel/about"))
+        self.assertNote("youtube/channel/about", "never as queued")
 
 
 class FacebookRows(NoteCase):
@@ -248,7 +263,9 @@ class FacebookRows(NoteCase):
             self.assertNote(endpoint, "fb.com", "/pages/", "/pg/", "http://")
 
     def test_api_331_profile_posts_shares(self) -> None:
-        self.assertNote("facebook/profile/posts", "post.engagement.shares")
+        # Batch 2 generates it, so the notes row retired.
+        self.assertSection("GET", "facebook/profile/posts", "its share count on `post.engagement.shares`")
+        self.assertNotIn("post.engagement.shares", note("facebook/profile/posts"))
 
     def test_api_332_comments_from_any_post_link(self) -> None:
         self.assertNote("facebook/post/comments", "Reel", "feedback_id", "first try")
@@ -276,8 +293,15 @@ class LinkedInRows(NoteCase):
             self.assertNote(endpoint, "member link", "company link", "_warnings")
 
     def test_api_338_company_endpoints_look_the_id_up(self) -> None:
+        # Batch 2 declares `url` and rewords `company_id`, so the notes row retired.
         for endpoint in LINKEDIN_COMPANY_LANES:
-            self.assertNote(endpoint, "`company_id`", "`url`", "looked up")
+            self.assertSection(
+                "GET", endpoint,
+                "`url` (optional, string)", "a company page link, or its slug",
+                "Provide at least one of `company_id`, `url`.",
+            )
+            with self.subTest(endpoint=endpoint):
+                self.assertNotIn("looked up", note(endpoint))
 
     def test_api_339_ads_search_window(self) -> None:
         self.assertSection("GET", "linkedin/ads/search", "startDate", "endDate", "one year", "yesterday")

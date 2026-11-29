@@ -313,7 +313,12 @@ Lists a company's affiliated and showcase pages as a canonical AuthorList: name,
 
 **Query params**
 
-- `company_id` (required) - LinkedIn numeric company ID (from /v1/linkedin/company). · e.g. `1035`
+- `company_id` (optional, string) - The company: a numeric id (1035), a company page link, or its slug. · e.g. `1035`
+- `url` (optional, string) - A LinkedIn company page link; read as the company.
+
+**Constraints**
+
+- Provide at least one of `company_id`, `url`.
 
 **Response** `AuthorList` rows at `data.items[]`, each `{ author }` ([full schema](schemas/AuthorList.md))
 
@@ -470,7 +475,12 @@ Returns how a company's LinkedIn members break down, as `breakdowns[]`: one entr
 
 **Query params**
 
-- `company_id` (required) - LinkedIn numeric company ID (from /v1/linkedin/company). · e.g. `1035`
+- `company_id` (optional, string) - The company: a numeric id (1035), a company page link, or its slug. · e.g. `1035`
+- `url` (optional, string) - A LinkedIn company page link; read as the company.
+
+**Constraints**
+
+- Provide at least one of `company_id`, `url`.
 
 **Response** `Analytics` object at `data`, `{ breakdowns }` (inferred from a sample): `breakdowns[]` {title string}; `breakdowns[].insights[]` {name string, count number}.
 
@@ -490,7 +500,12 @@ Returns `total`, the number of jobs the company currently has open on LinkedIn. 
 
 **Query params**
 
-- `company_id` (required) - LinkedIn numeric company ID (from /v1/linkedin/company). · e.g. `1035`
+- `company_id` (optional, string) - The company: a numeric id (1035), a company page link, or its slug. · e.g. `1035`
+- `url` (optional, string) - A LinkedIn company page link; read as the company.
+
+**Constraints**
+
+- Provide at least one of `company_id`, `url`.
 
 **Response** `Analytics` object at `data`, `{ total }` (inferred from a sample): {total number}.
 
@@ -510,7 +525,6 @@ List a company's job postings, normalised to the SocialCrawl schema.
 
 **Query params**
 
-- `company_id` (required) - LinkedIn numeric company ID (from /v1/linkedin/company). · e.g. `1035`
 - `page` (optional, integer, min 1) - 1-based page number. Defaults to 1.
 - `date_posted` (optional, enum: anytime | past_24_hours | past_week | past_month) - How recently the job was listed. One of `anytime`, `past_24_hours`, `past_week`, `past_month`. Note the job endpoints use `past_24_hours` while /v1/linkedin/search/posts uses `past_24h`; they are different upstream vocabularies and are not interchangeable.
 - `experience_level` (optional, enum: internship | entry_level | associate | mid_senior | director | executive) - Required seniority for the role.
@@ -518,7 +532,13 @@ List a company's job postings, normalised to the SocialCrawl schema.
 - `remote` (optional, enum: onsite | remote | hybrid) - Workplace type: onsite, remote, or hybrid.
 - `easy_apply` (optional, boolean) - When true, return only jobs that support LinkedIn Easy Apply.
 - `sort_by` (optional, enum: recent | relevant) - Result ordering.
+- `company_id` (optional, string) - The company: a numeric id (1035), a company page link, or its slug. · e.g. `1035`
+- `url` (optional, string) - A LinkedIn company page link; read as the company.
 - **Shared controls** `max_pages` (1-50) → [walks](api-overview.md#search-filters-and-multi-page-walks); `max_items` (1-5000) · `max_credits` (1-100000) → [one-call walks](api-overview.md#get-more-in-one-call-max_items-max_credits-max_pages)
+
+**Constraints**
+
+- Provide at least one of `company_id`, `url`.
 
 **Response** `JobList` rows at `data.items[]`, each `{ job }` ([full schema](schemas/JobList.md))
 
@@ -543,7 +563,7 @@ curl -G "https://www.socialcrawl.dev/v1/linkedin/company/jobs" \
 
 ## GET /v1/linkedin/company/people - 10-50 credits (request-shaped)
 
-Returns a paginated list of members who work at a company, with handle, headline, location, and member URN. Get the company_id from /v1/linkedin/company. Each page is 10 members. On a plain call `author.followers` is LinkedIn's rounded display bucket, and only on the rows that show one (flagged `author.ext.followers_approximate: true`), and `author.following` is null on every row. When the primary source is momentarily rate-limited on page 1, a second source answers that page with current members of the same company in a different order and with exact follower counts (`author.ext.followers_approximate: false`) and `author.verified` null on the rows where that source does not report the badge, and `data._warnings` says so; page 2 onwards always comes from the primary, so a member can repeat or be missed across that boundary. Send `include=profile` and every row is joined, in the same call, to the member's profile lookup (`/v1/linkedin/profile`): `author.followers` becomes the exact follower count and `author.ext.followers_approximate` reads false on every row the lookup filled, whether the row arrived with LinkedIn's rounded bucket or with no count at all, `author.following` is filled with the member's connection count (on LinkedIn a member's `following` is the number of connections), and the location, the joined date (`author.joined_at`), and the country, website, cover image and profile flags on `author.ext` land where the row lacks them. Cost: 10 credits for the list; include=profile holds 4 credits per row and keeps only the rows filled from a fresh lookup, so a call costs at most 50; rows already in cache are free and unfilled rows are refunded. Pass `limit` (1 to 10) to join only the top rows: `limit=3&include=profile` costs at most 22. Time: the lookups run in parallel, about 1 second for 10 rows, up to 3 on a slow second, and never more than 8 seconds. The response carries a `hydration` block itemising rows, lookups, cache hits, credits and milliseconds.
+Returns a paginated list of members who work at a company, with handle, headline, location, and member URN. Send the company's id, page link or slug. Each page is 10 members. On a plain call `author.followers` is LinkedIn's rounded display bucket, and only on the rows that show one (flagged `author.ext.followers_approximate: true`), and `author.following` is null on every row. When the primary source is momentarily rate-limited on page 1, a second source answers that page with current members of the same company in a different order and with exact follower counts (`author.ext.followers_approximate: false`) and `author.verified` null on the rows where that source does not report the badge, and `data._warnings` says so; page 2 onwards always comes from the primary, so a member can repeat or be missed across that boundary. Send `include=profile` and every row is joined, in the same call, to the member's profile lookup (`/v1/linkedin/profile`): `author.followers` becomes the exact follower count and `author.ext.followers_approximate` reads false on every row the lookup filled, whether the row arrived with LinkedIn's rounded bucket or with no count at all, `author.following` is filled with the member's connection count (on LinkedIn a member's `following` is the number of connections), and the location, the joined date (`author.joined_at`), and the country, website, cover image and profile flags on `author.ext` land where the row lacks them. Cost: 10 credits for the list; include=profile holds 4 credits per row and keeps only the rows filled from a fresh lookup, so a call costs at most 50; rows already in cache are free and unfilled rows are refunded. Pass `limit` (1 to 10) to join only the top rows: `limit=3&include=profile` costs at most 22. Time: the lookups run in parallel, about 1 second for 10 rows, up to 3 on a slow second, and never more than 8 seconds. The response carries a `hydration` block itemising rows, lookups, cache hits, credits and milliseconds.
 
 **Use when** you already have a company_id and want its staff; use search/people to filter across all of LinkedIn instead.
 **Cost** price moves with `include` · cache 900 s · multi-source (billed once)
@@ -552,11 +572,16 @@ Returns a paginated list of members who work at a company, with handle, headline
 
 **Query params**
 
-- `company_id` (required) - LinkedIn numeric company ID (from /v1/linkedin/company). · e.g. `1035`
+- `company_id` (optional, string) - The company: a numeric id (1035), a company page link, or its slug. · e.g. `1035`
+- `url` (optional, string) - A LinkedIn company page link; read as the company.
 - `page` (optional, integer, min 1) - Page number for pagination (default 1).
-- `include` (optional, enum: profile) - Set to `profile` (one token only) to join every row to the member's profile lookup in this one call: `author.followers` becomes the exact count and `author.ext.followers_approximate` reads false on every row the lookup filled, `author.following` is filled with the member's connection count, and the location, joined date, country, website, cover image and profile flags land where the row lacks them. Holds 4 credits per row and keeps only the rows filled from a fresh lookup; rows already in cache and rows that could not be filled are refunded, so a call costs at most 50 (10 + 4 per row) and the usual bill is lower. Adds about 1 second for 10 rows, up to 3 on a slow second and never more than 8, and nothing when the members are already cached; read `data.hydration` for the rows, the credits held and kept, and the time.
+- `include` (optional, enum: profile) - Set to `profile` (one token only) to join every row to the member's profile lookup in this one call; the description above lists what it fills, and Pricing what it costs. Read `data.hydration` for the rows, the credits held and kept, and the time.
 - `limit` (optional, integer, 1-10) - Take the top N rows of this page (1 to 10). With `include=profile` it caps both the rows joined and the extra credits: `limit=3&include=profile` costs at most 22. The page cursor still advances past the full page of 10, so the rows past your limit are skipped, not carried to the next page. Without `include=profile` the call stays 10 credits.
 - **Shared controls** `max_pages` (1-50) → [walks](api-overview.md#search-filters-and-multi-page-walks); `max_items` (1-5000) · `max_credits` (1-100000) → [one-call walks](api-overview.md#get-more-in-one-call-max_items-max_credits-max_pages)
+
+**Constraints**
+
+- Provide at least one of `company_id`, `url`.
 
 **Response** `AuthorList` rows at `data.items[]`, each `{ author }` ([full schema](schemas/AuthorList.md))
 
@@ -587,7 +612,8 @@ Returns recent posts from a LinkedIn company page as the same PostList shape as 
 
 **Query params**
 
-- `company_id` (required) - LinkedIn numeric company ID (from /v1/linkedin/company). · e.g. `1035`
+- `company_id` (optional, string) - The company: a numeric id (1035), a company page link, or its slug. · e.g. `1035`
+- `url` (optional, string) - A LinkedIn company page link; read as the company.
 - `page` (optional, integer, min 1) - Page number for pagination (default 1).
 - `sort_by` (optional, enum: top | recent) - Post ordering: 'top' or 'recent'.
 - `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the page, and the page that reaches one ends the walk: `next_cursor` is not returned and `pagination.stopped_at` is `since`. Sending it sets the newest-first sort shown in this endpoint's sort parameter. If you send another sort, the results keep that ranking and rows before the date are left off each page. The walk then does not stop at the date, a page left with no rows is free, and `_warnings` says so. The page still costs what a page costs, so you pay for the pages you walk and no more. Aliases: [date window](api-overview.md#date-window-since-until).
@@ -595,6 +621,7 @@ Returns recent posts from a LinkedIn company page as the same PostList shape as 
 
 **Constraints**
 
+- Provide at least one of `company_id`, `url`.
 - `since` sets `sort_by=recent` when `sort_by` is absent. Another `sort_by` (for example `sort_by=top`) is served in that ranking, with every row checked against the window.
 
 **Response** `PostList` rows at `data.items[]`, each `{ post, computed }` (fill from 1 call) ([full schema](schemas/PostList.md))
@@ -867,7 +894,7 @@ Lists the members who reacted to a LinkedIn post as a canonical AuthorList: name
 - `url` (required) - Full URL of the LinkedIn post. It has to carry the post's ACTIVITY id, either `https://www.linkedin.com/feed/update/urn:li:activity:<id>` or `https://www.linkedin.com/posts/<slug>-activity-<id>-<code>`. A `urn:li:share:` or `urn:li:ugcPost:` URL names a different id for the same post and is rejected with a 400 before any credits are charged, because it cannot be resolved to the post. Every endpoint that lists posts publishes the activity form as `post.url`, so copy that field rather than rebuilding the URL from `post.id`, which is not always the activity id. · e.g. `https://www.linkedin.com/feed/update/urn:li:activity:7501466755261820928`
 - `page` (optional, integer, min 1) - 1-based page number. Defaults to 1.
 - `type` (optional, enum: all | like | praise | empathy | appreciation | interest) - Filter by kind. See the allowed values.
-- `include` (optional, enum: profile) - Set to `profile` (one token only) to join every row to the member's profile lookup in this one call: `author.followers` becomes the exact count and `author.ext.followers_approximate` reads false on every row the lookup filled, `author.following` is filled with the member's connection count, and the location, joined date, country, website, cover image and profile flags land where the row lacks them. Holds 4 credits per row and keeps only the rows filled from a fresh lookup; rows already in cache and rows that could not be filled are refunded, so a call costs at most 50 (10 + 4 per row) and the usual bill is lower. Adds about 1 second for 10 rows, up to 3 on a slow second and never more than 8, and nothing when the members are already cached; read `data.hydration` for the rows, the credits held and kept, and the time.
+- `include` (optional, enum: profile) - Set to `profile` (one token only) to join every row to the member's profile lookup in this one call; the description above lists what it fills, and Pricing what it costs. Read `data.hydration` for the rows, the credits held and kept, and the time.
 - `limit` (optional, integer, 1-10) - Take the top N rows of this page (1 to 10). With `include=profile` it caps both the rows joined and the extra credits: `limit=3&include=profile` costs at most 22. The page cursor still advances past the full page of 10, so the rows past your limit are skipped, not carried to the next page. Without `include=profile` the call stays 10 credits.
 - **Shared controls** `max_pages` (1-50) → [walks](api-overview.md#search-filters-and-multi-page-walks); `max_items` (1-5000) · `max_credits` (1-100000) → [one-call walks](api-overview.md#get-more-in-one-call-max_items-max_credits-max_pages)
 
@@ -2273,7 +2300,7 @@ Searches LinkedIn members by name and B2B filters (title, current/past company, 
 - `profile_language` (optional, string) - Filter by profile language (ISO 2-letter code, e.g. 'en').
 - `service_category` (optional, string) - Filter by service category, using a numeric service-category id. No endpoint resolves these, so pass one you already hold. · e.g. `1`
 - `follower_of` (optional, string) - Return people who follow a specific member, using the member's URN from /v1/linkedin/profile (`author.ext.urn`). This one is a URN and not a numeric id. · e.g. `ACoAAA8BYqEBCGLg_vT_ca6mMEqkpp9nVffJ3hc`
-- `include` (optional, enum: profile) - Set to `profile` (one token only) to join every row to the member's profile lookup in this one call: `author.followers` becomes the exact count and `author.ext.followers_approximate` reads false on every row the lookup filled, `author.following` is filled with the member's connection count, and the location, joined date, country, website, cover image and profile flags land where the row lacks them. Holds 4 credits per row and keeps only the rows filled from a fresh lookup; rows already in cache and rows that could not be filled are refunded, so a call costs at most 50 (10 + 4 per row) and the usual bill is lower. Adds about 1 second for 10 rows, up to 3 on a slow second and never more than 8, and nothing when the members are already cached; read `data.hydration` for the rows, the credits held and kept, and the time.
+- `include` (optional, enum: profile) - Set to `profile` (one token only) to join every row to the member's profile lookup in this one call; the description above lists what it fills, and Pricing what it costs. Read `data.hydration` for the rows, the credits held and kept, and the time.
 - `limit` (optional, integer, 1-10) - Take the top N rows of this page (1 to 10). With `include=profile` it caps both the rows joined and the extra credits: `limit=3&include=profile` costs at most 22. The page cursor still advances past the full page of 10, so the rows past your limit are skipped, not carried to the next page. Without `include=profile` the call stays 10 credits.
 - **Shared controls** `max_pages` (1-50) → [walks](api-overview.md#search-filters-and-multi-page-walks); `max_items` (1-5000) · `max_credits` (1-100000) → [one-call walks](api-overview.md#get-more-in-one-call-max_items-max_credits-max_pages)
 

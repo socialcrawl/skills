@@ -32,7 +32,7 @@ Every field the 121 field-mapped endpoints returning `PostList` can carry, with 
 | `post.engagement.comments` | number\|null | Comment count. Note: on `GET /v1/instagram/post` this is Instagram's `edge_media_to_parent_comment.count` (top-level comments); the IG list endpoints report the mobile `comment_count` total (includes replies). Both land on this same field. (with `include=engagement`, `include=details` on some endpoints) (on some endpoints only when the fallback source serves) |
 | `post.engagement.likes` | number\|null | Like / reaction count (with `include=engagement`, `include=details` on some endpoints) (on some endpoints only when the fallback source serves) |
 | `post.engagement.saves` | number\|null | Save / bookmark count. `null` on Instagram: the save count is platform-private and Instagram exposes no numeric save metric on any surface (never fabricated). (with `include=engagement` on some endpoints) |
-| `post.engagement.shares` | number\|null | Share / repost / retweet count. On Instagram this is `reshare_count` (the paper-plane Share / Send count) and it exists only on Instagram's mobile surface, so it is returned by `/v1/instagram/post/stats`, `/v1/instagram/profile/reels/full`, and `/v1/instagram/profile/posts/full`. The web-sourced Instagram list and search endpoints return `null` (never fabricated). (with `include=engagement`, `include=details` on some endpoints) |
+| `post.engagement.shares` | number\|null | Share / repost / retweet count. On Instagram this is `reshare_count` (the paper-plane Share / Send count) and it exists only on Instagram's mobile surface, so it is returned by `/v1/instagram/post/stats`, `/v1/instagram/profile/reels/full`, and `/v1/instagram/profile/posts/full`. The web-sourced Instagram list and search endpoints return `null` (never fabricated). (with `include=engagement`, `include=counts`, `include=details` on some endpoints) |
 | `post.engagement.views` | number\|null | View count (if available). For Instagram video/reels this is the play count: the headline 'Views' the IG app shows. Instagram removed per-post play counts from its public web pages in August 2026, so `GET /v1/instagram/post` now fills the count automatically from a second source within the same call: videos and reels keep a numeric `views` with no extra endpoint or workaround. Note: since mid-July 2026 Instagram's play count is Instagram-only. It no longer includes Facebook crosspost views (Meta-side change; the app UI changed identically). For combined reach, also fetch the Facebook crosspost via `/v1/facebook/post`. (with `include=engagement`, `include=details` on some endpoints) |
 | `post.ext.ad.ad_format` | unknown\|null | The ad's format. |
 | `post.ext.ad.advertiser_candidates` | unknown\|null |  |
@@ -107,6 +107,8 @@ Every field the 121 field-mapped endpoints returning `PostList` can carry, with 
 | `post.ext.apple_music.release_date` | unknown | Release date, as YYYY-MM-DD. |
 | `post.ext.archived` | boolean\|null | Whether a Reddit post is archived, so it can no longer be voted on or commented on. Null where the source that answered does not report it. (on some endpoints only when the fallback source serves) |
 | `post.ext.article` | object\|null | The article a link post shares. |
+| `post.ext.article_preview` | string\|null | The opening text of the X Article the post publishes, as X previews it (a few hundred characters). Null when the post is no article or the source sends no preview. twitter/article returns the whole body. X only. (seen in a sample response) |
+| `post.ext.article_url` | string\|null | The X Article the post publishes, as its x.com/i/article link. Null when the post is no article. X only. (seen in a sample response) |
 | `post.ext.article.source` | string | The article's publisher or domain. (seen in a sample response) |
 | `post.ext.article.title` | string | Title of the shared article. (seen in a sample response) |
 | `post.ext.article.url` | string | Link to the article. (seen in a sample response) |
@@ -142,6 +144,15 @@ Every field the 121 field-mapped endpoints returning `PostList` can carry, with 
 | `post.ext.award_count` | number\|null | Number of awards a Reddit post received. 0 is a real zero; null where the source that answered does not report awards. (on some endpoints only when the fallback source serves) |
 | `post.ext.board_name` | string\|null | Name of the board the pin was saved to. Pinterest only. |
 | `post.ext.caption` | string\|null | Whether the video owner uploaded a caption track, as the string true or false. Captions YouTube makes automatically do not count, so `false` does not mean the video has no transcript. YouTube only. (seen in a sample response) |
+| `post.ext.captions` | array\|null | TikTok's caption files for the video, each `{ language, auto_generated, format, url, expires_at }`; `[]` when it has none, null when the row says nothing. The signed `url` stops working at `expires_at`. |
+| `post.ext.card` | object\|null | The card X shows for the post. A link card gives type (summary, summary_large_image or player), url (the destination), title, description, domain, image_url and site_username (the linked site's X account). A live broadcast card gives type broadcast, url, title, state as X reports it (for example ENDED or TIMED_OUT), broadcaster_username and image_url. Null when the post has no card, on other card kinds, and where the source that answered sends no card; a part the source does not send is null. X only. (seen in a sample response) |
+| `post.ext.card.description` | string\|null | The linked page's summary. (seen in a sample response) |
+| `post.ext.card.domain` | string\|null | The linked site's domain, lowercased, without `www.`. (seen in a sample response) |
+| `post.ext.card.image_url` | string\|null | Link to the card's image. (seen in a sample response) |
+| `post.ext.card.site_username` | string\|null | The X handle of the linked site, when X names one. (seen in a sample response) |
+| `post.ext.card.title` | string\|null | The card's title. (seen in a sample response) |
+| `post.ext.card.type` | string\|null | The card kind: `summary`, `summary_large_image` or `player` for a link card, `broadcast` for a live broadcast. (seen in a sample response) |
+| `post.ext.card.url` | string\|null | The link the card opens, expanded from X's short link. (seen in a sample response) |
 | `post.ext.carousel_count` | number\|null | Number of slides in an Instagram carousel. Present only when media_type is carousel. (seen in a sample response) |
 | `post.ext.categoryId` | string\|null | YouTube's category id, for example 10. (seen in a sample response) |
 | `post.ext.categoryTitle` | string\|null | Name of the YouTube category. |
@@ -195,7 +206,7 @@ Every field the 121 field-mapped endpoints returning `PostList` can carry, with 
 | `post.ext.full_name` | string\|null | The repository as owner/name, for example vercel/next.js. GitHub only. |
 | `post.ext.hashtags` | array\|null | Hashtags parsed from the caption, lower cased without the #, each listed once in order. |
 | `post.ext.hasPaidProductPlacement` | boolean\|null | Whether the video discloses a paid product placement. YouTube only. (seen in a sample response) |
-| `post.ext.ig_play_count` | number\|null | Instagram-only play count (`ig_play_count`). Since mid-July 2026 Instagram's headline play count (`engagement.views`) no longer includes Facebook crosspost views and equals this value; it is surfaced explicitly so you can tell the Instagram-only figure apart and detect any future re-divergence. For combined Instagram + Facebook reach, also fetch the Facebook crosspost via `/v1/facebook/post`. Present on `/v1/instagram/post/stats` and, since the August 2026 views fix, on `/v1/instagram/post` for video posts. (with `include=engagement`) |
+| `post.ext.ig_play_count` | number\|null | Instagram-only play count (`ig_play_count`). Since mid-July 2026 Instagram's headline play count (`engagement.views`) no longer includes Facebook crosspost views and equals this value; it is surfaced explicitly so you can tell the Instagram-only figure apart and detect any future re-divergence. For combined Instagram + Facebook reach, also fetch the Facebook crosspost via `/v1/facebook/post`. Present on `/v1/instagram/post/stats` and, since the August 2026 views fix, on `/v1/instagram/post` for video posts. (with `include=counts`, `include=engagement`) |
 | `post.ext.in_reply_to_id` | string\|null | Id of the post this row replies to. Null when it answers nothing. |
 | `post.ext.in_reply_to_username` | string\|null | Handle of the account this row replies to. |
 | `post.ext.ip_location` | string\|null | Province the note was published from. Xiaohongshu only, not a self declared location. |
@@ -205,8 +216,10 @@ Every field the 121 field-mapped endpoints returning `PostList` can carry, with 
 | `post.ext.langs` | array\|null |  |
 | `post.ext.license` | string\|null | Licence the video is published under, for example youtube or creativeCommon. (seen in a sample response) |
 | `post.ext.link_domain` | string\|null | Host a Reddit link post points at. Null on text posts and Reddit hosted media. (on some endpoints only when the fallback source serves) |
+| `post.ext.live_broadcast` | string\|null | (seen in a sample response) |
 | `post.ext.locked` | boolean\|null | Whether a Reddit post is locked, so nobody can comment on it. Null where the source that answered does not report it. (on some endpoints only when the fallback source serves) |
 | `post.ext.madeForKids` | boolean\|null | Whether the video is marked as made for kids. YouTube only. (seen in a sample response) |
+| `post.ext.media` | array\|null | The slides of an Instagram carousel, in order; on X, each photo or video of the post with its width and height (a video's `url` is its best mp4), null on a post with no media. (seen in a sample response) |
 | `post.ext.media_type` | string\|null | Media kind: image, video or carousel. |
 | `post.ext.mentioned_accounts` | array\|null | The accounts LinkedIn links in the post's text, in order. Our parse of `@handles` in the caption stays in `mentions`. |
 | `post.ext.mentions` | array\|null | Handles mentioned in the caption, lower cased with the @, each listed once in order. (seen in a sample response) |
@@ -245,9 +258,10 @@ Every field the 121 field-mapped endpoints returning `PostList` can carry, with 
 | `post.ext.reaction_counts` | array\|null | Reaction counts by type. (with `include=details` on some endpoints) |
 | `post.ext.reaction_type` | string\|null | How the member reacted, as LinkedIn's own rendered sentence (for example 'Bill Gates likes this'), localised. Profile reactions endpoint only. |
 | `post.ext.region` | string\|null | TikTok only: the country TikTok registers the video to, as an ISO 3166-1 alpha-2 code (normally the creator's account country when they posted). It is not the viewer's country, not the `region` you requested, and not a language. On `/v1/tiktok/trending`, `/v1/tiktok/search`, `/v1/tiktok/search/top`, `/v1/tiktok/profile/videos`, `/v1/tiktok/search/hashtag` and `/v1/tiktok/song/videos` it is how you tell which rows are from a given country: filter on it when you need only that country. A row whose source omits the country stays null. The `region` request parameter still only sets the proxy. |
-| `post.ext.remix_count` | number\|null | How many reels were made from this reel. Instagram only. (seen in a sample response) |
+| `post.ext.remix_count` | number\|null | How many reels were made from this reel. Instagram only. (with `include=counts` on some endpoints) |
 | `post.ext.removed` | boolean\|null |  |
 | `post.ext.removed_by` | string\|null |  |
+| `post.ext.repost_count` | number\|null | Reposts of the post. Instagram's two arrow repost count when include=saves is used. (with `include=counts`) |
 | `post.ext.reposted_at` | string\|null | When the feed's member or page reposted this post, as an ISO 8601 UTC timestamp. LinkedIn feeds. |
 | `post.ext.reposted_by` | object\|null | Who reposted this post into the feed you asked for. |
 | `post.ext.reshare_count` | number\|null | The boosted reshare figure Threads shows in the app. |
@@ -263,8 +277,25 @@ Every field the 121 field-mapped endpoints returning `PostList` can carry, with 
 | `post.ext.retweeted_post.engagement.views` | number | View count. (seen in a sample response) |
 | `post.ext.retweeted_post.id` | string | The original post's id. (seen in a sample response) |
 | `post.ext.retweeted_post.media_urls` | array\|null | Links to the media attached to the original post. (seen in a sample response) |
+| `post.ext.retweeted_post.partial` | boolean | True when the source named the original post but did not carry it, so only its id, link and author are filled and every other leaf is null. False when every leaf was read from the original post itself. (seen in a sample response) |
 | `post.ext.retweeted_post.published_at` | string | When the original post was published, as the platform reported it (usually ISO 8601). (seen in a sample response) |
 | `post.ext.retweeted_post.quote_count` | number | How many times the original post was quoted. (seen in a sample response) |
+| `post.ext.retweeted_post.quoted_post.author.display_name` | string | The author's display name. (seen in a sample response) |
+| `post.ext.retweeted_post.quoted_post.author.id` | string | The author's id on the platform. (seen in a sample response) |
+| `post.ext.retweeted_post.quoted_post.author.username` | string | The author's handle. (seen in a sample response) |
+| `post.ext.retweeted_post.quoted_post.author.verified` | boolean | Whether the platform marks the author as verified. (seen in a sample response) |
+| `post.ext.retweeted_post.quoted_post.engagement.comments` | number | Reply count. (seen in a sample response) |
+| `post.ext.retweeted_post.quoted_post.engagement.likes` | number | Like count. (seen in a sample response) |
+| `post.ext.retweeted_post.quoted_post.engagement.saves` | number | Save or bookmark count. (seen in a sample response) |
+| `post.ext.retweeted_post.quoted_post.engagement.shares` | number | Share or repost count. On X, retweets only: the reposts figure X shows is this plus `quote_count`. (seen in a sample response) |
+| `post.ext.retweeted_post.quoted_post.engagement.views` | number | View count. (seen in a sample response) |
+| `post.ext.retweeted_post.quoted_post.id` | string | The quoted post's id. (seen in a sample response) |
+| `post.ext.retweeted_post.quoted_post.media_urls` | unknown\|null | Links to the media attached to the quoted post. (seen in a sample response) |
+| `post.ext.retweeted_post.quoted_post.partial` | boolean | True when the source named the quoted post but did not carry it, so only its id, link and author are filled and every other leaf is null. False when every leaf was read from the quoted post itself. (seen in a sample response) |
+| `post.ext.retweeted_post.quoted_post.published_at` | string | When the quoted post was published, as the platform reported it (usually ISO 8601). (seen in a sample response) |
+| `post.ext.retweeted_post.quoted_post.quote_count` | number | How many times the quoted post was quoted. (seen in a sample response) |
+| `post.ext.retweeted_post.quoted_post.text` | string\|null | The text of the quoted post. (seen in a sample response) |
+| `post.ext.retweeted_post.quoted_post.url` | string | Link to the quoted post. (seen in a sample response) |
 | `post.ext.retweeted_post.text` | string\|null | The text of the original post. (seen in a sample response) |
 | `post.ext.retweeted_post.url` | string | Link to the original post. (seen in a sample response) |
 | `post.ext.search_result_id` | string\|null | The id Facebook's video search gave this result, as sent. On a reel result it is often another id, such as the post that carries the reel; post.id is always the id in the video's URL. Facebook video search only. |
@@ -277,6 +308,8 @@ Every field the 121 field-mapped endpoints returning `PostList` can carry, with 
 | `post.ext.state` | string\|null | open or closed, for a GitHub issue or pull request. A merged pull request reads closed with merged true. |
 | `post.ext.state_reason` | string\|null | Why a GitHub issue was closed or reopened: completed, not_planned, duplicate or reopened. Null on a pull request and on an issue that was never closed. |
 | `post.ext.subreddit` | string\|null | Reddit subreddit name (search/list items): pass to `/v1/reddit/subreddit/details?subreddit=` |
+| `post.ext.subreddit_icon_url` | string\|null | Link to the icon of the subreddit the post was made in. Null on a post to a person's own profile page and where the source that answered does not report it. Reddit only. (on some endpoints only when the fallback source serves) |
+| `post.ext.subreddit_subscribers` | number\|null | Member count of the subreddit the post was made in. Null on a post to a person's own profile page and where the source that answered does not report it. Reddit only. |
 | `post.ext.tags` | array\|null | Video tags set by the creator on YouTube; on a GitHub issue or pull request, its label names, empty when it has none. |
 | `post.ext.text_entities` | array\|null | The linked ranges of the post's text. |
 | `post.ext.text_truncated` | boolean\|null | True when content.text is a shortened summary and not the full note. Xiaohongshu only. |

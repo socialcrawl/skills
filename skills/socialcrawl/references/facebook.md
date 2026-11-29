@@ -884,7 +884,7 @@ Returns a list of recent posts from a Facebook page or profile. Each post includ
 **Use when** you want to pull a page's recent content by url or pageId. The optional include=engagement fills each row's share count, and a reel's exact views and duration, in the same call.
 **Cost** price moves with `include` · cache 600 s · multi-source (billed once)
 **Pricing** 1 credit for the page. include=engagement holds 1 credit per row (3 rows a page) and keeps only the rows filled from a fresh lookup, so a page is at most 4 credits; rows served from cache are free, unfilled rows are refunded, and a repeat of the same call within the cache window costs 0. With `max_pages`, `max_items` or `max_credits`, each page walked is billed at this price (a cached page is free), and `max_credits` caps the total.
-**Paging** cursor · page size not measured · depth unknown · typical 2.9-6.3 s
+**Paging** cursor · ≈3/page (observed) · depth unknown · price per N items not proven · typical 2.9-6.3 s
 
 **Query params**
 
@@ -911,7 +911,7 @@ Returns a list of recent posts from a Facebook page or profile. Each post includ
 | `post.author.display_name` | 100% | Author display name |
 | `post.content.media_urls` | 100% | URL(s) of the primary media. |
 
-+12 more (types in the full schema): `post.engagement` {comments, likes, shares}; `post.ext` {reaction_counts}; `computed` {content_category, engagement_rate, estimated_reach, language, save_rate, vs_creator}; `post.content` {duration_seconds}; `post.flags` {deleted}. Also in the sample: `post.ext` {author_id string, published_at_epoch number, feedback_id string}. Never filled: `post.author.avatar_url`, `post.author.verified`, `post.engagement.saves`, `post.flags.nsfw`, `post.flags.pinned`, `post.flags.spoiler`. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `post.author.username`, `post.content.thumbnail_url`, `post.engagement.views`. Page-level: `data.creator_baseline`, `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.hydration`, `data.walk`.
++12 more (types in the full schema): `post.engagement` {comments, likes, shares}; `post.ext` {reaction_counts}; `computed` {content_category, engagement_rate, estimated_reach, language, save_rate, vs_creator}; `post.content` {duration_seconds}; `post.flags` {deleted}. Also in the sample: `post.ext` {author_id string, published_at_epoch number, hashtags null, mentions string[], feedback_id string}. Never filled: `post.author.avatar_url`, `post.author.verified`, `post.engagement.saves`, `post.flags.nsfw`, `post.flags.pinned`, `post.flags.spoiler`. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `post.author.username`, `post.content.thumbnail_url`, `post.engagement.views`. Page-level: `data.creator_baseline`, `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.hydration`, `data.walk`.
 
 **Next** `prism/comments` (`url` ← `data.items[].post.url`) - Every comment on a post, replies nested, server-paginated to completion.
 

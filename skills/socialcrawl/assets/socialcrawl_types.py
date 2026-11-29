@@ -551,6 +551,13 @@ class PostExtPypi(TypedDict, total=False):
     yanked: bool
     files: List[PostExtPypiFilesItem]
 
+class PostExtCaptionsItem(TypedDict, total=False):
+    language: Optional[str]
+    auto_generated: Optional[bool]
+    format: Optional[str]
+    url: str
+    expires_at: Optional[str]
+
 class PostExtCoauthorsItem(TypedDict, total=False):
     id: str
     username: str
@@ -670,6 +677,17 @@ class PostExtRetweetedPost(TypedDict, total=False):
     quote_count: float
     partial: bool
     quoted_post: Optional[PostExtRetweetedPostQuotedPost]
+
+class PostExtCard(TypedDict, total=False):
+    type: str
+    url: Optional[str]
+    title: Optional[str]
+    image_url: Optional[str]
+    description: Optional[str]
+    domain: Optional[str]
+    site_username: Optional[str]
+    state: Optional[str]
+    broadcaster_username: Optional[str]
 
 class PostExtArticleBlocksItemLinksItem(TypedDict, total=False):
     text: str
@@ -1069,6 +1087,7 @@ class PostExt(TypedDict, total=False):
     counts_approximate: Optional[bool]
     ran_as_ad: Optional[bool]
     created_by_ai: Optional[bool]
+    captions: Optional[List[PostExtCaptionsItem]]
     tagged_products: Optional[List[Any]]
     subreddit: Optional[str]
     title: Optional[str]
@@ -1080,6 +1099,8 @@ class PostExt(TypedDict, total=False):
     crosspost_count: Optional[float]
     edited_at: Optional[str]
     share_count: Optional[float]
+    subreddit_subscribers: Optional[float]
+    subreddit_icon_url: Optional[str]
     upvote_ratio: Optional[float]
     flair: Optional[str]
     content_language: Optional[str]
@@ -1148,7 +1169,7 @@ class PostExt(TypedDict, total=False):
     quote_count: Optional[float]
     article_url: Optional[str]
     article_preview: Optional[str]
-    card: Optional[Dict[str, Any]]
+    card: Optional[PostExtCard]
     article_id: Optional[str]
     article_title: Optional[str]
     article_text: Optional[str]
@@ -1210,6 +1231,7 @@ class PostExt(TypedDict, total=False):
     description: Optional[str]
     default_language: Optional[str]
     live_broadcast: Optional[str]
+    is_short: Optional[bool]
     localizations: Optional[Dict[str, Any]]
     playlist_item_id: Optional[str]
     playlist_owner_channel_id: Optional[str]
@@ -1300,6 +1322,7 @@ class CommentFlags(TypedDict, total=False):
     pinned: Optional[bool]
     deleted: bool
     liked_by_creator: Optional[bool]
+    created_by_creator: Optional[bool]
 
 class CommentExtMediaItem(TypedDict, total=False):
     type: Literal["sticker", "gif", "image", "video"]
@@ -1375,6 +1398,17 @@ class CommentExtQuotedPost(TypedDict, total=False):
     quote_count: float
     partial: bool
 
+class CommentExtCard(TypedDict, total=False):
+    type: str
+    url: Optional[str]
+    title: Optional[str]
+    image_url: Optional[str]
+    description: Optional[str]
+    domain: Optional[str]
+    site_username: Optional[str]
+    state: Optional[str]
+    broadcaster_username: Optional[str]
+
 class CommentExt(TypedDict, total=False):
     replies_token: Optional[str]
     replies_cursor: Optional[str]
@@ -1383,6 +1417,7 @@ class CommentExt(TypedDict, total=False):
     feedback_id: Optional[str]
     expansion_token: Optional[str]
     author_id: Optional[str]
+    author_private: Optional[bool]
     author_profile_token: Optional[str]
     media: Optional[List[CommentExtMediaItem]]
     ip_location: Optional[str]
@@ -1398,6 +1433,7 @@ class CommentExt(TypedDict, total=False):
     has_previous_replies: Optional[bool]
     updated_at: Optional[str]
     author_channel_id: Optional[str]
+    is_channel_owner: Optional[bool]
     author_url: Optional[str]
     viewer_rating: Optional[str]
     text_original: Optional[str]
@@ -1426,7 +1462,7 @@ class CommentExt(TypedDict, total=False):
     views: Optional[float]
     saves: Optional[float]
     quoted_post: Optional[CommentExtQuotedPost]
-    card: Optional[Dict[str, Any]]
+    card: Optional[CommentExtCard]
 
 class Comment(TypedDict, total=False):
     id: str

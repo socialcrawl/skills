@@ -15,10 +15,10 @@ Every field the 47 field-mapped endpoints returning `Author` can carry, with pat
 | `author.ext.ad_library_page_id` | string\|null | The page's id in the Facebook Ad Library, which differs from the profile id. Pass it as the company id to the Ad Library ads endpoint. |
 | `author.ext.ad_library_status` | string\|null | Whether the page is running ads, as the Ad Library reports it. |
 | `author.ext.address` | string\|null | Street address the business page lists. Facebook only. (with `include=details`) |
-| `author.ext.affiliate_label` | string\|null | The organisation the account is affiliated to, as X's badge names it. Null when it has none or the source that answered does not report it. X only. |
+| `author.ext.affiliate_label` | string\|null | The organisation the account is affiliated to, as X's badge names it. Filled by the main source; null when it has none or a backup that does not report it answers. X only. |
 | `author.ext.affiliate_username` | string\|null |  |
 | `author.ext.affiliated_pages` | array\|null | The company's showcase and affiliated pages on LinkedIn, with `include=related` on `linkedin/company`. Null without it, and when the page lists none. (with `include=related` on some endpoints) |
-| `author.ext.affiliates_count` | number\|null | Number of accounts affiliated to this organisation account on X. Null on other accounts and where the source that answered does not report it. X only. |
+| `author.ext.affiliates_count` | number\|null | Number of accounts affiliated to this organisation account on X. Filled by the main source; null on other accounts and when a backup that does not report it answers. X only. |
 | `author.ext.average_rating` | number\|null | Spotify podcasts only: mean listener rating from 0 to 5. Fractional (e.g. 4.66) despite the integer type this schema emits for every numeric leaf |
 | `author.ext.awardee_karma` | number\|null | Karma earned from awards received. Reddit accounts only. |
 | `author.ext.banner_url` | string\|null | URL of the profile banner image. Reddit only. |
@@ -47,6 +47,7 @@ Every field the 47 field-mapped endpoints returning `Author` can carry, with pat
 | `author.ext.crunchbase_url` | string\|null | The company's Crunchbase profile, when the page links one. |
 | `author.ext.current_position` | object\|null | The member's current role as LinkedIn shows it in the profile header, or null when they show none. |
 | `author.ext.current_school` | object\|null | The school LinkedIn shows in the profile header, or null when the member shows none. |
+| `author.ext.default_language` | string\|null | (seen in a sample response) |
 | `author.ext.domain` | string\|null | The host of the company's website as LinkedIn records it, for example stripe.com. |
 | `author.ext.embed_html` | string\|null | Instagram's embed snippet for the profile, ready to paste into a page. |
 | `author.ext.embed_url` | string\|null | The iframe source the embed snippet loads. |

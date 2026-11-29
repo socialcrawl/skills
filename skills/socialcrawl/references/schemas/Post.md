@@ -128,6 +128,8 @@ Every field the 48 field-mapped endpoints returning `Post` can carry, with paths
 | `post.ext.author_verified_type` | string\|null | The author's verification type, `Business` or `Government`; null for the blue check alone (`post.author.verified`) and for an unverified account. X. |
 | `post.ext.award_count` | number\|null | Number of awards a Reddit post received. 0 is a real zero; null where the source that answered does not report awards. (only when the fallback source serves) |
 | `post.ext.caption` | string\|null | Whether the video owner uploaded a caption track, as the string true or false. Captions YouTube makes automatically do not count, so `false` does not mean the video has no transcript. YouTube only. (seen in a sample response) |
+| `post.ext.captions` | array\|null | TikTok's caption files for the video, each `{ language, auto_generated, format, url, expires_at }`; `[]` when it has none, null when the row says nothing. The signed `url` stops working at `expires_at`. |
+| `post.ext.card` | object\|null | The card X shows for the post. A link card gives type (summary, summary_large_image or player), url (the destination), title, description, domain, image_url and site_username (the linked site's X account). A live broadcast card gives type broadcast, url, title, state as X reports it (for example ENDED or TIMED_OUT), broadcaster_username and image_url. Null when the post has no card, on other card kinds, and where the source that answered sends no card; a part the source does not send is null. X only. (seen in a sample response) |
 | `post.ext.categoryId` | string\|null | YouTube's category id, for example 10. (seen in a sample response) |
 | `post.ext.categoryTitle` | string\|null | Name of the YouTube category. (only when the fallback source serves) |
 | `post.ext.channel_id` | string\|null | The 24 character YouTube channel id (starts with UC). Used because these rows carry no handle. |
@@ -161,7 +163,7 @@ Every field the 48 field-mapped endpoints returning `Post` can carry, with paths
 | `post.ext.content_type` | string\|null | YouTube format: video, short, live, channel or playlist. (seen in a sample response) |
 | `post.ext.conversation_id` | string\|null | Id of the post that opened the thread. Equals the row's own id on a top level post. X only. |
 | `post.ext.counts_approximate` | boolean\|null | (only when the fallback source serves) |
-| `post.ext.created_by_ai` | boolean\|null | (only when the fallback source serves) |
+| `post.ext.created_by_ai` | boolean\|null |  |
 | `post.ext.crosspost_count` | number\|null | Number of times a Reddit post was crossposted to other communities. Null where the source that answered does not report it. (only when the fallback source serves) |
 | `post.ext.default_language` | string\|null | Default language of the video's metadata as a BCP 47 code. (seen in a sample response) |
 | `post.ext.defaultAudioLanguage` | string\|null | Language of the video's audio track as a BCP 47 code. (seen in a sample response) |
@@ -204,6 +206,7 @@ Every field the 48 field-mapped endpoints returning `Post` can carry, with paths
 | `post.ext.in_reply_to_id` | string\|null | Id of the post this row replies to. Null when it answers nothing. |
 | `post.ext.in_reply_to_username` | string\|null | Handle of the account this row replies to. |
 | `post.ext.ip_location` | string\|null | Province the note was published from. Xiaohongshu only, not a self declared location. |
+| `post.ext.is_short` | boolean\|null | youtube/video: true when the video is a YouTube Short. |
 | `post.ext.license` | string\|null | Licence the video is published under, for example youtube or creativeCommon. (seen in a sample response) |
 | `post.ext.locked` | boolean\|null | Whether a Reddit post is locked, so nobody can comment on it. Null where the source that answered does not report it. (only when the fallback source serves) |
 | `post.ext.madeForKids` | boolean\|null | Whether the video is marked as made for kids. YouTube only. (seen in a sample response) |
@@ -244,6 +247,8 @@ Every field the 48 field-mapped endpoints returning `Post` can carry, with paths
 | `post.ext.state` | string\|null | open or closed, for a GitHub issue or pull request. A merged pull request reads closed with merged true. |
 | `post.ext.state_reason` | string\|null | Why a GitHub issue was closed or reopened: completed, not_planned, duplicate or reopened. Null on a pull request and on an issue that was never closed. |
 | `post.ext.subreddit` | string\|null | Reddit subreddit name (search/list items): pass to `/v1/reddit/subreddit/details?subreddit=` |
+| `post.ext.subreddit_icon_url` | string\|null | Link to the icon of the subreddit the post was made in. Null on a post to a person's own profile page and where the source that answered does not report it. Reddit only. |
+| `post.ext.subreddit_subscribers` | number\|null | Member count of the subreddit the post was made in. Null on a post to a person's own profile page and where the source that answered does not report it. Reddit only. |
 | `post.ext.tagged_products` | array\|null | The TikTok Shop products tagged on the video. Empty when it tags none. (only when the fallback source serves) |
 | `post.ext.tags` | array\|null | Video tags set by the creator on YouTube; on a GitHub issue or pull request, its label names, empty when it has none. (on some endpoints only when the fallback source serves) |
 | `post.ext.text_truncated` | boolean\|null | True when content.text is a shortened summary and not the full note. Xiaohongshu only. |

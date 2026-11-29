@@ -79,7 +79,7 @@ Returns public channel information for a YouTube channel including subscriber co
 | `author.display_name` | 100% | Display name or full name |
 | `author.followers` | 100% | Follower or subscriber count as an integer. |
 
-+18 more (types in the full schema): `author` {joined_at, posts_count, url, following, private, verified}; `computed` {content_category, engagement_rate, estimated_reach, language, save_rate}; `author.ext` {bannerExternalUrl, business_hours, contact_email, keywords, links, products, website}. Also in the sample: `author.ext` {country string} (+10 more). Never filled: `author.likes_count`. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `author.ext.public_email`.
++18 more (types in the full schema): `author` {joined_at, posts_count, url, following, private, verified}; `computed` {content_category, engagement_rate, estimated_reach, language, save_rate}; `author.ext` {bannerExternalUrl, business_hours, contact_email, keywords, links, products, website}. Also in the sample: `author.ext` {country string} (+12 more). Never filled: `author.likes_count`. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `author.ext.public_email`.
 
 **Next** `youtube/channel/videos` (`channelId` ← `data.author.id`) - The channel's latest videos. · `youtube/channel/playlists` (`channelId` ← `data.author.id`) - The channel's playlists. · `youtube/channel/community-posts` (`channelId` ← `data.author.id`) - List a YouTube channel's community posts.
 
@@ -398,7 +398,7 @@ Returns a list of recent videos published by a YouTube channel. Each video inclu
 - `since` (optional, string) - Only videos published on or after this date: YYYY-MM-DD (midnight UTC) or an ISO 8601 timestamp. Older videos are left off the page, and the page that reaches one ends the walk: `next_cursor` is not returned and `pagination.stopped_at` is `since`. Pinned videos sit out of date order and never end the walk. The page still costs what a page costs, so a daily poll pays for the pages it walks and no more. · e.g. `2026-09-01`
 - `channelId` (optional, string) - YouTube channel ID
 - `handle` (optional, string) - YouTube channel handle without the @ symbol · e.g. `MrBeast`
-- `sort` (optional, enum: latest | popular | oldest) - Sort by latest, popular or oldest. When a channel cannot be listed in popular order (for example a handle with no channel page), the request answers 400 INVALID_REQUEST at 0 credits and says to call again with sort=latest. sort=oldest lists the channel from its first upload. Those rows come from a listing that prints rounded view counts, so `post.engagement.views` is null on them rather than a rounded number, and likes, comments and duration are null too; pass the ids to POST /v1/youtube/videos for exact counts. Their dates are exact (the free per-video lookup fills them).
+- `sort` (optional, enum: latest | popular | oldest) - Sort by latest, popular or oldest. YouTube has no popular order for a channel with few videos: its whole Videos tab is then listed by view count, most viewed first, and data._warnings says so. When a longer list cannot be read in popular order, the request answers 400 INVALID_REQUEST at 0 credits and says to call again with sort=latest. sort=oldest lists the channel from its first upload. Those rows come from a listing that prints rounded view counts, so `post.engagement.views` is null on them rather than a rounded number, and likes, comments and duration are null too; pass the ids to POST /v1/youtube/videos for exact counts. Their dates are exact (the free per-video lookup fills them).
 - `continuationToken` (optional, string) - Continuation token to get more videos. Get 'continuationToken' from previous response.
 - `includeExtras` (optional, string) - Set to `true` to add the like count and comment count (`post.engagement.likes` / `.comments`) and the video description (`post.ext.description`). For the full per-video detail use /v1/youtube/video. Slows the response slightly.
 - `is_paid_promotions` (optional, string) - Accepted but not applied: the source ignores it on the channel feed, so the page is the channel's latest uploads and `data._warnings` says so. To find sponsored videos, list the channel's videos and read `post.ext.hasPaidProductPlacement` on each one from /v1/youtube/video.
@@ -733,7 +733,7 @@ Searches YouTube videos with the full filter set: sort `order`, `duration`, live
 | `computed.content_category` | Keyword-classified content category… |
 | `computed.engagement_rate` | Computed engagement rate (0..1). |
 
-+14 more (types in the full schema): `computed` {estimated_reach, language, save_rate}; `post.author` {avatar_url, display_name}; `post.content` {duration_seconds, thumbnail_url}; `post.engagement` {comments, likes, views}; `post.ext` {author_country, author_followers, channel_id}; `post.flags` {deleted}. Also in the sample: `post` {url string}; `post.content` {media_urls null}; `post.author` {verified null}; `post.engagement` {shares null, saves null} (+4 more). Page-level: `data.creator_country`, `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.hydration`, `data.walk`.
++14 more (types in the full schema): `computed` {estimated_reach, language, save_rate}; `post.author` {avatar_url, display_name}; `post.content` {duration_seconds, thumbnail_url}; `post.engagement` {comments, likes, views}; `post.ext` {author_country, author_followers, channel_id}; `post.flags` {deleted}. Also in the sample: `post` {url string}; `post.content` {media_urls null}; `post.author` {verified null}; `post.engagement` {shares null, saves null} (+7 more). Page-level: `data.creator_country`, `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.hydration`, `data.walk`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/youtube/search/advanced" \
@@ -895,7 +895,7 @@ Returns detailed information about a specific YouTube video including title, vie
 | `post.author.display_name` | 100% | Author display name |
 | `post.content.duration_seconds` | 100% | Video/clip duration in seconds (null for non-video posts) |
 
-+20 more (types in the full schema): `post.content` {thumbnail_url}; `post.engagement` {comments, likes, views, saves, shares}; `post.author` {username, avatar_url, verified}; `computed` {content_category, engagement_rate, estimated_reach, language, save_rate}; `post.ext` {categoryTitle, description, hasPaidProductPlacement, playback_availability, tags} (+1 more). Page-level: `data.hydration`.
++21 more (types in the full schema): `post.content` {thumbnail_url}; `post.engagement` {comments, likes, views, saves, shares}; `post.author` {username, avatar_url, verified}; `computed` {content_category, engagement_rate, estimated_reach, language, save_rate}; `post.ext` {categoryTitle, description, hasPaidProductPlacement, is_short, playback_availability} (+2 more). Page-level: `data.hydration`.
 
 **Next** `youtube/channel` (`channelId` ← `data.post.ext.channel_id`) - Get YouTube channel info.
 
@@ -963,7 +963,7 @@ Fetches replies to a specific comment on a YouTube video. Each reply includes te
 | `computed.labels_evidence` | When 1, every labelled row also carries… (with `label_evidence=1`) |
 | `comment.author.avatar_url` | URL to comment author profile picture |
 
-+18 more (types in the full schema): `comment.author` {verified}; `comment.engagement` {likes, replies}; `comment.ext` {author_channel_id, author_url}; `comment.flags` {deleted}; `computed.labels` {complaint, injection, low_quality, purchase_intent, question, sentiment, spam, toxic}; `computed` {language}; `computed.country` {confidence, source, value}. Also in the sample: `comment` {url null} (+6 more). Empty on every row the field-health check sampled (22/11/2026), so not returned today: `comment.post_id`. Page-level: `data.comment_language`, `data.comment_recency`, `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.label_share`, `data.labels`, `data.walk`.
++19 more (types in the full schema): `comment.author` {verified}; `comment.engagement` {likes, replies}; `comment.ext` {author_channel_id, author_url, is_channel_owner}; `comment.flags` {deleted}; `computed.labels` {complaint, injection, low_quality, purchase_intent, question, sentiment, spam, toxic}; `computed` {language}; `computed.country` {confidence, source, value}. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `comment.post_id`. Page-level: `data.comment_language`, `data.comment_recency`, `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.label_share`, `data.labels`, `data.walk`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/youtube/video/comment/replies" \
@@ -1011,7 +1011,7 @@ Returns a list of comments on a specific YouTube video. Each comment includes th
 | `comment.post_id` | 100% | ID of the post this comment belongs to |
 | `comment.author.avatar_url` | 100% | URL to comment author profile picture |
 
-+20 more (types in the full schema): `comment.engagement` {likes, replies}; `comment.ext` {author_url, author_channel_id, replies_token}; `computed` {labels_evidence, language}; `comment.author` {verified}; `comment.flags` {deleted}; `computed.labels` {complaint, injection, low_quality, purchase_intent, question, sentiment, spam, toxic}; `computed.country` {confidence, source} (+1 more). Page-level: `data.comment_language`, `data.comment_recency`, `data.comments_disabled`, `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.label_share`, `data.labels`, `data.walk`.
++21 more (types in the full schema): `comment.engagement` {likes, replies}; `comment.ext` {author_url, author_channel_id, is_channel_owner, replies_token}; `computed` {labels_evidence, language}; `comment.author` {verified}; `comment.flags` {deleted}; `computed.labels` {complaint, injection, low_quality, purchase_intent, question, sentiment, spam, toxic}; `computed.country` {confidence} (+2 more). Page-level: `data.comment_language`, `data.comment_recency`, `data.comments_disabled`, `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.label_share`, `data.labels`, `data.walk`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/youtube/video/comments" \
@@ -1106,7 +1106,7 @@ curl -G "https://www.socialcrawl.dev/v1/youtube/video/sponsors" \
 
 ## GET /v1/youtube/video/subtitles - 1 credit (standard)
 
-Returns the downloadable subtitle/caption track files for a YouTube video: each with a language code and name, format, and a direct download `url`. Includes both manual and auto-generated tracks across available subtitle formats (srt, vtt, ttml, …).
+Returns the downloadable subtitle/caption track files for a YouTube video: each with a language code and name, format, and a direct download `url`. Includes manual tracks, auto-generated tracks and machine translations across available subtitle formats (srt, vtt, ttml, …). Each row says `is_auto_generated` (YouTube's speech recognition made the track) and `is_translation` (a machine translation of another track). A video with many languages returns hundreds of rows; send `language` to get one language's tracks only.
 
 **Use when** you want subtitle files to download; video/transcript gives you the words themselves, already split into timed segments.
 **Cost** not cached
@@ -1117,6 +1117,7 @@ Returns the downloadable subtitle/caption track files for a YouTube video: each 
 
 - `url` (required) - Full URL of the YouTube video. · e.g. `https://www.youtube.com/watch?v=dQw4w9WgXcQ`
 - `format` (optional, string) - Subtitle file format filter (e.g. srt, vtt, ttml, json3, srv1).
+- `language` (optional, string) - A caption language code such as en; only that language's tracks are returned.
 
 **Response** `MediaList` rows at `data.items[]`, each `{ languageName, languageCode, format, url }` (inferred from a sample): {languageName string, languageCode string, format string, url string}.
 
@@ -1153,7 +1154,7 @@ curl -G "https://www.socialcrawl.dev/v1/youtube/video/thumbnails" \
 
 ## GET /v1/youtube/video/transcript - 3 credits (custom)
 
-Returns the transcript of a YouTube video as timestamped segments: each with text, start `offset` and `duration` (seconds), language, word count, and speech rate. Supports multiple languages via `language`. Without `language`, the transcript is in the language spoken in the video's original audio when YouTube publishes it, not a dubbed track, even when the video has auto-dubbed audio in other languages; each segment's `lang` says which language you got. When no transcript exists (the owner disabled captions, the video is members-only, login-gated or gone, or no caption track matches the requested language) the endpoint returns 404 RESOURCE_NOT_FOUND with `error.details.reason` set to `captions_disabled`, `members_only`, `login_required`, `no_captions`, or `video_gone`, and no credits are charged. Retrying returns the same result, with one exception: a video uploaded in the last day can answer `captions_disabled` until YouTube generates its automatic captions, so a retry a few hours later can succeed.
+Returns the transcript of a YouTube video as timestamped segments: each with text, start `offset` and `duration` (seconds), language, word count, and speech rate. Supports multiple languages via `language`. Without `language`, the transcript is in the language spoken in the video's original audio when YouTube publishes it, not a dubbed track, even when the video has auto-dubbed audio in other languages; each segment's `lang` says which language you got. When no transcript exists (the owner disabled captions, the video is members-only, login-gated or gone, or no caption track matches the requested language) the endpoint returns 404 RESOURCE_NOT_FOUND with `error.details.reason` set to `captions_disabled`, `members_only`, `login_required`, `no_captions`, or `video_gone`, and no credits are charged. Retrying returns the same result, with one exception: a video uploaded in the last day can answer `captions_disabled` until YouTube generates its automatic captions, so a retry a few hours later can succeed. Send `include=languages` to also get `data.available_languages`, the video's own caption tracks (`code`, `name`, `auto_generated`), so you can choose `language` without a second call; it adds no credits. The list is `[]` when the video has no caption track and `null` when it could not be read.
 
 **Use when** you want it for a single video URL; when the video has no captions the reply is a 404 naming the reason, which is expected rather than a failure.
 **Cost** cache 2592000 s · multi-source (billed once)
@@ -1166,10 +1167,12 @@ Returns the transcript of a YouTube video as timestamped segments: each with tex
 - `moments` (optional, string) - Optional CSV of moment kinds to find in the timestamped transcript: brand, sponsor_read, product_demo, call_to_action. Returns data.moments = [{ kind, start_ms, end_ms, quote }]. Quote is copied from the transcript. Times come from the segments, never from the judge. Today it does not add credits. The step has a time limit: on a very long transcript (above about 7,000 segments, typically a multi-hour stream) or when the judging cannot finish in time, the transcript is returned without data.moments and data._warnings carries moments_unavailable.
 - `brand` (optional, string) - Optional, with moments=. The company or product to look for, so a namesake is not counted.
 - `q` (optional, string) - Optional question about the video, up to 300 characters, for example q=what discount code do they give. Returns data.moments = [{ kind: "answers_query", start_ms, end_ms, quote }] for each stretch of about six transcript lines that states the answer: a stretch that only shares the topic is left out, and a question the video never answers returns an empty list. The quote is one line copied from the transcript and the times come from the segments. Send moments= or q=, not both. If the step cannot run, the transcript is returned without data.moments and data._warnings carries moments_unavailable. Today it does not add credits.
+- `include` (optional, string) - Adds data.available_languages, the video's caption tracks; free.
 
 **Constraints**
 
 - `brand` is a no-op without `moments` - sending it alone is a free 400.
+- `include`: at most 1 comma-separated values; each value one of languages.
 
 **Response** `Transcript` object at `data`, `{ transcript }` (inferred from a sample): `transcript[]` {text string, duration number, offset number, lang string, wordCount number, speechRate number}.
 

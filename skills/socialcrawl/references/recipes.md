@@ -252,7 +252,11 @@ const search = await sc("search/multi", { query: "matcha latte", platforms: "tik
 
 1. `GET /v1/twitter/search/tweets?query=<keyword>&sort=latest&max_items=1000` - repeat with `cursor=<pagination.next_cursor>` until 10000 rows or `has_more=false`. max_items=1000 makes each call walk pages (up to 50) until it holds a thousand tweets and return them together; add max_credits to cap what one call spends. The cursor it returns continues from the last page read.
 
-**Cost** for ten thousand tweets: 50 credits per page (page size not yet measured; quote the whole job with GET /v1/utility/estimate or scripts/estimate.py).
+**Cost** for ten thousand tweets: ≥ 25000 credits held up front (settles 500-25000; the unused hold is refunded); a count or fan-out is unknown, so this is a floor: quote the whole job with GET /v1/utility/estimate or scripts/estimate.py.
+
+| Step | Endpoint | Runs | Hold each | Hold total |
+|------|----------|------|-----------|------------|
+| tweets | `twitter/search/tweets` | 500 | 50 | 25000 |
 
 **Measured** Measured on 25/10/2026: 17 credits in 1 call for ITEMS=25 (the quote held 1). The TypeScript and Python programs both ran.
 

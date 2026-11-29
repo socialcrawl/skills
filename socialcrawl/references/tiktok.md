@@ -221,7 +221,7 @@ Returns the public videos inside a TikTok collection. Each video includes captio
 | `post.author.username` | Author username |
 | `computed.content_category` | Keyword-classified content category… |
 
-+25 more (types in the full schema): `computed` {engagement_rate, estimated_reach, language, save_rate}; `post.author` {avatar_url, display_name, verified}; `post.content` {duration_seconds, media_urls, thumbnail_url}; `post.engagement` {comments, likes, saves, shares, views}; `post.ext` {author_followers, author_following, author_id, author_likes_count} (+6 more). Never filled: `post.flags.nsfw`, `post.flags.pinned`, `post.flags.spoiler`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.hydration`, `data.walk`.
++27 more (types in the full schema): `computed` {engagement_rate, estimated_reach, language, save_rate}; `post.author` {avatar_url, display_name, verified}; `post.content` {duration_seconds, media_urls, thumbnail_url}; `post.engagement` {comments, likes, saves, shares, views}; `post.ext` {author_followers, author_following, author_id, author_likes_count} (+8 more). Never filled: `post.flags.nsfw`, `post.flags.pinned`, `post.flags.spoiler`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.hydration`, `data.walk`.
 
 **Next** `tiktok/post` (`url` ← `data.items[].post.url`) - Get TikTok post details. · `tiktok/video/screen-text` (`url` ← `data.items[].post.url`) - Get TikTok video on-screen text.
 
@@ -447,7 +447,7 @@ Returns public videos tagged at a TikTok place, twenty per page, with full engag
 | `post.published_at` | Post creation timestamp as an ISO 8601 UTC string. |
 | `post.url` | Direct URL to the post on the source platform |
 
-+24 more (types in the full schema): `computed` {content_category, engagement_rate, estimated_reach, language, save_rate}; `post.author` {avatar_url, display_name, verified}; `post.content` {duration_seconds, media_urls, thumbnail_url}; `post.engagement` {comments, likes, saves, shares, views}; `post.ext` {author_id, content_language, download_count} (+5 more). Never filled: `post.flags.nsfw`, `post.flags.spoiler`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.hydration`, `data.walk`.
++25 more (types in the full schema): `computed` {content_category, engagement_rate, estimated_reach, language, save_rate}; `post.author` {avatar_url, display_name, verified}; `post.content` {duration_seconds, media_urls, thumbnail_url}; `post.engagement` {comments, likes, saves, shares, views}; `post.ext` {author_id, captions, content_language} (+6 more). Never filled: `post.flags.nsfw`, `post.flags.spoiler`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.hydration`, `data.walk`.
 
 **Next** `tiktok/song` (`clipId` ← `data.items[].post.ext.music_id`) - Get TikTok song details. · `tiktok/profile/full` (`handle` ← `data.items[].post.author.username`) - TikTok profile, recent posts, and computed analytics in one call.
 
@@ -530,7 +530,7 @@ Returns detailed information about a specific TikTok video including view count,
 | `post.published_at` | Post creation timestamp as an ISO 8601 UTC string. |
 | `post.url` | Direct URL to the post on the source platform |
 
-+31 more (types in the full schema): `computed` {content_category, engagement_rate, estimated_reach, language, save_rate}; `post.author` {avatar_url, display_name, verified}; `post.content` {duration_seconds, media_urls, thumbnail_url}; `post.engagement` {comments, likes, saves, shares, views}; `post.ext` {author_followers, author_following, author_id} (+12 more). Never filled: `post.flags.nsfw`, `post.flags.pinned`, `post.flags.spoiler`. Page-level: `data.hydration`.
++32 more (types in the full schema): `computed` {content_category, engagement_rate, estimated_reach, language, save_rate}; `post.author` {avatar_url, display_name, verified}; `post.content` {duration_seconds, media_urls, thumbnail_url}; `post.engagement` {comments, likes, saves, shares, views}; `post.ext` {author_followers, author_following, author_id} (+13 more). Never filled: `post.flags.nsfw`, `post.flags.pinned`, `post.flags.spoiler`. Page-level: `data.hydration`.
 
 **Next** `tiktok/profile` (`handle` ← `data.post.author.username`) - The creator's profile: followers, likes and bio. · `tiktok/song/videos` (`clipId` ← `data.post.ext.music_id`) - Other videos that use the same sound. · `tiktok/profile/videos` (`handle` ← `data.post.author.username`) - List TikTok user videos. · `tiktok/song` (`clipId` ← `data.post.ext.music_id`) - Get TikTok song details.
 
@@ -806,7 +806,7 @@ Returns a paginated list of recent public videos posted by a TikTok user. Each v
 | `post.author.avatar_url` | 100% | URL to author profile picture |
 | `post.author.display_name` | 100% | Author display name |
 
-+39 more (types in the full schema): `post.content` {duration_seconds, media_urls, thumbnail_url}; `post.engagement` {comments, likes, saves, shares, views}; `post.ext` {author_followers, author_id, download_count, music_id}; `post.flags` {pinned}; `post` {url}; `computed` {content_category, engagement_rate, estimated_reach, labels_evidence, language} (+20 more). Never filled: `post.flags.nsfw`, `post.flags.spoiler`. Page-level: `data.creator_baseline`, `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.format_buckets`, `data.held_back`, `data.hydration`, `data.labels`, `data.walk`.
++40 more (types in the full schema): `post.content` {duration_seconds, media_urls, thumbnail_url}; `post.engagement` {comments, likes, saves, shares, views}; `post.ext` {author_followers, author_id, download_count, music_id}; `post.flags` {pinned}; `post` {url}; `computed` {content_category, engagement_rate, estimated_reach, labels_evidence, language} (+21 more). Never filled: `post.flags.nsfw`, `post.flags.spoiler`. Page-level: `data.creator_baseline`, `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.format_buckets`, `data.held_back`, `data.hydration`, `data.labels`, `data.walk`.
 
 **Next** `tiktok/post` (`url` ← `data.items[].post.url`) - Full details and stats for each video. · `tiktok/post/comments` (`url` ← `data.items[].post.url`) - List TikTok post comments. · `tiktok/video/screen-text` (`url` ← `data.items[].post.url`) - Get TikTok video on-screen text.
 
@@ -863,7 +863,7 @@ Searches TikTok for videos matching a keyword query. Returns a list of matching 
 | `post.author.avatar_url` | 100% | URL to author profile picture |
 | `post.author.display_name` | 100% | Author display name |
 
-+36 more (types in the full schema): `post.content` {duration_seconds, media_urls, thumbnail_url}; `post.engagement` {comments, likes, saves, shares, views}; `post.ext` {author_followers, author_id, download_count, music_id, region}; `post.flags` {pinned}; `post` {url}; `computed` {content_category, engagement_rate, estimated_reach, labels_evidence} (+17 more). Never filled: `post.flags.nsfw`, `post.flags.spoiler`. Page-level: `data.adoption`, `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.hydration`, `data.labels`, `data.relevance`, `data.walk`.
++37 more (types in the full schema): `post.content` {duration_seconds, media_urls, thumbnail_url}; `post.engagement` {comments, likes, saves, shares, views}; `post.ext` {author_followers, author_id, download_count, music_id, region}; `post.flags` {pinned}; `post` {url}; `computed` {content_category, engagement_rate, estimated_reach, labels_evidence} (+18 more). Never filled: `post.flags.nsfw`, `post.flags.spoiler`. Page-level: `data.adoption`, `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.hydration`, `data.labels`, `data.relevance`, `data.walk`.
 
 **Next** `tiktok/post/comments` (`url` ← `data.items[].post.url`) - The comments on each video. · `tiktok/profile` (`handle` ← `data.items[].post.author.username`) - The creator's profile: followers, likes and bio. · `tiktok/post` (`url` ← `data.items[].post.url`) - Get TikTok post details. · `tiktok/video/screen-text` (`url` ← `data.items[].post.url`) - Get TikTok video on-screen text.
 
@@ -913,7 +913,7 @@ Searches TikTok for videos under a specific hashtag. Returns matching videos wit
 | `post.id` | Platform-specific post ID… |
 | `post.published_at` | Post creation timestamp as an ISO 8601 UTC string. |
 
-+33 more (types in the full schema): `computed` {content_category, engagement_rate, estimated_reach, labels_evidence, language, save_rate}; `computed.labels` {ai_style, ai_written, injection, intent, mention, niche, quality, sponsored}; `post.author` {avatar_url, display_name, verified}; `post.content` {duration_seconds, media_urls} (+14 more). Never filled: `post.flags.nsfw`, `post.flags.spoiler`. Page-level: `data.adoption`, `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.hydration`, `data.labels`, `data.walk`.
++34 more (types in the full schema): `computed` {content_category, engagement_rate, estimated_reach, labels_evidence, language, save_rate}; `computed.labels` {ai_style, ai_written, injection, intent, mention, niche, quality, sponsored}; `post.author` {avatar_url, display_name, verified}; `post.content` {duration_seconds, media_urls} (+15 more). Never filled: `post.flags.nsfw`, `post.flags.spoiler`. Page-level: `data.adoption`, `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.hydration`, `data.labels`, `data.walk`.
 
 **Next** `tiktok/post` (`url` ← `data.items[].post.url`) - Full details and stats for each video. · `tiktok/profile` (`handle` ← `data.items[].post.author.username`) - The creator's profile: followers, likes and bio. · `tiktok/video/screen-text` (`url` ← `data.items[].post.url`) - Get TikTok video on-screen text. · `tiktok/profile/videos` (`handle` ← `data.items[].post.author.username`) - List TikTok user videos.
 
@@ -1046,7 +1046,7 @@ Returns the top-ranked videos for a keyword query on TikTok. Rows are posts only
 | `post.id` | Platform-specific post ID… |
 | `post.published_at` | Post creation timestamp as an ISO 8601 UTC string. |
 
-+29 more (types in the full schema): `computed` {content_category, engagement_rate, estimated_reach, language, save_rate}; `post.author` {avatar_url, display_name, verified}; `post.content` {duration_seconds, media_urls, thumbnail_url}; `post.engagement` {comments, likes, saves, shares, views}; `post.ext` {author_followers, author_following, author_id} (+10 more). Never filled: `post.flags.nsfw`, `post.flags.spoiler`. Page-level: `data.adoption`, `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.hydration`, `data.walk`.
++30 more (types in the full schema): `computed` {content_category, engagement_rate, estimated_reach, language, save_rate}; `post.author` {avatar_url, display_name, verified}; `post.content` {duration_seconds, media_urls, thumbnail_url}; `post.engagement` {comments, likes, saves, shares, views}; `post.ext` {author_followers, author_following, author_id} (+11 more). Never filled: `post.flags.nsfw`, `post.flags.spoiler`. Page-level: `data.adoption`, `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.hydration`, `data.walk`.
 
 **Next** `tiktok/post` (`url` ← `data.items[].post.url`) - Get TikTok post details. · `tiktok/video/screen-text` (`url` ← `data.items[].post.url`) - Get TikTok video on-screen text. · `tiktok/profile/videos` (`handle` ← `data.items[].post.author.username`) - List TikTok user videos. · `tiktok/song/videos` (`clipId` ← `data.items[].post.ext.music_id`) - List TikTok videos using a song.
 
@@ -1199,7 +1199,7 @@ Returns videos that use a specific TikTok sound/song. Each video includes engage
 | `post.author.username` | Author username |
 | `computed.content_category` | Keyword-classified content category… |
 
-+23 more (types in the full schema): `computed` {engagement_rate, estimated_reach, language, save_rate}; `post.author` {avatar_url, display_name, verified}; `post.content` {duration_seconds, media_urls, thumbnail_url}; `post.engagement` {comments, likes, saves, shares, views}; `post.ext` {author_id, content_language, music_id, region} (+4 more). Never filled: `post.ext.author_followers`, `post.ext.author_following`, `post.ext.author_likes_count`, `post.ext.author_posts_count`, `post.flags.nsfw`, `post.flags.spoiler`. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `post.ext.author_sec_uid`. Page-level: `data.adoption`, `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.hydration`, `data.walk`.
++24 more (types in the full schema): `computed` {engagement_rate, estimated_reach, language, save_rate}; `post.author` {avatar_url, display_name, verified}; `post.content` {duration_seconds, media_urls, thumbnail_url}; `post.engagement` {comments, likes, saves, shares, views}; `post.ext` {author_id, captions, content_language, music_id} (+5 more). Never filled: `post.ext.author_followers`, `post.ext.author_following`, `post.ext.author_likes_count`, `post.ext.author_posts_count`, `post.flags.nsfw`, `post.flags.spoiler`. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `post.ext.author_sec_uid`. Page-level: `data.adoption`, `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.hydration`, `data.walk`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/tiktok/song/videos" \

@@ -22,6 +22,7 @@ Every field the 32 field-mapped endpoints returning `CommentList` can carry, wit
 | `comment.ext.author_type` | string\|null | Whether the commenter is a member (user) or a page (company). LinkedIn only. |
 | `comment.ext.author_url` | string\|null | URL of the commenter's channel or profile page. On Facebook it is Facebook's own profile link when the source sends one, else `https://www.facebook.com/profile.php?id=` with the numeric id, which `/v1/facebook/profile` accepts; null for a commenter known only by `comment.ext.author_profile_token`. |
 | `comment.ext.author_urn` | string\|null | The commenter's LinkedIn member URN (ACoAA...), the id the profile lookups take; null for a page. LinkedIn only. |
+| `comment.ext.card` | object\|null | The link card or live broadcast card on an X reply, in the same shape as post.ext.card. Null when the reply has none or the source that answered sends no card. X only. (seen in a sample response) |
 | `comment.ext.content_language` | string\|null | ISO 639-1 language tag for this comment, when the source reports one. X writes `zxx` / `und` for no linguistic content; those collapse to null. (on some endpoints only when the fallback source serves) |
 | `comment.ext.controversiality` | number\|null | Reddit's controversiality flag, 1 when up and down votes are roughly balanced and 0 otherwise. |
 | `comment.ext.depth` | number\|null | Reddit comment nesting depth as the source reports it: 0 on a top-level comment, 1 on a direct reply, and so on. Present when the thread arrived flat and was re-nested into `replies[]`, so you can verify that nesting independently. |
@@ -30,6 +31,7 @@ Every field the 32 field-mapped endpoints returning `CommentList` can carry, wit
 | `comment.ext.feedback_id` | string\|null | Facebook comment feedback id: feeds `/v1/facebook/post/comment/replies` (only when the fallback source serves) |
 | `comment.ext.has_previous_replies` | boolean\|null | Whether the thread has more replies than comment.replies carries. LinkedIn only. |
 | `comment.ext.ip_location` | string\|null | Province the commenter posted from. Xiaohongshu only, not a profile location. |
+| `comment.ext.is_channel_owner` | boolean\|null | `/v1/youtube/video/comments` and `/v1/youtube/video/comment/replies`: true when the video's own channel wrote the comment, false otherwise. (only when the fallback source serves) |
 | `comment.ext.is_edited` | boolean\|null | Whether the comment was edited. |
 | `comment.ext.is_submitter` | boolean\|null | Whether the commenter also wrote the post they are replying under: Reddit's OP badge and LinkedIn's Author badge. |
 | `comment.ext.media` | array | The stickers, GIFs, photos and videos attached to the comment, in order; null when it has none. A comment that is only a sticker or a GIF has `text: null` and its attachment here. Facebook only. |
@@ -44,6 +46,7 @@ Every field the 32 field-mapped endpoints returning `CommentList` can carry, wit
 | `comment.ext.previous_replies_token` | string\|null | Cursor to load the earlier replies of a LinkedIn comment thread. |
 | `comment.ext.published_at_epoch` | number\|null | Raw Unix epoch for `published_at` (present only when the upstream sent a numeric epoch that was normalised to the ISO 8601 string). (seen in a sample response) |
 | `comment.ext.quote_count` | number\|null | How many quote-posts this comment has, when the source reports it. On X a reply is a tweet, so this is the same figure `post.ext.quote_count` carries on tweet endpoints. |
+| `comment.ext.quoted_post` | object\|null | The post this reply quotes. It is a different post by a different author. (seen in a sample response) |
 | `comment.ext.reaction_counts` | array\|null | Reaction counts by type. |
 | `comment.ext.removed_by` | string\|null |  |
 | `comment.ext.replies_token` | string\|null | YouTube reply continuation token: pass to `/v1/youtube/video/comment/replies?continuationToken=` (only when the fallback source serves) |
