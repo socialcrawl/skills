@@ -140,6 +140,29 @@ def package_bytes() -> bytes:
     return payload.getvalue()
 
 
+def package_entries(data: bytes) -> list[tuple[str, tuple[int, ...], int, int, bytes]] | None:
+    """What a package holds: each entry's name, time, mode, method and
+    content, in order. None when the bytes are not a readable zip."""
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            return [
+                (i.filename, tuple(i.date_time), i.external_attr, i.compress_type, archive.read(i))
+                for i in archive.infolist()
+            ]
+    except (zipfile.BadZipFile, OSError, ValueError):
+        return None
+
+
+def package_is_current(actual: bytes, expected: bytes) -> bool:
+    """Current when the package holds the same entries as a fresh build.
+    Compressed bytes are not compared: zlib builds (stock zlib, zlib-ng)
+    deflate the same file to different bytes."""
+    if actual == expected:
+        return True
+    held = package_entries(actual)
+    return held is not None and held == package_entries(expected)
+
+
 def safe_sync_destination(destination: Path) -> None:
     resolved_root = ROOT.resolve()
     resolved_destination = destination.resolve()
@@ -219,7 +242,7 @@ def validate() -> list[str]:
     expected_package = package_bytes()
     if not PACKAGE.is_file():
         issues.append("socialcrawl.skill is missing")
-    elif PACKAGE.read_bytes() != expected_package:
+    elif not package_is_current(PACKAGE.read_bytes(), expected_package):
         issues.append("socialcrawl.skill is stale; run python scripts/build_skill.py")
 
     for relative, fragments in PRICING_INVARIANTS.items():

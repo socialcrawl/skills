@@ -32,6 +32,10 @@ X_POST_LANES = (
     "twitter/community/tweets",
 )
 
+AUTHOR_LANES = ("twitter/tweet", "twitter/user/tweets", "twitter/search/tweets", "twitter/user/media")
+
+AUTHOR_STATS_LANES = ("twitter/user/tweets", "twitter/search/tweets", "twitter/user/media")
+
 REDDIT_POST_LANES = (
     "reddit/subreddit",
     "reddit/post",
@@ -75,12 +79,27 @@ def notes() -> str:
     return text[start: end if end != -1 else len(text)]
 
 
+def led_note(endpoint: str) -> str:
+    """The note rows whose endpoint cell (the first column) names one endpoint."""
+    return "\n".join(
+        l for l in notes().split("\n")
+        if l.startswith("| ") and f"`{endpoint}`" in l.split(" | ", 1)[0]
+    )
+
+
 def note(endpoint: str) -> str:
     """The note rows that name one endpoint."""
     return "\n".join(l for l in notes().split("\n") if f"`{endpoint}`" in l)
 
 
 class NoteCase(SkillCase):
+    def assertLedNote(self, endpoint: str, *fragments: str) -> None:
+        text = led_note(endpoint)
+        self.assertTrue(text, f"no Endpoint Behaviour Notes row is led by `{endpoint}`")
+        for fragment in fragments:
+            with self.subTest(endpoint=endpoint, fragment=fragment):
+                self.assertIn(fragment, text)
+
     def assertNote(self, endpoint: str, *fragments: str) -> None:
         text = note(endpoint)
         self.assertTrue(text, f"no Endpoint Behaviour Notes row names `{endpoint}`")
@@ -126,18 +145,23 @@ class XArticles(NoteCase):
 class XCardsAndAuthors(NoteCase):
     def test_api_318_card_on_every_post_lane(self) -> None:
         for endpoint in X_POST_LANES:
-            self.assertNote(endpoint, "post.ext.card")
+            self.assertLedNote(endpoint, "post.ext.card")
         self.assertNote("twitter/tweet/replies", "comment.ext.card")
         self.assertNote("twitter/tweet", "broadcast", "site_username", "summary_large_image")
 
-    def test_api_319_author_leaves_on_post_rows(self) -> None:
-        for endpoint in X_POST_LANES:
-            self.assertNote(
-                endpoint,
-                "post.ext.author_bio", "post.ext.author_joined_at",
-                "post.ext.author_listed_count", "post.ext.author_professional_type",
-                "null on a backup",
-            )
+    def test_api_319_author_leaves_on_the_four_lanes_that_carry_them(self) -> None:
+        # Scope corrected in the upgrade log 29/11/2026 after the example
+        # captures: bio and join date on four lanes, listed count and
+        # professional type on three, none on community rows or reply rows.
+        for endpoint in AUTHOR_LANES:
+            self.assertLedNote(endpoint, "post.ext.author_bio", "post.ext.author_joined_at")
+        for endpoint in AUTHOR_STATS_LANES:
+            self.assertLedNote(endpoint, "post.ext.author_listed_count", "post.ext.author_professional_type")
+        self.assertLedNote("twitter/tweet", "null on a backup")
+        for endpoint in ("twitter/community/tweets", "twitter/tweet/replies"):
+            with self.subTest(endpoint=endpoint):
+                self.assertNotIn("post.ext.author_bio", led_note(endpoint))
+        self.assertLedNote("twitter/tweet", "`twitter/community/tweets` rows", "comment rows of `twitter/tweet/replies`")
         self.assertIn("post.ext.author_joined_at", ref("schemas/PostList.md"))
 
     def test_api_320_profile_leaves_are_not_promised_on_a_backup(self) -> None:
