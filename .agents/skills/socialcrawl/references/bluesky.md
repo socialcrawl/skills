@@ -88,7 +88,7 @@ curl -G "https://www.socialcrawl.dev/v1/bluesky/profile" \
 
 ## GET /v1/bluesky/search - 1 credit (standard)
 
-Searches public Bluesky posts by keyword and returns up to 100 posts in one page, in the unified Post shape under `data.items[]`: each item is `{ post: { id, url, content, author, engagement, flags, published_at } }`. `post.id` is the post's record key, `post.url` is its bsky.app permalink, `engagement.likes` / `comments` / `shares` are the like, reply and repost counts, and `published_at` is when the author wrote it. Newest first by default; `sort=top` uses Bluesky's top ranking instead. Narrow with `since` / `until`, `lang` and `author`. There is no cursor: to reach older posts with the default `sort=latest`, call again with `until` set to the oldest `published_at` you received. A query that matches nothing returns an empty `items` list.
+Searches public Bluesky posts by keyword and returns up to 100 posts in one page, in the unified Post shape under `data.items[]`: each item is `{ post: { id, url, content, author, engagement, flags, published_at } }`. `post.id` is the post's record key, `post.url` is its bsky.app permalink, `engagement.likes` / `comments` / `shares` are the like, reply and repost counts, and `published_at` is when the author wrote it. Newest first by default; `sort=top` uses Bluesky's top ranking instead. Narrow with `since` / `until`, `lang` and `author`. There is no cursor: to reach older posts with the default `sort=latest`, call again with `until` set to the oldest `published_at` you received. A query that matches nothing returns an empty `items` list. `post.ext.langs` lists the languages the author tagged the post with (for example `["en"]`), null when the post declares none. Send `include=country` to read where each author says they are, from their own bio and display name (Bluesky has no location field): see `include` for what is read. Free.
 
 **Use when** you want to find what people post about a topic, newest first or top ranked, filtered by date, language or author; set until to the oldest date to go further back.
 **Cost** cache 120 s
@@ -102,6 +102,7 @@ Searches public Bluesky posts by keyword and returns up to 100 posts in one page
 - `until` (optional, string) - Only posts written before this time. Same format as `since`. Set it to the oldest `published_at` of your last call to fetch the next older batch; the boundary is compared to the second, so a post from that same second can repeat, and deduplicating on `post.id` removes it.
 - `lang` (optional, string) - Only posts tagged with this language, as a code such as `en`, `ja` or `ko`.
 - `author` (optional, string) - Only posts by this account: a handle such as `espn.com` or a `did` such as `did:plc:...`. An account that does not exist returns an empty list.
+- `include` (optional, enum: country) - Send `country` to fill `post.ext.author_location` and `post.ext.author_country` on every post from the author's declared bio text: each author's Bluesky bio and display name are read in the same call, and the line that names a place lands as written, with its ISO country code. Bluesky has no location field, so this is what the account says about itself, not where a post was made; null when the bio names no single country. Only clear text counts: a flag, a pin or `based in`, a place such as `from Soweto` or `Cape Town`, a `City, Country` line; a club or a lone city word (`Orlando Pirates fan`) is not a location. Free: no extra credit. When some bios could not be read, those rows keep null and `data._warnings` carries `country_partial`.
 
 **Response** `PostList` rows at `data.items[]`, each `{ computed, post }` ([full schema](schemas/PostList.md))
 
@@ -114,7 +115,7 @@ Searches public Bluesky posts by keyword and returns up to 100 posts in one page
 | `computed.content_category` | Keyword-classified content category… |
 | `computed.engagement_rate` | Computed engagement rate (0..1). |
 
-+9 more (types in the full schema): `computed` {estimated_reach, language, save_rate}; `post.author` {avatar_url, display_name}; `post.engagement` {comments, likes, shares}; `post.flags` {deleted}. Also in the sample: `post` {url string}; `post.author` {verified boolean}. Never filled: `post.content.duration_seconds`, `post.content.media_urls`, `post.content.thumbnail_url`, `post.engagement.saves`, `post.engagement.views`, `post.flags.nsfw`, `post.flags.pinned`, `post.flags.spoiler`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`.
++10 more (types in the full schema): `computed` {estimated_reach, language, save_rate}; `post.author` {avatar_url, display_name}; `post.engagement` {comments, likes, shares}; `post.flags` {deleted}; `post.ext` {langs}. Also in the sample: `post` {url string}; `post.author` {verified boolean}. Never filled: `post.content.duration_seconds`, `post.content.media_urls`, `post.content.thumbnail_url`, `post.engagement.saves`, `post.engagement.views`, `post.flags.nsfw`, `post.flags.pinned`, `post.flags.spoiler`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/bluesky/search" \
@@ -162,7 +163,7 @@ curl -G "https://www.socialcrawl.dev/v1/bluesky/user/followers" \
 
 ## GET /v1/bluesky/user/posts - 1 credit (standard)
 
-Returns a Bluesky user's feed, 30 posts a page, newest first with a pinned post on top: uri, record text, author info, embeds, replyCount, repostCount, likeCount, quoteCount, and indexedAt. Reposts appear in the feed as the original post. Pass either `handle` or `user_id` (Bluesky calls user IDs `did`). By default the feed holds the user's posts, their reposts and the threads they reply to themselves; `filter` narrows or widens it. Pass the returned cursor back to page further back through the whole history.
+Returns a Bluesky user's feed, 30 posts a page, newest first with a pinned post on top: uri, record text, author info, embeds, replyCount, repostCount, likeCount, quoteCount, and indexedAt. `post.ext.langs` lists the languages the author tagged the post with (for example `["en"]`), null when the post declares none. Reposts appear in the feed as the original post. Pass either `handle` or `user_id` (Bluesky calls user IDs `did`). By default the feed holds the user's posts, their reposts and the threads they reply to themselves; `filter` narrows or widens it. Pass the returned cursor back to page further back through the whole history.
 
 **Use when** you want it for an account's posts, passing either handle or user_id (the did); narrow it with filter, and pass the cursor back to page through the whole history.
 **Cost** cache 600 s · multi-source (billed once)
@@ -192,7 +193,7 @@ Returns a Bluesky user's feed, 30 posts a page, newest first with a pinned post 
 | `computed.content_category` | Keyword-classified content category… |
 | `computed.engagement_rate` | Computed engagement rate (0..1). |
 
-+9 more (types in the full schema): `computed` {estimated_reach, language, save_rate}; `post.author` {avatar_url, display_name}; `post.engagement` {comments, likes, shares}; `post.flags` {deleted}. Also in the sample: `post` {url string}; `post.author` {verified boolean}; `post.ext` {hashtags null, mentions null}. Never filled: `post.content.duration_seconds`, `post.content.media_urls`, `post.content.thumbnail_url`, `post.engagement.saves`, `post.engagement.views`, `post.flags.nsfw`, `post.flags.pinned`, `post.flags.spoiler`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.walk`.
++10 more (types in the full schema): `computed` {estimated_reach, language, save_rate}; `post.author` {avatar_url, display_name}; `post.engagement` {comments, likes, shares}; `post.flags` {deleted}; `post.ext` {langs}. Also in the sample: `post` {url string}; `post.author` {verified boolean}; `post.ext` {hashtags null, mentions null}. Never filled: `post.content.duration_seconds`, `post.content.media_urls`, `post.content.thumbnail_url`, `post.engagement.saves`, `post.engagement.views`, `post.flags.nsfw`, `post.flags.pinned`, `post.flags.spoiler`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.walk`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/bluesky/user/posts" \

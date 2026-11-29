@@ -57,7 +57,7 @@ curl -G "https://www.socialcrawl.dev/v1/bing/images" \
 
 ## GET /v1/bing/rank - 5 credits (advanced)
 
-Returns whether a domain or a URL path ranks on Bing for a search, its best position, and every matching result with its position, link, title and page, scanning up to 200 positions in one call.
+Returns whether a domain or a URL path ranks on Bing for a search, its best position, and every matching result with its position, link, title and page, scanning up to 200 positions in one call. A scan that stops short of `depth` with no match, or with `all_matches=true`, is a refunded 503 you can retry, never a `found: false` that was not a complete scan.
 
 **Use when** you want to track where a site ranks on Bing for a keyword, including positions search does not reach.
 **Cost** cache 1800 s

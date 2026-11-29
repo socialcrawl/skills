@@ -1,0 +1,17 @@
+{
+  "name": "socialcrawl",
+  "description": "The SocialCrawl agent skill: live social, commerce and research data from 95 platforms through one API, with the exact credit price of every endpoint.",
+  "owner": {
+    "name": "SocialCrawl",
+    "url": "https://www.socialcrawl.dev"
+  },
+  "plugins": [
+    {
+      "name": "socialcrawl",
+      "source": "./",
+      "description": "Fetch profiles, posts, comments, reviews, search results, transcripts, ads, products, places, jobs and finance data from TikTok, Instagram, YouTube, X, LinkedIn, Reddit, Amazon, Google and 87 more platforms through the SocialCrawl API, with per-endpoint pricing and a cost gate.",
+      "category": "data",
+      "keywords": ["social-media", "scraping", "api", "tiktok", "instagram", "youtube", "twitter", "linkedin", "reddit", "reviews", "ecommerce", "research"]
+    }
+  ]
+}

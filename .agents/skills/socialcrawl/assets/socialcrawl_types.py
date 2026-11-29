@@ -238,6 +238,9 @@ class AuthorExt(TypedDict, total=False):
     verified_legacy: Optional[bool]
     identity_verified: Optional[bool]
     verification_reason: Optional[str]
+    verification_type: Optional[str]
+    affiliates_count: Optional[float]
+    affiliate_label: Optional[str]
     instagram_followers: Optional[float]
     instagram_verified: Optional[bool]
     page_verification: Optional[str]
@@ -275,6 +278,8 @@ class AuthorExt(TypedDict, total=False):
     contact_email: Optional[str]
     public_phone: Optional[str]
     public_email_source: Optional[str]
+    public_email_via: Optional[str]
+    public_email_verified: Optional[bool]
     public_phone_source: Optional[str]
     similar_source: Optional[str]
     instagram_username: Optional[str]
@@ -379,6 +384,7 @@ class AuthorExt(TypedDict, total=False):
     bannerExternalUrl: Optional[str]
     madeForKids: Optional[bool]
     hiddenSubscriberCount: Optional[bool]
+    default_language: Optional[str]
     related_playlists: Optional[AuthorExtRelatedPlaylists]
     topic_ids: Optional[List[str]]
     unsubscribed_trailer: Optional[str]
@@ -393,6 +399,7 @@ class AuthorExt(TypedDict, total=False):
     weekly_active_users: Optional[float]
     weekly_contributions: Optional[float]
     rules_text: Optional[str]
+    rules_status: Optional[str]
     language: Optional[str]
     stars: Optional[float]
     forks: Optional[float]
@@ -557,6 +564,18 @@ class PostExtMusic(TypedDict, total=False):
     artist: Optional[str]
     is_original: bool
 
+class PostExtStoryLocationsItem(TypedDict, total=False):
+    id: str
+    name: Optional[str]
+    address: Optional[str]
+    city: Optional[str]
+    lat: Optional[float]
+    lng: Optional[float]
+
+class PostExtStoryPollsItem(TypedDict, total=False):
+    question: Optional[str]
+    options: List[str]
+
 class PostExtLocation(TypedDict, total=False):
     id: Optional[str]
     name: Optional[str]
@@ -599,6 +618,7 @@ class PostExtQuotedPost(TypedDict, total=False):
     engagement: PostExtQuotedPostEngagement
     published_at: str
     quote_count: float
+    partial: bool
 
 class PostExtRetweetedPostAuthor(TypedDict, total=False):
     id: str
@@ -613,6 +633,31 @@ class PostExtRetweetedPostEngagement(TypedDict, total=False):
     shares: float
     saves: float
 
+class PostExtRetweetedPostQuotedPostAuthor(TypedDict, total=False):
+    id: str
+    username: str
+    display_name: str
+    verified: bool
+
+class PostExtRetweetedPostQuotedPostEngagement(TypedDict, total=False):
+    views: float
+    likes: float
+    comments: float
+    shares: float
+    saves: float
+
+class PostExtRetweetedPostQuotedPost(TypedDict, total=False):
+    id: str
+    url: str
+    author: PostExtRetweetedPostQuotedPostAuthor
+    text: Optional[str]
+    media_urls: Optional[List[str]]
+    thumbnail_url: Optional[str]
+    engagement: PostExtRetweetedPostQuotedPostEngagement
+    published_at: str
+    quote_count: float
+    partial: bool
+
 class PostExtRetweetedPost(TypedDict, total=False):
     id: str
     url: str
@@ -623,6 +668,24 @@ class PostExtRetweetedPost(TypedDict, total=False):
     engagement: PostExtRetweetedPostEngagement
     published_at: str
     quote_count: float
+    partial: bool
+    quoted_post: Optional[PostExtRetweetedPostQuotedPost]
+
+class PostExtArticleBlocksItemLinksItem(TypedDict, total=False):
+    text: str
+    url: str
+
+class PostExtArticleBlocksItemStylesItem(TypedDict, total=False):
+    style: str
+    offset: float
+    length: float
+
+class PostExtArticleBlocksItem(TypedDict, total=False):
+    type: str
+    text: Optional[str]
+    url: Optional[str]
+    links: List[PostExtArticleBlocksItemLinksItem]
+    styles: List[PostExtArticleBlocksItemStylesItem]
 
 class PostExtReactionCountsItem(TypedDict, total=False):
     type: str
@@ -832,6 +895,10 @@ class PostExtAd(TypedDict, total=False):
     landing_page_url: Optional[str]
     profile_web_link: str
     is_active: bool
+    text_source: str
+    text_kind: str
+    advertiser_id: str
+    text_is_template: bool
     end_date_iso: str
     last_shown_date: float
     display_format: str
@@ -975,6 +1042,9 @@ class PostExt(TypedDict, total=False):
     author_followers: Optional[float]
     author_bio_link: Optional[str]
     author_bio: Optional[str]
+    author_joined_at: Optional[str]
+    author_listed_count: Optional[float]
+    author_professional_type: Optional[str]
     author_cover_url: Optional[str]
     author_keywords: Optional[str]
     author_verified_type: Optional[str]
@@ -998,14 +1068,22 @@ class PostExt(TypedDict, total=False):
     region: Optional[str]
     counts_approximate: Optional[bool]
     ran_as_ad: Optional[bool]
+    created_by_ai: Optional[bool]
     tagged_products: Optional[List[Any]]
     subreddit: Optional[str]
     title: Optional[str]
     selftext: Optional[str]
     link_domain: Optional[str]
+    locked: Optional[bool]
+    archived: Optional[bool]
+    award_count: Optional[float]
+    crosspost_count: Optional[float]
+    edited_at: Optional[str]
+    share_count: Optional[float]
     upvote_ratio: Optional[float]
     flair: Optional[str]
     content_language: Optional[str]
+    langs: Optional[List[str]]
     removed: Optional[bool]
     removed_by: Optional[str]
     type: Optional[str]
@@ -1051,6 +1129,11 @@ class PostExt(TypedDict, total=False):
     story_mentions: Optional[List[str]]
     story_links: Optional[List[str]]
     story_reshared_posts: Optional[List[str]]
+    story_hashtags: Optional[List[str]]
+    story_locations: Optional[List[PostExtStoryLocationsItem]]
+    story_polls: Optional[List[PostExtStoryPollsItem]]
+    story_music_audio_ids: Optional[List[str]]
+    story_sticker_types: Optional[List[str]]
     location: Optional[PostExtLocation]
     media: Optional[List[PostExtMediaItem]]
     top_comments: Optional[List[PostExtTopCommentsItem]]
@@ -1064,6 +1147,18 @@ class PostExt(TypedDict, total=False):
     retweeted_post: Optional[PostExtRetweetedPost]
     quote_count: Optional[float]
     article_url: Optional[str]
+    article_preview: Optional[str]
+    card: Optional[Dict[str, Any]]
+    article_id: Optional[str]
+    article_title: Optional[str]
+    article_text: Optional[str]
+    article_markdown: Optional[str]
+    article_blocks: Optional[List[PostExtArticleBlocksItem]]
+    article_media_urls: Optional[List[str]]
+    article_cover_url: Optional[str]
+    article_word_count: Optional[float]
+    article_published_at: Optional[str]
+    article_updated_at: Optional[str]
     all_media_urls: Optional[List[str]]
     reaction_counts: Optional[List[PostExtReactionCountsItem]]
     share_urn: Optional[str]
@@ -1114,6 +1209,7 @@ class PostExt(TypedDict, total=False):
     videoPublishedAt: Optional[str]
     description: Optional[str]
     default_language: Optional[str]
+    live_broadcast: Optional[str]
     localizations: Optional[Dict[str, Any]]
     playlist_item_id: Optional[str]
     playlist_owner_channel_id: Optional[str]
@@ -1254,6 +1350,31 @@ class CommentExtLookup(TypedDict, total=False):
     position_hint: str
     post_comment_count: float
 
+class CommentExtQuotedPostAuthor(TypedDict, total=False):
+    id: str
+    username: str
+    display_name: str
+    verified: bool
+
+class CommentExtQuotedPostEngagement(TypedDict, total=False):
+    views: float
+    likes: float
+    comments: float
+    shares: float
+    saves: float
+
+class CommentExtQuotedPost(TypedDict, total=False):
+    id: str
+    url: str
+    author: CommentExtQuotedPostAuthor
+    text: Optional[str]
+    media_urls: Optional[List[str]]
+    thumbnail_url: Optional[str]
+    engagement: CommentExtQuotedPostEngagement
+    published_at: str
+    quote_count: float
+    partial: bool
+
 class CommentExt(TypedDict, total=False):
     replies_token: Optional[str]
     replies_cursor: Optional[str]
@@ -1304,6 +1425,8 @@ class CommentExt(TypedDict, total=False):
     quote_count: Optional[float]
     views: Optional[float]
     saves: Optional[float]
+    quoted_post: Optional[CommentExtQuotedPost]
+    card: Optional[Dict[str, Any]]
 
 class Comment(TypedDict, total=False):
     id: str
@@ -1435,6 +1558,7 @@ class WebPagePage(TypedDict, total=False):
     page_count: Optional[float]
     total_page_count: Optional[float]
     page_state: WebPagePagePageState
+    served: bool
     native: WebPagePageNative
     extraction_check: WebPagePageExtractionCheck
     fetch: WebPagePageFetch

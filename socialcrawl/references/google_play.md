@@ -147,7 +147,7 @@ curl -G "https://www.socialcrawl.dev/v1/google_play/app-listings-search" \
 
 ## GET /v1/google_play/app-reviews - 5-9 credits (request-shaped)
 
-Returns a unified ReviewList of Google Play user reviews for an app, keyed by its package name (`app_id` on every review's `entity_id`). Each review carries the star rating, full text, reviewer name + avatar, helpful-vote count, developer `responses[]` (reply text + date), publish date, and `url`, the review's own page on Google Play (built from the app id and the review id, so a quote can be cited): on the SAME canonical `Review` shape used by Amazon, Google Shopping, and Trustpilot. Google reviews have no title (always null). `depth` returns reviews in batches of 150 and rounds up to the next batch (depth=200 returns up to 300), at most 600, all in one call for 5 credits.
+Returns a unified ReviewList of Google Play user reviews for an app, keyed by its package name (`app_id` on every review's `entity_id`). Each review carries the star rating, full text, reviewer name + avatar, helpful-vote count, developer `responses[]` (reply text + date), publish date, and `url`, the review's own page on Google Play (built from the app id and the review id, so a quote can be cited): on the SAME canonical `Review` shape used by Amazon, Google Shopping, and Trustpilot. Google reviews have no title (always null). `depth` returns reviews in batches of 150 and rounds up to the next batch (depth=200 returns up to 300), at most 600, all in one call for 5 credits. An app that is listed but has no reviews returns an empty list; an id that is not listed is a 404.
 
 **Use when** you want to read what users say about one app; reviews come back in batches of 150, up to 600 in total. **Not for** both stores at once with themes and sentiment over time (prism/app-reviews).
 **Cost** price moves with `label` · cache 300 s · multi-source (billed once)
@@ -162,12 +162,12 @@ Returns a unified ReviewList of Google Play user reviews for an app, keyed by it
 - `depth` (optional, integer) - Number of reviews to retrieve (default 150, rounded up to a multiple of 150, max 600). One call at any depth costs 5 credits. · e.g. `150`
 - `sort_by` (optional, enum: newest | most_relevant) - Review ordering: `newest` (default) or `most_relevant`. The App Store's `most_recent` and `mostRecent` are read as `newest`, with a `_warnings` line. · e.g. `newest`
 - `rating` (optional, integer) - Filter to a single star rating (1-5). Verified working on this store (measured 06/09/2026: `rating=5` returns 150 five-star reviews, `rating=1` returns 150 one-star). The Apple App Store has no equivalent filter upstream.
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the page, and the page that reaches one ends the walk: `next_cursor` is not returned and `pagination.stopped_at` is `since`. Sending it sets the newest-first sort shown in this endpoint's sort parameter (any other sort value is a free 400). The page still costs what a page costs, so you pay for the pages you walk and no more. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the page, and the page that reaches one ends the walk: `next_cursor` is not returned and `pagination.stopped_at` is `since`. Sending it sets the newest-first sort shown in this endpoint's sort parameter. If you send another sort, the results keep that ranking and rows before the date are left off each page. The walk then does not stop at the date, a page left with no rows is free, and `_warnings` says so. The page still costs what a page costs, so you pay for the pages you walk and no more. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `label` (sentiment | issue | reports | incentivized | injection; paid: reports, incentivized, injection) · `label_evidence` (1) · `reports` → [labels](api-overview.md#labels-relevance-and-quality); `until` → [date window](api-overview.md#date-window-since-until)
 
 **Constraints**
 
-- `since` requires `sort_by=newest` (auto-injected when `sort_by` is absent; a different value is a free 400).
+- `since` sets `sort_by=newest` when `sort_by` is absent. Another `sort_by` (for example `sort_by=top`) is served in that ranking, with every row checked against the window.
 - `reports`, `label_evidence` are no-ops without `label` - sending one alone is a free 400.
 - `goal`, `fit_tokens` are no-ops without `fit` - sending one alone is a free 400.
 - `label`: at most 5 comma-separated values.

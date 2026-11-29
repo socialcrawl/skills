@@ -219,6 +219,7 @@ Bound the spend with the row cap param where the endpoint offers one — on thos
 | `GET /v1/facebook/profile/posts` | `include=engagement` | 1 | 1 | 4 | **4** | up to 3 rows; `limit` is not a row cap |
 | `GET /v1/facebook/search/groups` | `include=details` | 1 | 1 | 11 | **11** | up to 10 rows; `limit` is not a row cap |
 | `GET /v1/facebook/search/pages` | `include=details` | 1 | 1 | 11 | **11** | up to 10 rows; `limit` is not a row cap |
+| `GET /v1/facebook/search/posts` | `include=country` | 1 | 1 | 9 | **9** | up to 8 rows; `limit` is not a row cap |
 | `GET /v1/facebook/search/videos` | `include=details` | 1 | 1 | 8 | **8** | up to 7 rows; `limit` is not a row cap |
 | `GET /v1/google/ad` | `include=first_shown` | 5 | 0 | 5 | **5** | up to 1 rows; `limit` is not a row cap |
 | `GET /v1/instagram/location/posts` | `include=country` | 5 | 1 | 68 | **68** | up to 63 rows; `limit` is not a row cap |
@@ -230,6 +231,7 @@ Bound the spend with the row cap param where the endpoint offers one — on thos
 | `GET /v1/instagram/search/hashtag` | `include=country` | 1 | 1 | 31 | **31** | up to 30 rows; `limit` is not a row cap |
 | `GET /v1/instagram/search/popular` | `include=engagement` | 1 | 1 | 13 | **13** | `limit` caps rows + credits (max 12) |
 | `GET /v1/instagram/search/profiles` | `include=about` | 1 | 2 | 17 | **25** | `limit` caps rows + credits (max 12); **defaults to top 8** |
+| `GET /v1/instagram/search/reels` | `include=engagement` | 1 | 1 | 31 | **31** | up to 30 rows; `limit` is not a row cap |
 | `GET /v1/instagram/search/reels` | `include=creator` | 1 | 2 | 61 | **61** | up to 30 rows; `limit` is not a row cap |
 | `GET /v1/instagram/search/reels` | `include=country` | 1 | 1 | 31 | **31** | up to 30 rows; `limit` is not a row cap |
 | `GET /v1/instagram/similar` | `include=profile` | 5 | 1 | 25 | **85** | `limit` caps rows + credits (max 80); **defaults to top 20** |
@@ -244,8 +246,10 @@ Bound the spend with the row cap param where the endpoint offers one — on thos
 | `GET /v1/redfin/property` | `include=details` | 1 | 1 | 2 | **2** | up to 1 rows; `limit` is not a row cap |
 | `GET /v1/telegram/search` | `include=details` | 2 | 1 | 12 | **12** | `limit` caps rows + credits (max 10) |
 | `GET /v1/threads/search` | `include=engagement` | 1 | 1 | 21 | **21** | up to 20 rows; `limit` is not a row cap |
+| `GET /v1/threads/search` | `include=country` | 1 | 2 | 41 | **41** | up to 20 rows; `limit` is not a row cap |
 | `GET /v1/threads/search/users` | `include=profile` | 1 | 1 | 13 | **13** | `limit` caps rows + credits (max 12) |
 | `GET /v1/threads/user/posts` | `include=engagement` | 1 | 1 | 16 | **16** | up to 15 rows; `limit` is not a row cap |
+| `GET /v1/threads/user/posts` | `include=country` | 1 | 2 | 3 | **3** | up to 1 rows; `limit` is not a row cap |
 | `GET /v1/tiktok/adlibrary/search` | `include=ad` | 5 | 1 | 17 | **17** | `limit` caps rows + credits (max 12) |
 | `GET /v1/tiktok/collection/videos` | `include=exact_counts` | 1 | 1 | 11 | **11** | up to 10 rows; `limit` is not a row cap |
 | `GET /v1/tiktok/effect/videos` | `include=exact_counts` | 1 | 1 | 11 | **11** | up to 10 rows; `limit` is not a row cap |

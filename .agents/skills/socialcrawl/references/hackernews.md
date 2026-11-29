@@ -23,7 +23,7 @@
 Returns public profile information for a Hacker News user (id, username, bio (`about`), karma, and account-creation date) mapped to the unified Author schema. HN has no follower / following / posts_count / verified concept, so those unified fields resolve to null.
 
 **Use when** you want to check who someone is on Hacker News. The site has no follower or post counts, so those come back empty.
-**Cost** cache 900 s
+**Cost** cache 900 s · multi-source (billed once)
 **Paging** none
 
 **Query params**
@@ -51,7 +51,7 @@ curl -G "https://www.socialcrawl.dev/v1/hackernews/profile" \
 
 ## GET /v1/hackernews/search - 1-9 credits (request-shaped)
 
-Searches Hacker News stories, comments, and front-page items via the Algolia HN API. Defaults to story-only results sorted by relevance. The HN Algolia index only exposes `created_at_i` for numeric filtering, so use `numericFilters` for date windows (e.g. `created_at_i>1700000000`). Results come back in the unified Post shape under `data.items[]`, NOT as raw Algolia hits: each item is `{ post: { id, url, content, author, engagement, flags, published_at }, computed }`. `post.url` is the Hacker News discussion permalink; the submitted article link is at `post.content.media_urls`; `post.engagement.likes` is the HN points score and `post.engagement.comments` is `num_comments`.
+Searches Hacker News stories, comments, and front-page items. Defaults to story-only results sorted by relevance. The Hacker News search index only exposes `created_at_i` for numeric filtering, so use `numericFilters` for date windows (e.g. `created_at_i>1700000000`). Results come back in the unified Post shape under `data.items[]`, NOT as raw search hits: each item is `{ post: { id, url, content, author, engagement, flags, published_at }, computed }`. `post.url` is the Hacker News discussion permalink; the submitted article link is at `post.content.media_urls`; `post.engagement.likes` is the HN points score and `post.engagement.comments` is `num_comments`.
 
 **Use when** you want to find discussions by keyword, then pass a story id to the story endpoint for its details or its comments.
 **Cost** price moves with `label` · cache 120 s
@@ -60,9 +60,9 @@ Searches Hacker News stories, comments, and front-page items via the Algolia HN 
 
 **Query params**
 
-- `query` (required) - Free-text search term. · e.g. `claude code`
-- `tags` (optional, string) - Algolia tag filter: comma-separated. Common values: "story", "comment", "poll", "show_hn", "ask_hn", "front_page", "author_<username>". Defaults to "story".
-- `numericFilters` (optional, string) - Algolia numeric filter expression on `created_at_i` (the only filterable numeric attribute): e.g. "created_at_i>1700000000". Combine with commas for AND. No filter is applied by default.
+- `query` (optional, string) - Free-text search term. Send query, tags, or both: with `tags` alone (for example `tags=author_pg`) every item matching the tags is returned, in the search index's ranking. · e.g. `claude code`
+- `tags` (optional, string) - Tag filter: comma-separated. Common values: "story", "comment", "poll", "show_hn", "ask_hn", "front_page", "author_<username>". Defaults to "story".
+- `numericFilters` (optional, string) - Numeric filter expression on `created_at_i` (the only filterable numeric attribute): e.g. "created_at_i>1700000000". Combine with commas for AND. No filter is applied by default.
 - `hitsPerPage` (optional, integer) - Hits per page (1-1000). Defaults to 30.
 - `page` (optional, integer) - 0-indexed page number for pagination.
 - `ai_written_threshold` (optional, string) - Optional, only with label=ai_written and exclude=ai_written. The p (0 to 1) at which exclude=ai_written drops a post. Default 0.95 (level likely). 0.71 also drops possible posts: more AI posts go, and more posts by people with them.
@@ -71,6 +71,7 @@ Searches Hacker News stories, comments, and front-page items via the Algolia HN 
 
 **Constraints**
 
+- Provide at least one of `query`, `tags`.
 - `ai_written_threshold` is a no-op without `label` - sending it alone is a free 400.
 - `relevance_threshold`, `relevant_to` are no-ops without `relevance` - sending one alone is a free 400.
 - `goal`, `fit_tokens` are no-ops without `fit` - sending one alone is a free 400.
@@ -161,7 +162,7 @@ Returns story metadata for a single HN item mapped to the unified Post schema: t
 | `computed.content_category` | Keyword-classified content category… |
 | `computed.engagement_rate` | Computed engagement rate (0..1). |
 
-+6 more (types in the full schema): `computed` {estimated_reach, language, save_rate}; `post.content` {media_urls}; `post.engagement` {likes}; `post.flags` {deleted}. Also in the sample: `post` {url string}; `post.content` {thumbnail_url null, duration_seconds null}; `post.author` {display_name null, avatar_url null, verified null}; `post.engagement` {views null, shares null, saves null}; `post.flags` {nsfw null, spoiler null, pinned null}; `post.ext` {hashtags null} (+1 more). Empty on every row the field-health check sampled (22/11/2026), so not returned today: `post.engagement.comments`.
++6 more (types in the full schema): `computed` {estimated_reach, language, save_rate}; `post.content` {media_urls}; `post.engagement` {likes}; `post.flags` {deleted}. Also in the sample: `post` {url string}; `post.content` {thumbnail_url null, duration_seconds null}; `post.author` {display_name null, avatar_url null, verified null}; `post.engagement` {views null, shares null, saves null}; `post.flags` {nsfw null, spoiler null, pinned null}; `post.ext` {hashtags null} (+1 more). Empty on every row the field-health check sampled (22/11/2026), so not returned today: `post.engagement.comments`, `post.ext.description`.
 
 **Next** `hackernews/story/comments` (`id` ← `data.post.id`) - The comment thread on the story. · `hackernews/profile` (`handle` ← `data.post.author.username`) - Get a Hacker News user profile.
 
@@ -173,7 +174,7 @@ curl -G "https://www.socialcrawl.dev/v1/hackernews/story" \
 
 ## GET /v1/hackernews/story/comments - 1 credit (standard)
 
-Returns the whole comment tree for a story under `data.items[]`, in the unified Comment shape: each entry carries `id`, `author`, `text`, `published_at`, the HN permalink at `url`, its direct-reply count at `engagement.replies`, and its nested replies at `replies[]`, recursively. Algolia serves the entire thread in one response, so there is no cursor and nothing is left behind. Note that a story's `num_comments` on the search index counts every node ever posted, including ones the thread no longer shows, so it can exceed the tree returned here. Same upstream call as `/v1/hackernews/story`, with the CommentList archetype selecting the `children` list.
+Returns the whole comment tree for a story under `data.items[]`, in the unified Comment shape: each entry carries `id`, `author`, `text`, `published_at`, the HN permalink at `url`, its direct-reply count at `engagement.replies`, and its nested replies at `replies[]`, recursively. The whole thread is served in one response, so there is no cursor and nothing is left behind. Note that a story's `num_comments` on the search index counts every node ever posted, including ones the thread no longer shows, so it can exceed the tree returned here. Same upstream call as `/v1/hackernews/story`, with the CommentList archetype selecting the `children` list.
 
 **Use when** you want the discussion under a story rather than the story's own details. The whole tree arrives in one call, nested replies included, so there is no cursor to follow.
 **Cost** cache 300 s

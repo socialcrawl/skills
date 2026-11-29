@@ -148,10 +148,10 @@ curl -G "https://www.socialcrawl.dev/v1/jobs/bing/search" \
 
 ## GET /v1/jobs/google/search - 1 credit (standard)
 
-Returns the job listings Google Jobs gathers from employers' sites and job boards for a query, 10 a page: title, the employer (job.company.name) and the site Google found the job on (job.ext.job_provider), location, description, employment type, the apply link (job.apply_url) and every site the job is listed on with its own apply link (job.ext.apply_options), the salary where Google shows one (job.ext.salary_min, salary_max, salary_currency, salary_interval), and how long ago it was posted in Google's words (job.ext.posted_label, for example 3 days ago; job.listed_at stays null because Google gives no date). Google's job attributes such as benefits come in job.ext.attributes. location narrows the search to a place in Google's own form, for example New York,New York,United States. Pass the returned cursor for the next page.
+Returns the job listings Google Jobs gathers from employers' sites and job boards for a query, 10 a page: title, the employer (job.company.name) and the site Google found the job on (job.ext.job_provider), location, description, employment type, the apply link (job.apply_url) and every site the job is listed on with its own apply link (job.ext.apply_options), the salary where Google shows one (job.ext.salary_min, salary_max, salary_currency, salary_interval), and how long ago it was posted in Google's words (job.ext.posted_label, for example 3 days ago; job.listed_at stays null because Google gives no date). Google's job attributes such as benefits come in job.ext.attributes. location narrows the search to a place in Google's own form, for example New York,New York,United States. Pass the returned cursor for the next page. While the main source is down, a backup source answers page 1 only, with no next cursor, and its rows have no description, attributes, workplace types, company rating or logo, and one apply site.
 
 **Use when** you want to find jobs across many boards in one search, compare where a job is posted, or track openings for a role or company.
-**Cost** cache 120 s
+**Cost** cache 120 s · multi-source (billed once)
 **Empty results** An upstream 404 means "zero items", not "not found" - you get `200 {items: []}` and a refund.
 **Paging** cursor · ≈10/page (observed once) · depth unknown · N items ≈ ceil(N/10) x 1 credits
 
@@ -521,7 +521,7 @@ curl -G "https://www.socialcrawl.dev/v1/jobs/linkedin/search" \
 
 ## GET /v1/jobs/salary - 1 credit (standard)
 
-Returns min, max, mean, and median pay for a job title in a country, broken out hourly, daily, weekly, monthly, and yearly, plus the local currency. Use GET /v1/jobs/salary/titles first when the title is uncertain.
+Returns min, max, mean, and median pay for a job title in a country, broken out hourly, daily, weekly, monthly, and yearly, plus the local currency. The timestamp in the answer is the source's own value passed through as is, and it can be invalid, so do not use it as a freshness date. A country the source holds no salary data for answers 404 and the call is refunded. Use GET /v1/jobs/salary/titles first when the title is uncertain.
 
 **Use when** Use it after salary/titles when you have a known title and want the pay band for that country.
 **Cost** cache 1800 s

@@ -17,7 +17,7 @@
 
 ## GET /v1/npm/package - 1 credit (standard)
 
-Returns one published version of an npm package, the latest by default: the package name (`post.id` and `post.ext.title`), its npm page and description (`post.content.text`). `post.ext.npm` adds the version, licence, homepage, repository, keywords, maintainers by username, its dependencies, peer dependencies and supported engines, and the tarball link with its integrity hash, unpacked size and file count. A package or version npm does not have answers 404 and is not charged.
+Returns one published version of an npm package, the latest by default: the package name (`post.id` and `post.ext.title`), its npm page and description (`post.content.text`). `post.ext.npm` adds the version, licence, homepage, repository, keywords, maintainers by username, its dependencies, peer dependencies and supported engines, the tarball link with its integrity hash, unpacked size and file count, and the package's downloads over the last 7 days (`downloads_weekly`) and the last 30 days (`downloads_monthly`), counted by npm across all versions; they are null when npm's download counts do not answer. A package or version npm does not have answers 404 and is not charged, and the error message says which: no package by that name (the name is not published), or no such version of a package that is.
 
 **Use when** you want to check a dependency before adding it, audit what a version pulls in, or verify a download.
 **Cost** cache 600 s · multi-source (billed once)

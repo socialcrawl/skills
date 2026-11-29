@@ -1,6 +1,6 @@
 # SocialCrawl Reference Index
 
-Built from **95 platforms, 802 endpoints** - the Freshness Check in SKILL.md compares the live `data.stats` against these totals. Pick the platform row, open its file, read the TOC at the top, then only the section you need.
+Built from **95 platforms, 806 endpoints** - the Freshness Check in SKILL.md compares the live `data.stats` against these totals. Pick the platform row, open its file, read the TOC at the top, then only the section you need.
 
 ## Platforms
 
@@ -13,8 +13,8 @@ Built from **95 platforms, 802 endpoints** - the Freshness Check in SKILL.md com
 | Instagram | 44 | GET | [instagram.md](instagram.md) |
 | YouTube | 32 | GET/POST | [youtube.md](youtube.md) |
 | Facebook | 33 | GET | [facebook.md](facebook.md) |
-| Twitter/X | 18 | GET | [twitter.md](twitter.md) |
-| LinkedIn | 77 | GET | [linkedin.md](linkedin.md) |
+| Twitter/X | 20 | GET | [twitter.md](twitter.md) |
+| LinkedIn | 78 | GET | [linkedin.md](linkedin.md) |
 | Reddit | 14 | GET | [reddit.md](reddit.md) |
 | Threads | 6 | GET | [threads.md](threads.md) |
 | Pinterest | 7 | GET | [pinterest.md](pinterest.md) |
@@ -83,7 +83,7 @@ Built from **95 platforms, 802 endpoints** - the Freshness Check in SKILL.md com
 
 | Platform | Endpoints | Methods | Reference |
 |----------|-----------|---------|-----------|
-| GitHub | 13 | GET | [github.md](github.md) |
+| GitHub | 14 | GET | [github.md](github.md) |
 | Hacker News | 5 | GET | [hackernews.md](hackernews.md) |
 | Product Hunt (current launches feed) | 5 | GET | [producthunt.md](producthunt.md) |
 | Tavily (web search/extract/crawl) | 4 | GET | [tavily.md](tavily.md) |
@@ -146,7 +146,7 @@ Built from **95 platforms, 802 endpoints** - the Freshness Check in SKILL.md com
 | Yandex | 2 | GET | [yandex.md](yandex.md) |
 | Zillow | 3 | GET | [zillow.md](zillow.md) |
 
-Prism endpoints (`/v1/prism/*`) fan out across many platforms and fold the legs into one report (URL lookup, comment harvesting, reputation, share-of-voice, AI consensus answers, crisis radar, creator vetting, video/app/product intelligence). A few composites keep their platform's own path (e.g. `{platform}/profile/full`, `reddit/omni-search`) and are documented in that platform's reference. Monitors (`/v1/monitors/*`) re-run any recipe on a cadence and deliver each result to a signed webhook. Cohorts (`/v1/cohorts/*` + `/v1/cohort-queries/*`) invert social listening: you upload a panel of public identities and ask which of *them* posted your keywords. Both are stateful resource families, **not** registry endpoints, so neither is part of the 802 count, and they use POST/PUT/PATCH/DELETE in addition to GET.
+Prism endpoints (`/v1/prism/*`) fan out across many platforms and fold the legs into one report (URL lookup, comment harvesting, reputation, share-of-voice, AI consensus answers, crisis radar, creator vetting, video/app/product intelligence). A few composites keep their platform's own path (e.g. `{platform}/profile/full`, `reddit/omni-search`) and are documented in that platform's reference. Monitors (`/v1/monitors/*`) re-run any recipe on a cadence and deliver each result to a signed webhook. Cohorts (`/v1/cohorts/*` + `/v1/cohort-queries/*`) invert social listening: you upload a panel of public identities and ask which of *them* posted your keywords. Both are stateful resource families, **not** registry endpoints, so neither is part of the 806 count, and they use POST/PUT/PATCH/DELETE in addition to GET.
 
 **Withdrawn platforms:** Brave Search, Shopify are registered but soft-disabled - every endpoint returns `503 SERVICE_UNAVAILABLE` and never bills, pending a re-source. Say withdrawn, not unsupported.
 
@@ -365,6 +365,7 @@ One line per endpoint for grep, not for reading: `grep -i transcript references/
 - GET github/repo/issues: repository prs title body author labels open closed state dates pull requests appear too
 - GET github/repo/readme: repository plain file content ready feed model project write summary fields
 - GET github/repo/releases: repository recent newest tag name release notes publish date prerelease flag downloadable files track
+- GET github/repo/star-history: repository week many stars gained since created oldest running total draws curve split day
 - GET github/repo/top-issues: feature request complaint repository picked reactions much discussed fast users dislike without paging through
 - GET github/search: issues pull requests across match query body labels state plus total number matches syntax
 - GET github/search/repos: repositories match query name owner description main language star fork open issue counts last
@@ -568,6 +569,7 @@ One line per endpoint for grep, not for reading: `grep -i transcript references/
 - GET linkedin/post/comments: commenter name comment text reaction counts reply count pinned edited flags timestamps top level
 - GET linkedin/post/comments/replies: comment replier name reply text reaction counts timestamps pass together url expand thread
 - GET linkedin/post/reactions: reactors people reacted name headline profile url reaction left see liked praised optionally filtered
+- GET linkedin/post/reposters: members reshared handle name profile url picture plus total count reposts comes back empty
 - GET linkedin/post/reposts: resharer name added commentary engagement counts publish time see amplified reactions reacted comments replied stats metrics
 - GET linkedin/post/transcript: video spoken text answers reason captions repost original shares search said charged actually comes subtitles
 - GET linkedin/post/with-comments: together packed payload thread prefer plus schema
@@ -734,7 +736,7 @@ One line per endpoint for grep, not for reading: `grep -i transcript references/
 - GET reddit/profile: user account total karma post comment award split cake day bio avatar banner trophy
 - GET reddit/profile/comments: account comment history newest deeper search index reaches metered credits try query author name
 - GET reddit/profile/posts: user account submitted newest body ext selftext score comment count upvote ratio flair media
-- GET reddit/search: posts matching keyword across title score comment count subreddit permalink body ext selftext holds
+- GET reddit/search: posts row scored relevance query default none dropped send filter drop topic rows matching
 - GET reddit/search/comments: matching phrase comment index parent post inline ext title subreddit score url lives reply
 - GET reddit/search/media: image video posts carry gallery content urls plus title score comment count subreddit visual batch
 - GET reddit/subreddit: posts title body score comment count author permalink creation timestamp community feed noting timeframe
@@ -873,6 +875,7 @@ One line per endpoint for grep, not for reading: `grep -i transcript references/
 - GET twitch/user/schedule: stream channel segment start time end title categories cancellation flags planned streams expect null
 - GET twitch/user/videos: title url view count duration seconds language game thumbnail available qualities channel highlights uploads
 - GET twitter/ai-search: powered xai grok written answer plain english question posts cited sources many searches model
+- GET twitter/article: text whole body plain markdown blocks title images cover word count post published says scrape
 - GET twitter/community: details name description member count rules creation date url group itself tweets posted inside
 - GET twitter/community/tweets: recent posted inside text engagement counts author info activity group details stats metrics
 - GET twitter/profile: user account public follower count following tweet bio banner image urls verification status handle batch
@@ -883,6 +886,7 @@ One line per endpoint for grep, not for reading: `grep -i transcript references/
 - GET twitter/search/tweets: matching keyword phrase text retweet reply bookmark view counts media attachments author info creation
 - GET twitter/search/users: accounts matching name handle keyword display bio avatar follower following tweet counts location verification
 - GET twitter/tweet: details text retweet reply quote counts media attachments author info creation timestamp url complete price stock
+- GET twitter/tweet/quotes: posts quote post checked against asked stated partial coverage see quoted launch announcement said price stock
 - GET twitter/tweet/replies: reply text author info counts creation time itself url conversation cursor walks deeper threads
 - GET twitter/tweet/retweeters: accounts retweeted handle display name bio follower counts privacy flag join date url see
 - GET twitter/tweet/transcript: video attached including auto generated captions carries spoken words media attachment speech subtitles

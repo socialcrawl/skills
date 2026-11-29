@@ -54,7 +54,7 @@ Like phrase-trends, but keyed on a category code from the /content_analysis/cate
 
 - `category_code` (required) - Numeric category code from the /content_analysis/categories taxonomy (e.g. 10021 = Apparel). · e.g. `10021`
 - `date_from` (required) - Start of the date range (yyyy-mm-dd). · e.g. `2025-01-01`
-- `date_to` (optional, string) - End of the date range (yyyy-mm-dd); defaults to today.
+- `date_to` (optional, string) - End of the date range (yyyy-mm-dd). Omit it to end at the newest data the index holds. A date of today or later is moved to yesterday (UTC), with a `_warnings` line, because the index refuses a window that ends today.
 - `date_group` (optional, enum: day | week | month) - Bucket size: day, week, or month (default month). · e.g. `month`
 - `internal_list_limit` (optional, integer) - Cap on internal arrays per bucket (1-20).
 - `filters` (optional, string) - Advanced filter expression as a JSON array (≤8 conditions) over the citation fields listed by /content_analysis/filters, applied before the buckets are counted. Example: [["country","=","DE"]] for German-hosted citations, or [["language","=","de"]] for German-language ones.
@@ -129,7 +129,7 @@ Returns a time series (one row per day/week/month bucket) of mention volume and 
 
 - `keyword` (required) - Brand or term to trend. · e.g. `openai`
 - `date_from` (required) - Start of the date range (yyyy-mm-dd). · e.g. `2025-01-01`
-- `date_to` (optional, string) - End of the date range (yyyy-mm-dd); defaults to today.
+- `date_to` (optional, string) - End of the date range (yyyy-mm-dd). Omit it to end at the newest data the index holds. A date of today or later is moved to yesterday (UTC), with a `_warnings` line, because the index refuses a window that ends today.
 - `date_group` (optional, enum: day | week | month) - Bucket size: day, week, or month (default month). · e.g. `month`
 - `page_type` (optional, enum: ecommerce | news | blogs | message-boards | organization) - Narrow to one or more page types (comma-separated): ecommerce, news, blogs, message-boards, organization.
 - `internal_list_limit` (optional, integer) - Cap on internal arrays per bucket (1-20).

@@ -65,12 +65,12 @@ Returns Product Hunt's ranked launches for one day, week, month or year, back to
 
 **Query params**
 
-- `period` (optional, enum: daily | weekly | monthly | yearly) - daily (default), weekly, monthly or yearly. · e.g. `daily`
+- `period` (optional, enum: daily | weekly | monthly | yearly) - daily (default), weekly, monthly or yearly. day, week, month and year are accepted too. · e.g. `daily`
 - `date` (optional, string) - The day to read, YYYY-MM-DD, for a daily board. Default today. · e.g. `2014-06-10`
 - `year` (optional, integer, 2013-2100) - The year, for a weekly, monthly or yearly board.
 - `month` (optional, integer, 1-12) - The month, 1 to 12, for a monthly board.
 - `week` (optional, integer, 1-53) - The ISO week, 1 to 53, for a weekly board.
-- `limit` (optional, integer, 1-20) - Rows to return, 1 to 20. Default 20.
+- `limit` (optional, integer, 1-20) - Rows to return, up to 20. Default 20. A page can hold fewer rows than asked for, because promoted placements are left out of it; data._warnings says so.
 - `cursor` (optional, string) - Continuation token from a previous response's pagination block, passed back with the same parameters. Omit for the first page.
 - `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `max_pages` (1-50) → [walks](api-overview.md#search-filters-and-multi-page-walks); `max_items` (1-5000) · `max_credits` (1-100000) → [one-call walks](api-overview.md#get-more-in-one-call-max_items-max_credits-max_pages); `until` → [date window](api-overview.md#date-window-since-until)
@@ -95,7 +95,7 @@ curl "https://www.socialcrawl.dev/v1/producthunt/leaderboard" \
 
 ## GET /v1/producthunt/product - 1 credit (standard)
 
-Returns one Product Hunt product: tagline, description, website and domain, followers, review count and rating, number of launches, categories, social links and screenshots, plus its latest launch with upvotes, launch-day upvotes, comments, launch number and daily, weekly and monthly rank. include_launches adds every launch the product has had.
+Returns one Product Hunt product: tagline, description, website and domain, followers, review count and rating, number of launches, categories, social links and screenshots, plus its latest launch with upvotes, launch-day upvotes, comments, launch number and daily, weekly and monthly rank. include_launches adds every launch the product has had, and `launches_partial`: when the launches cannot be read in time, the product still comes back complete with `launches` empty and `launches_partial: true` (not cached, so a retry can read them), at the same price.
 
 **Use when** you want to profile a product and see how its latest launch performed. Set include_launches to get every launch.
 **Cost** cache 900 s
@@ -131,7 +131,7 @@ Returns the discussion under a product's launch, threads flattened in order with
 **Query params**
 
 - `url` (required) - A Product Hunt product link or slug, for example notion. · e.g. `notion`
-- `limit` (optional, integer, 1-20) - Rows to return, 1 to 20. Default 20.
+- `limit` (optional, integer, 1-20) - Rows to return, up to 20. Default 20. A page can hold fewer rows than asked for, because promoted placements are left out of it; data._warnings says so.
 - `cursor` (optional, string) - Continuation token from a previous response's pagination block, passed back with the same parameters. Omit for the first page.
 - `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `max_pages` (1-50) → [walks](api-overview.md#search-filters-and-multi-page-walks); `max_items` (1-5000) · `max_credits` (1-100000) → [one-call walks](api-overview.md#get-more-in-one-call-max_items-max_credits-max_pages); `until` → [date window](api-overview.md#date-window-since-until)
@@ -167,7 +167,7 @@ Returns the products in one Product Hunt topic: name, tagline, link, logo, follo
 **Query params**
 
 - `topic` (optional, string) - A topic slug, for example artificial-intelligence. · e.g. `artificial-intelligence`
-- `limit` (optional, integer, 1-20) - Rows to return, 1 to 20. Default 20.
+- `limit` (optional, integer, 1-20) - Rows to return, up to 20. Default 20. A page can hold fewer rows than asked for, because promoted placements are left out of it; data._warnings says so.
 - `cursor` (optional, string) - Continuation token from a previous response's pagination block, passed back with the same parameters. Omit for the first page.
 - **Shared controls** `max_pages` (1-50) → [walks](api-overview.md#search-filters-and-multi-page-walks); `max_items` (1-5000) · `max_credits` (1-100000) → [one-call walks](api-overview.md#get-more-in-one-call-max_items-max_credits-max_pages)
 

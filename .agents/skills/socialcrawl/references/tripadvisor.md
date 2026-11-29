@@ -516,12 +516,12 @@ Returns a unified ReviewList of traveler reviews for a TripAdvisor place, keyed 
 - `visit_type` (optional, enum: families | couples | solo | business | friends) - Filter by traveler type: families | couples | solo | business | friends.
 - `search_reviews_keyword` (optional, string) - Only return reviews containing this keyword.
 - `translate` (optional, boolean) - Translate reviews to the place's domain language (default true). The `translated` flag + `original_language` are always returned.
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the page, and the page that reaches one ends the walk: `next_cursor` is not returned and `pagination.stopped_at` is `since`. Sending it sets the newest-first sort shown in this endpoint's sort parameter (any other sort value is a free 400). The page still costs what a page costs, so you pay for the pages you walk and no more. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the page, and the page that reaches one ends the walk: `next_cursor` is not returned and `pagination.stopped_at` is `since`. Sending it sets the newest-first sort shown in this endpoint's sort parameter. If you send another sort, the results keep that ranking and rows before the date are left off each page. The walk then does not stop at the date, a page left with no rows is free, and `_warnings` says so. The page still costs what a page costs, so you pay for the pages you walk and no more. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `label` (sentiment | issue | reports | incentivized | injection; paid: reports, incentivized, injection) · `label_evidence` (1) · `reports` → [labels](api-overview.md#labels-relevance-and-quality); `until` → [date window](api-overview.md#date-window-since-until)
 
 **Constraints**
 
-- `since` requires `sort_by=most_recent` (auto-injected when `sort_by` is absent; a different value is a free 400).
+- `since` sets `sort_by=most_recent` when `sort_by` is absent. Another `sort_by` (for example `sort_by=top`) is served in that ranking, with every row checked against the window.
 - `reports`, `label_evidence` are no-ops without `label` - sending one alone is a free 400.
 - `goal`, `fit_tokens` are no-ops without `fit` - sending one alone is a free 400.
 - `label`: at most 5 comma-separated values.

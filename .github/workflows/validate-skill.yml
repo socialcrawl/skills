@@ -17,3 +17,7 @@ jobs:
           python-version: "3.12"
       - name: Run package tests
         run: python -m unittest tests/test_skill_package.py -v
+      # Upgrade-log contract rows, held surfaces and install channels. The
+      # backend parity checks skip here: the endpoint reference is not public.
+      - name: Run sync and distribution tests
+        run: python -m unittest discover -s tests -v

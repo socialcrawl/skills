@@ -142,7 +142,7 @@ curl -G "https://www.socialcrawl.dev/v1/google/adlibrary/advertisers/search" \
 
 ## GET /v1/google/ai-overview - 1 credit (standard)
 
-Returns the AI Overview Google shows at the top of its results for a query. `answer` is the text, `blocks` keep Google's layout (paragraphs, headings, lists with their items, tables as rows) with the sources each block rests on, and `sources` lists the cited pages numbered from 1 (index, url, title, site, snippet), the shape GET /v1/perplexity/research answers in. A query Google shows no AI Overview for returns 404 and is not charged. An answer takes about 10 to 15 seconds.
+Returns the AI Overview Google shows at the top of its results for a query. `answer` is the text, `blocks` keep Google's layout (paragraphs, headings, lists with their items, tables as rows) with the sources each block rests on, and `sources` lists the cited pages numbered from 1 (index, url, title, site, snippet), the shape GET /v1/perplexity/research answers in. A query Google shows no AI Overview for returns 404 and is not charged. An answer takes about 10 to 15 seconds. Two identical queries in flight at once share one upstream read: the second waits for the first and can take as long, yet reports `cached: true`.
 
 **Use when** you want to track what Google's AI says about a brand or topic, see which pages it cites, or monitor answers by country.
 **Cost** cache 120 s
@@ -293,8 +293,8 @@ Returns the full Google Business Profile (Maps / Knowledge Panel) for a local bu
 - `keyword` (optional, string) - Business name + address (e.g. 'Irving Farm New York 645 5th Ave'). Use cid/place_id when known for an exact match. · e.g. `Irving Farm New York 645 5th Ave`
 - `cid` (optional, string) - Google customer id (cid) of the place: the most reliable identifier.
 - `place_id` (optional, string) - Google place_id of the place.
-- `location_name` (optional, string) - Geographic context as 'City,Region,Country'. Without it, a keyword that looks Polish (a Polish postcode or Polish-only letters) is searched in Poland and every other keyword in 'New York,New York,United States'.
-- `language_name` (optional, string) - Result language (default 'English').
+- `location_name` (optional, string) - Geographic context as 'City,Region,Country'. Applied to keyword lookups only: without it, a keyword that looks Polish (a Polish postcode or Polish-only letters) is searched in Poland and every other keyword in 'New York,New York,United States'. A lookup by cid or place_id ignores it, and data._warnings says so.
+- `language_name` (optional, string) - Result language (default 'English'). Applied to keyword lookups only: a lookup by cid or place_id ignores it, and data._warnings says so.
 
 **Constraints**
 
@@ -460,7 +460,7 @@ curl -G "https://www.socialcrawl.dev/v1/google/business/questions" \
 
 ## GET /v1/google/business/reviews - 5-54 credits (request-shaped)
 
-Returns the Google reviews of one place on Google Maps, newest first by default: full text (translated into `language` when written in another, with the original kept in `ext.google.original_text`), star rating, likes, photos, the owner's reply, the reviewer's name, profile and review count, and whether they are a Local Guide. Restaurant and hotel reviews also carry Google's aspect ratings (food, service, atmosphere) in `ext.google.aspects`. Identify the place by place_id or cid: GET /v1/google/business/search returns both for every place it finds (`place.ext.place_id`, and `place.id`, which is the cid). One call returns up to 1,000 reviews. Use `since` to pull only reviews published after a date, and `query` to keep only reviews that mention a word or phrase. Send `topics=true` to also get the place's review topics in `data.topics` (each with its id, keyword and how many reviews mention it), and `topic` with one of those ids to get only the reviews about that topic (up to 30). Only Google-sourced reviews are returned; GET /v1/google/business/extended-reviews also aggregates third-party sites.
+Returns the Google reviews of one place on Google Maps, newest first by default: full text (translated into `language` when written in another, with the original kept in `ext.google.original_text`), star rating, likes, photos, the owner's reply, the reviewer's name, profile and review count, and whether they are a Local Guide. Restaurant and hotel reviews also carry Google's aspect ratings (food, service, atmosphere) in `ext.google.aspects`. Identify the place by place_id or cid: GET /v1/google/business/search returns both for every place it finds (`place.ext.place_id`, and `place.id`, which is the cid). One call returns up to 1,000 reviews. Use `since` to pull only reviews published after a date, and `query` to keep only reviews that mention a word or phrase. Send `topics=true` to also get the place's review topics in `data.topics` (each with its id, keyword and how many reviews mention it), and `topic` with one of those ids to get only the reviews about that topic (up to 30). Only Google-sourced reviews are returned; GET /v1/google/business/extended-reviews also aggregates third-party sites. When `since` or `query` leaves no review, the answer is an empty list at no charge; without them, a place id that has no reviews to return is a 404.
 
 **Use when** you have found a local business with business search and want what its customers say on Google, filtered by date or by a word.
 **Cost** price moves with `depth`, `label` · cache 600 s · multi-source (billed once)
@@ -627,7 +627,7 @@ curl -G "https://www.socialcrawl.dev/v1/google/business/updates" \
 
 ## GET /v1/google/company/ads - 5 credits (advanced)
 
-Returns ads from a specific company/domain in the Google Ads Transparency Center. Each ad includes creative, format, and date range.
+Returns ads from a specific company/domain in the Google Ads Transparency Center. Each ad includes creative, format, and date range. The list carries no ad copy, so `post.content.text` is the advertiser's name and `post.ext.ad.text_kind` says `advertiser_name`; read the copy of one ad with `/v1/google/ad`. A `domain` query matches ads by where they send people, so one page can hold several advertisers: `post.ext.ad.advertiser_id` names each row's advertiser, `_warnings` says `mixed_advertisers` when a page spans more than one, and `advertiser_id` lists a single advertiser's ads. `start_date` filters on when an ad was shown, while `post.published_at` is the ad's first appearance, so a row dated before `start_date` that still ran inside the window is expected.
 
 **Use when** you want to page through an advertiser's whole ad history by domain or advertiser_id, filtered by date, placement, or format.
 **Cost** cache 1800 s
@@ -639,7 +639,7 @@ Returns ads from a specific company/domain in the Google Ads Transparency Center
 - `advertiser_id` (optional, string) - The advertiser id of the company
 - `topic` (optional, enum: all | political) - The topic to search for. If you search for 'political', you will also need to pass a 'region', like 'US' or 'AU'
 - `region` (optional, string) - The region to search for. Defaults to anywhere
-- `start_date` (optional, string) - Start date to search for. Format: YYYY-MM-DD
+- `start_date` (optional, string) - Start date to search for. Format: YYYY-MM-DD. Filters on when the ad was shown, not on its first appearance, so ads whose `published_at` is earlier but that still ran in the window are returned.
 - `end_date` (optional, string) - End date to search for. Format: YYYY-MM-DD
 - `platform` (optional, enum: google_maps | google_play | google_search | google_shopping | youtube) - Google surface to filter ads by (e.g. youtube, google_search)
 - `format` (optional, enum: text | image | video) - Ad format to filter by: text, image, or video
@@ -783,7 +783,7 @@ Returns Google monthly search volume, cost per click, competition, and a 12-mont
 
 - `keywords` (required) - 1-20 comma-separated keywords (e.g. 'lip gloss,lip oil'). Each keyword may be up to 80 characters. Duplicates are ignored. More than 20 keywords, or a keyword over 80 characters, is rejected with a free 400 before the request is billed. · e.g. `lip gloss,lip oil`
 - `location` (optional, string) - Country as an ISO code ('US', 'GB', 'KR'), a full country name ('United Kingdom', 'South Korea') or a numeric location code ('2826'). Defaults to the United States. Volume is published for 94 countries; any other location is rejected with a free 400 naming the accepted forms. · e.g. `GB`
-- `language` (optional, string) - Language code ('en', 'de', 'ko') the keywords are searched in. Defaults to the first language listed for the country: Germany is 'de' and Belgium is 'fr', but Vietnam, Indonesia, India, Malaysia, Pakistan, the Philippines, Hong Kong and Singapore default to 'en', so pass their local language (e.g. 'vi', 'id', 'hi') explicitly. A language the country does not hold (Germany in English) is rejected with a free 400 listing the ones it does.
+- `language` (optional, string) - Language code ('en', 'de', 'ko') or language name ('English', 'German', 'Korean') the keywords are searched in. Defaults to the first language listed for the country: Germany is 'de' and Belgium is 'fr', but Vietnam, Indonesia, India, Malaysia, Pakistan, the Philippines, Hong Kong and Singapore default to 'en', so pass their local language (e.g. 'vi', 'id', 'hi') explicitly. A language the country does not hold (Germany in English) is rejected with a free 400 listing the ones it does.
 
 **Constraints**
 

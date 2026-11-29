@@ -1,0 +1,12 @@
+{
+  "name": "socialcrawl",
+  "description": "Fetch live social, commerce and research data from 95 platforms (TikTok, Instagram, YouTube, X, LinkedIn, Reddit, Amazon, Google and more) through the SocialCrawl API, with the exact credit price of every endpoint.",
+  "author": {
+    "name": "SocialCrawl",
+    "url": "https://www.socialcrawl.dev"
+  },
+  "homepage": "https://www.socialcrawl.dev",
+  "repository": "https://github.com/socialcrawl/skills",
+  "license": "MIT",
+  "keywords": ["social-media", "scraping", "api", "tiktok", "instagram", "youtube", "twitter", "linkedin", "reddit", "reviews", "ecommerce", "research"]
+}

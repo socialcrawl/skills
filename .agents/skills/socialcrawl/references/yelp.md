@@ -78,13 +78,13 @@ Returns a unified ReviewList of customer reviews for a Yelp business. Identify t
 - `rating` (optional, string) - Only reviews with these star ratings, 1 to 5, comma-separated, for example 5 or 1,2.
 - `query` (optional, string) - Only reviews that mention these words, for example parking (up to 200 characters).
 - `language` (optional, string) - Only reviews in this language, for example en, fr or es. total then counts that language's reviews.
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the page, and the page that reaches one ends the walk: `next_cursor` is not returned and `pagination.stopped_at` is `since`. Sending it sets the newest-first sort shown in this endpoint's sort parameter (any other sort value is a free 400). The page still costs what a page costs, so you pay for the pages you walk and no more. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the page, and the page that reaches one ends the walk: `next_cursor` is not returned and `pagination.stopped_at` is `since`. Sending it sets the newest-first sort shown in this endpoint's sort parameter. If you send another sort, the results keep that ranking and rows before the date are left off each page. The walk then does not stop at the date, a page left with no rows is free, and `_warnings` says so. The page still costs what a page costs, so you pay for the pages you walk and no more. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `label` (sentiment | issue | reports | incentivized | injection; paid: reports, incentivized, injection) · `label_evidence` (1) · `reports` → [labels](api-overview.md#labels-relevance-and-quality); `max_pages` (1-50) → [walks](api-overview.md#search-filters-and-multi-page-walks); `max_items` (1-5000) · `max_credits` (1-100000) → [one-call walks](api-overview.md#get-more-in-one-call-max_items-max_credits-max_pages); `until` → [date window](api-overview.md#date-window-since-until)
 
 **Constraints**
 
 - Provide at least one of `id`, `url`.
-- `since` requires `sort=newest` (auto-injected when `sort` is absent; a different value is a free 400).
+- `since` sets `sort=newest` when `sort` is absent. Another `sort` (for example `sort=top`) is served in that ranking, with every row checked against the window.
 - `reports`, `label_evidence` are no-ops without `label` - sending one alone is a free 400.
 - `goal`, `fit_tokens` are no-ops without `fit` - sending one alone is a free 400.
 - `label`: at most 5 comma-separated values.

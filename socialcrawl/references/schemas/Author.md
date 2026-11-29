@@ -15,12 +15,14 @@ Every field the 47 field-mapped endpoints returning `Author` can carry, with pat
 | `author.ext.ad_library_page_id` | string\|null | The page's id in the Facebook Ad Library, which differs from the profile id. Pass it as the company id to the Ad Library ads endpoint. |
 | `author.ext.ad_library_status` | string\|null | Whether the page is running ads, as the Ad Library reports it. |
 | `author.ext.address` | string\|null | Street address the business page lists. Facebook only. (with `include=details`) |
+| `author.ext.affiliate_label` | string\|null | The organisation the account is affiliated to, as X's badge names it. Null when it has none or the source that answered does not report it. X only. |
 | `author.ext.affiliate_username` | string\|null |  |
 | `author.ext.affiliated_pages` | array\|null | The company's showcase and affiliated pages on LinkedIn, with `include=related` on `linkedin/company`. Null without it, and when the page lists none. (with `include=related` on some endpoints) |
+| `author.ext.affiliates_count` | number\|null | Number of accounts affiliated to this organisation account on X. Null on other accounts and where the source that answered does not report it. X only. |
 | `author.ext.average_rating` | number\|null | Spotify podcasts only: mean listener rating from 0 to 5. Fractional (e.g. 4.66) despite the integer type this schema emits for every numeric leaf |
 | `author.ext.awardee_karma` | number\|null | Karma earned from awards received. Reddit accounts only. |
 | `author.ext.banner_url` | string\|null | URL of the profile banner image. Reddit only. |
-| `author.ext.bannerExternalUrl` | string\|null | URL of the channel banner image. YouTube only. (only when the fallback source serves) |
+| `author.ext.bannerExternalUrl` | string\|null | URL of the channel banner image. YouTube only. (on some endpoints only when the fallback source serves) |
 | `author.ext.bio_link` | string\|null | The website set in the Threads bio. (on some endpoints only when the fallback source serves) |
 | `author.ext.bio_links` | array\|null | Every link the account lists on its profile, in order. On Instagram these are the bio links and author.external_url holds the first; on LinkedIn they are the contact links the member lists, with LinkedIn's category for each (the creator website is author.ext.website). |
 | `author.ext.birthday` | string\|null |  |
@@ -39,7 +41,7 @@ Every field the 47 field-mapped endpoints returning `Author` can carry, with pat
 | `author.ext.country_name` | string\|null | English name of country, for example 'South Korea' for KR. (seen in a sample response) |
 | `author.ext.cover_url` | string\|null | URL of the page banner or cover image. (on some endpoints only when the fallback source serves) |
 | `author.ext.created_country_accurate` | boolean\|null |  |
-| `author.ext.creator_subscriptions_count` | number\|null |  |
+| `author.ext.creator_subscriptions_count` | number\|null | Number of creator subscriptions the account holds on X. Null where the source that answered does not report it. X only. |
 | `author.ext.creator_username` | string\|null | Handle of the person who created the community. X communities only. |
 | `author.ext.credit_level` | string\|null |  |
 | `author.ext.crunchbase_url` | string\|null | The company's Crunchbase profile, when the page links one. |
@@ -81,7 +83,7 @@ Every field the 47 field-mapped endpoints returning `Author` can carry, with pat
 | `author.ext.headquarters` | object\|null | The company's headquarters address. |
 | `author.ext.hiddenSubscriberCount` | boolean\|null | Whether the channel hides its subscriber count. YouTube only. (seen in a sample response) |
 | `author.ext.hometown` | string\|null |  |
-| `author.ext.identity_verified` | boolean\|null |  |
+| `author.ext.identity_verified` | boolean\|null | Whether the account holder verified their identity with X. Null where the source that answered does not report it. X only. |
 | `author.ext.industries` | array\|null | Industries the company lists. |
 | `author.ext.industry` | string\|null | The member's industry label. The wording can vary between answers for the same industry, so match on author.ext.industry_id. |
 | `author.ext.industry_hierarchy` | string\|null | The company's industry with its parent categories, for example 'Manufacturing > Paper and Forest Product Manufacturing'. |
@@ -110,12 +112,12 @@ Every field the 47 field-mapped endpoints returning `Author` can carry, with pat
 | `author.ext.language` | string\|null | The community's primary language tag, for example en. Reddit only. (only when the fallback source serves) |
 | `author.ext.last_name` | string\|null | The member's last name, or its initial when LinkedIn shows only that. LinkedIn members only. |
 | `author.ext.last_name_is_initial` | boolean\|null | True when LinkedIn shows only the initial of the member's last name. Null otherwise. |
-| `author.ext.likes_given` | number\|null |  |
+| `author.ext.likes_given` | number\|null | Number of posts this account has liked, not likes it received, so author.likes_count stays null. Null where the source that answered does not report it. X only. |
 | `author.ext.links` | array\|null | Links the profile lists. On linktree/page each is `{ id, type, title, url }`. On X profiles each is one of the destination URLs written in the bio, in order. On facebook/profile they are the outbound links the page lists in its About tab. (on some endpoints only when the fallback source serves) |
 | `author.ext.location_accurate` | boolean\|null |  |
 | `author.ext.locations` | array\|null | The company's offices and other locations. |
 | `author.ext.madeForKids` | boolean\|null | Whether the channel is marked as made for kids. YouTube only. (seen in a sample response) |
-| `author.ext.media_count` | number\|null |  |
+| `author.ext.media_count` | number\|null | Number of posts with photos or videos on the account's media tab. Null where the source that answered does not report it. X only. |
 | `author.ext.member_id` | string\|null | Numeric LinkedIn member id. author.id is the vanity slug, and post endpoints publish this id as post.ext.author_id. |
 | `author.ext.member_preview` | array\|null | The members X shows on the community's page, a preview, not the member list. X communities only; null when X shows none. |
 | `author.ext.monthly_listeners` | number\|null | Monthly listeners, a reach figure and not a post count. Spotify artists only. |
@@ -141,6 +143,8 @@ Every field the 47 field-mapped endpoints returning `Author` can carry, with pat
 | `author.ext.programming_language` | string\|null | The repository's main programming language as GitHub detects it, for example TypeScript. Null when GitHub detected none. GitHub only. |
 | `author.ext.pronoun` | string\|null | The pronouns the member shows, for example she/her. Null when none. |
 | `author.ext.public_email` | string\|null | The public contact address the account publishes, or null. On instagram/profile/about it is the address on the account's contact panel, and the first address in the bio only when the panel has none. On instagram/profile it is the first address in the bio. |
+| `author.ext.public_email_verified` | boolean\|null | youtube/channel/about: true when the mailbox behind `author.ext.public_email` was confirmed to accept mail, false when it was found not to, and null when it was not checked on this call (an address from the About tab, or one answered from an earlier lookup) or there is no address. |
+| `author.ext.public_email_via` | string\|null | youtube/channel/about: where `author.ext.public_email` came from. `about` is an address the channel shows on its About tab, `button` is the address behind its View email address button, and null when there is no address. |
 | `author.ext.public_phone` | string\|null | Business phone number the account publishes, when it exposes one. |
 | `author.ext.public_phone_extension` | string\|null | The extension of the page's phone number, or null. |
 | `author.ext.pushed_at` | string\|null | When code was last pushed to the repository, as an ISO 8601 UTC time. GitHub only. |
@@ -149,6 +153,7 @@ Every field the 47 field-mapped endpoints returning `Author` can carry, with pat
 | `author.ext.related_playlists.likes` | string | Id of the liked-videos playlist. Empty when it is private. (seen in a sample response) |
 | `author.ext.related_playlists.uploads` | string | Id of the playlist holding every upload. (seen in a sample response) |
 | `author.ext.rules` | array\|null | The community's rules. (on some endpoints only when the fallback source serves) |
+| `author.ext.rules_status` | string | Whether the rules are in this answer: listed, or not_reported when the source sent none, which does not mean the community has no rules. Reddit community details only. |
 | `author.ext.rules_text` | string\|null | The community rules as one newline separated text block. Reddit only. |
 | `author.ext.section_totals` | object\|null | The source's own count for each profile section. It can exceed the length of a section list, so trust this for a count. |
 | `author.ext.signup_source` | string\|null |  |
@@ -170,7 +175,8 @@ Every field the 47 field-mapped endpoints returning `Author` can carry, with pat
 | `author.ext.urn` | string\|null | Opaque LinkedIn urn for the member or company. The /user endpoints take it as their join key. (only when the fallback source serves) |
 | `author.ext.username_changes` | number\|null |  |
 | `author.ext.username_last_changed_at` | string\|null |  |
-| `author.ext.verification_reason` | string\|null |  |
+| `author.ext.verification_reason` | string\|null | X's own sentence explaining why the account is verified. Null where the source that answered does not report it. X only. |
+| `author.ext.verification_type` | string\|null | The kind of organisation check X shows on the account, for example Government or Business. Null on an account with a paid check only, which author.verified says. X only. |
 | `author.ext.verification_updated_at` | string\|null | When LinkedIn last changed the page's verification record, as an ISO 8601 timestamp. It is not the date the page was verified. |
 | `author.ext.verifications` | array\|null | The verifications LinkedIn lists on the profile, such as an identity check or a work email. Null when the answer did not include the list. |
 | `author.ext.verified_blue` | boolean\|null |  |
