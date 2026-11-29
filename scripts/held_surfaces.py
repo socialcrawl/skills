@@ -231,7 +231,9 @@ def strip_tree(root: Path) -> list[str]:
         before = path.read_text(encoding="utf-8")
         after = fn(before)
         if after != before:
-            path.write_text(after, encoding="utf-8")
+            # Bytes, not write_text: text mode writes CRLF on Windows, and the
+            # packed socialcrawl.skill then differs from a LF checkout.
+            path.write_bytes(after.encode("utf-8"))
             changed.append(path.relative_to(root).as_posix())
 
     refs = root / "references"
