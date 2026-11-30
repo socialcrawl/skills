@@ -175,20 +175,15 @@ class XCardsAndAuthors(NoteCase):
             "`author.ext.verification_type` and `author.ext.media_count` are filled whichever source answers",
             "null when some backups answer",
         )
-        # The rebaselined lists (codebase-40, hotfix after batch 3) dropped
-        # them; twitter/profile's still names bio_link, which @WhiteHouse
-        # fills (req-vjaKFyoZqSFMYDJa). profile/about's text still does not
-        # say which source fills each leaf.
-        self.assertNote("twitter/profile", "`author.ext.bio_link`", "`http://wh.gov`")
+        # API-437 (batch 4): the lists no longer name leaves a recent
+        # measurement found filled, so only profile/about's caveat stays: its
+        # text still does not say which source fills each leaf.
+        self.assertEqual(note("twitter/profile"), "")
         self.assertNote(
             "twitter/profile/about",
             "author.ext.verification_type", "author.ext.affiliates_count",
             "author.ext.affiliate_label", "author.ext.media_count",
         )
-        for endpoint in ("twitter/profile", "twitter/profile/about"):
-            with self.subTest(endpoint=endpoint):
-                self.assertNotIn("predate", note(endpoint))
-                self.assertNotIn("no sampled account", note(endpoint))
         self.assertNote("twitter/profile/about", "can be null when a backup answers")
 
 

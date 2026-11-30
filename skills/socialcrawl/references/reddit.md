@@ -228,7 +228,7 @@ Returns one Reddit account by username: the four-way karma split, the cake day, 
 | `author.bio` | 100% | Profile biography or description |
 | `author.display_name` | 100% | Display name or full name |
 
-+21 more (types in the full schema): `author` {followers, joined_at, likes_count, posts_count}; `author.ext` {awardee_karma, banner_url, comment_karma, is_nsfw, post_karma, profile_title, trophy_count, business_hours, products, comments_count}; `computed` {content_category, engagement_rate, estimated_reach, language, save_rate} (+2 more). Never filled: `author.following`, `author.private`, `author.verified`. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `author.ext.social_links`. Page-level: `data.hydration`.
++22 more (types in the full schema): `author` {followers, joined_at, likes_count, posts_count}; `author.ext` {awardee_karma, banner_url, comment_karma, is_nsfw, post_karma, profile_title, trophy_count, business_hours, products, comments_count}; `computed` {content_category, engagement_rate, estimated_reach, language, save_rate} (+3 more). Never filled: `author.following`, `author.private`, `author.verified`. Page-level: `data.hydration`.
 
 **Next** `reddit/profile/posts` (`handle` ← `data.author.username`) - The author's other posts.
 

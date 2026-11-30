@@ -421,7 +421,7 @@ curl "https://www.socialcrawl.dev/v1/tiktok/hashtags/popular" \
 
 ## GET /v1/tiktok/location/posts - 1-11 credits (request-shaped)
 
-Returns public videos tagged at a TikTok place, twenty per page, with full engagement counts and author details on every row. `location_id` is TikTok's own place id, the number that appears in a place page URL. A place id TikTok does not recognise returns `404 RESOURCE_NOT_FOUND` and is refunded, which is distinct from a real place that simply has no recent posts: that returns an empty list.
+Returns public videos tagged at a TikTok place, twenty per page, with full engagement counts and author details on every row. `location_id` is TikTok's own place id, the number that appears in a place page URL. A place id TikTok does not recognise returns `404 RESOURCE_NOT_FOUND` and is refunded, which is distinct from a real place that simply has no recent posts: that returns an empty list. To name the place instead of its id, send `query` (for example `query=seoul`): it is looked up on /v1/tiktok/search/locations, the place whose name is the query is used (otherwise the first place whose name or address holds every word of it), and `data._warnings` names the place chosen and its `location_id`, which skips the search next time. The search is included in the price. A name no place holds is a free 400; a search that does not answer is a free 503 to retry.
 
 **Use when** Use it with TikTok's own place id from a place page URL. An unknown place is a refunded not found, while a real place with nothing recent returns an empty list.
 **Cost** price depends on how many items the request sends or returns · cache 600 s · multi-source (billed once)
@@ -430,12 +430,17 @@ Returns public videos tagged at a TikTok place, twenty per page, with full engag
 
 **Query params**
 
-- `location_id` (required) - TikTok place id, as it appears in the place page URL. · e.g. `22535865202815278`
+- `location_id` (optional, string) - TikTok place id, as it appears in the place page URL, or `place.id` from /v1/tiktok/search/locations. Send this or `query`. · e.g. `22535865202815278`
+- `query` (optional, string) - A place name, read as the `location_id` of the place of that name on /v1/tiktok/search/locations (otherwise the first place whose name or address holds every word). Send this or `location_id`.
 - `cursor` (optional, string) - Cursor from the previous response to fetch the next page of videos.
 - `region` (optional, string) - Two-letter country code for the proxy location. Defaults to US.
 - `include` (optional, string) - `exact_counts`: exact counts on the first 10 rows in one round, about 9 s however many, +1 a row made exact. A row whose counts already came back exact is marked `post.ext.counts_approximate: false` and costs nothing extra.
 - `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `max_pages` (1-50) → [walks](api-overview.md#search-filters-and-multi-page-walks); `max_items` (1-5000) · `max_credits` (1-100000) → [one-call walks](api-overview.md#get-more-in-one-call-max_items-max_credits-max_pages); `until` → [date window](api-overview.md#date-window-since-until)
+
+**Constraints**
+
+- Provide at least one of `location_id`, `query`.
 
 **Response** `PostList` rows at `data.items[]`, each `{ computed, post }` ([full schema](schemas/PostList.md))
 

@@ -21,7 +21,7 @@ Every field the 127 field-mapped endpoints returning `PostList` can carry, with 
 | `computed.save_rate` | number\|null | Saves divided by views, rounded to six places. Present only when the post has both a save count and a view count above zero. |
 | `computed.vs_creator` | object\|null | A query naming one account with `from:` (and no `OR`) is that account's own list, so the page carries `data.creator_baseline` and each row `computed.vs_creator`, free, as `twitter/user/tweets` does; with `until` set to a post's time it measures that post against the posts before it. `computed.vs_creator.peers` says how many posts a ratio stands on, and under 8 it is not a baseline. |
 | `post.author.avatar_url` | string\|null | URL to author profile picture (with `include=ad`, `include=channel`, `include=details` on some endpoints) (on some endpoints only when the fallback source serves) |
-| `post.author.display_name` | string\|null | Author display name (with `include=engagement`, `include=creator`, `include=channel`, `include=details` on some endpoints) (on some endpoints only when the fallback source serves) |
+| `post.author.display_name` | string\|null | Author display name (with `include=engagement`, `include=channel`, `include=details` on some endpoints) (on some endpoints only when the fallback source serves) |
 | `post.author.url` | string\|null | The author's own page (a blog, a cafe or a profile), on endpoints whose source sends it. Absent elsewhere. |
 | `post.author.username` | string\|null | Author username (with `include=channel` on some endpoints) |
 | `post.author.verified` | boolean\|null | Whether the account carries TikTok's verification badge. The source sends a badge label rather than a flag, and the API writes false when no label is present, so false can also mean the source sent no verification signal. (on some endpoints only when the fallback source serves) |
@@ -226,7 +226,7 @@ Every field the 127 field-mapped endpoints returning `PostList` can carry, with 
 | `post.ext.in_reply_to_username` | string\|null | Handle of the account this row replies to. |
 | `post.ext.ip_location` | string\|null | Province the note was published from. Xiaohongshu only, not a self declared location. |
 | `post.ext.is_edited` | boolean\|null | True when the post was edited: LinkedIn shows it as edited, or X keeps more than one version of it. Null where the source that answered does not report it. |
-| `post.ext.is_repost_quote` | boolean\|null | Whether a reshare added commentary (true) or was a plain repost (false). LinkedIn reposts only. |
+| `post.ext.is_repost_quote` | boolean\|null | Whether a reshare added commentary (true) or was a plain repost (false). LinkedIn reposts only. (seen in a sample response) |
 | `post.ext.job` | object\|null | The job a job post shares. |
 | `post.ext.langs` | array\|null |  |
 | `post.ext.license` | string\|null | Licence the video is published under, for example youtube or creativeCommon. (seen in a sample response) |

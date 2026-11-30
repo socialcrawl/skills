@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-11-30 (batch 4)
+
+- **Re-synced with the fourth upstream-data batch (backend UPGRADE-LOG API-428 to API-437, deployed and smoked 30/11/2026).** Still 95 platforms / 820 endpoints; no new endpoints. The bundled registry fingerprint matches production again.
+- **Instagram.** `include=branded` on `instagram/stories` adds `post.ext.sponsored_disclosed`, `sponsor_tags` and `ai_label` to every story at the same 5 credits. `post.ext.sponsor_tags` is `[]` only when a post has no paid partner, and null when that is unknown.
+- **TikTok.** `tiktok/location/posts` takes `query`, a place name, in place of `location_id`; the place it picked is named with its `location_id` in `data._warnings`, and no match is a free 400.
+- **LinkedIn.** `linkedin/search/posts` takes `author_company_ids` and `author_industry` (up to 10 values each; these searches page only by `next_cursor`), and `since` is the source's own search window. `linkedin/post/reposts` says its text, date, counts and reaction breakdown are the original post's, `post.ext.is_repost_quote` is null (no source tells a quote from a plain reshare), a second source answers when the first comes back empty on `reposts` and `reposters`, and both carry `data.total`.
+- **"Not returned today" lists are corrected.** A field a recent measurement found filled is no longer listed as not returned (32 fields on 15 endpoints, for example `author.ext.bio_link` on `twitter/profile`).
+- **Endpoint Behaviour Notes: 25 rows became 26.** Added the `sponsor_tags` null case on six Instagram endpoints. The `twitter/profile` half of the X row retired with the corrected list; the `twitter/profile/about` caveat stays.
+
+Upgrade-log cursor: API-437 (open: API-027 held, API-074 held). Registry fingerprint `7ae238a672d167c1d9b41e01b19992ac5e988b23433fe43ee17d4ec209af9fa4`.
+
 ## 2026-11-30 (batch 3)
 
 - **Re-synced with the third upstream-data batch and the YouTube email work (backend UPGRADE-LOG API-363 to API-427, deployed and smoked 30/11/2026): 95 platforms / 806 endpoints -> 95 platforms / 820 endpoints.** The bundled registry fingerprint matches production again.
