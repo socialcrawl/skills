@@ -1,5 +1,5 @@
 """The published skill covers the backend UPGRADE-LOG contract rows API-428
-to API-437: the fourth upstream-data-completeness batch, deployed and smoked
+to API-439: the fourth upstream-data-completeness batch, deployed and smoked
 30/11/2026 (backend commit e86e92d2d). No new endpoints; 820 in all.
 
 Same contract as `test_upgrade_log_sync.py`: each test pins one `API-NNN` row
@@ -12,12 +12,17 @@ from __future__ import annotations
 import re
 import unittest
 
-from test_upgrade_log_sync import section
+from test_upgrade_log_sync import read, section
 from test_upgrade_log_sync_udc_wave import NoteCase, note
 
-FIRST, LAST = 428, 437
+FIRST, LAST = 428, 439
 
-NOT_SKILL_SURFACE: dict[str, str] = {}
+NOT_SKILL_SURFACE: dict[str, str] = {
+    # More replies a page from the main source (7 against 5 in the test);
+    # no param, price or field. Whether reply rows carry author ids is open
+    # (DR-FB-108, codebase-b0), so the skill adds no claim about it.
+    "API-438": "more replies a page; no param, price or field change",
+}
 
 SPONSOR_TAG_LANES = (
     "instagram/post/stats",
@@ -100,6 +105,20 @@ class LinkedInRows(NoteCase):
     def test_api_436_reposts_totals(self) -> None:
         for endpoint in ("linkedin/post/reposts", "linkedin/post/reposters"):
             self.assertSection("GET", endpoint, "data.total")
+
+
+class FacebookRows(NoteCase):
+    def test_api_439_empty_reply_page_warning(self) -> None:
+        # The runtime note now says a complete token's empty page means the
+        # replies are hidden or the comment is itself a reply
+        # (req-ZONrdUiQvtFpaR2x); the section names the note and both cases.
+        self.assertSection(
+            "GET", "facebook/post/comment/replies",
+            "`stale_expansion_token` note in `_warnings`",
+            "a comment whose replies are all hidden",
+            "Replies to a reply (the third level) are not listed by this endpoint",
+        )
+        self.assertNotIn("facebook/post/comment/replies", read("references/api-overview.md").split("## Endpoint Behaviour Notes", 1)[1])
 
 
 class DocsCorrection(NoteCase):
