@@ -45,7 +45,7 @@ Returns Zillow's suggestions for a place name or address: regions (city, ZIP cod
 | `place.address` | Street address as the source prints it. |
 | `place.category` | Primary category… |
 
-Never filled: `place.description`, `place.image_urls`, `place.phone`, `place.price_level`, `place.rating.max`, `place.rating.value`, `place.reviews_count`, `place.url`, `place.verified`. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `place.latitude`, `place.longitude`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.walk`.
+Never filled: `place.description`, `place.image_urls`, `place.phone`, `place.price_level`, `place.rating.max`, `place.rating.value`, `place.reviews_count`, `place.url`, `place.verified`. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `place.latitude`, `place.longitude`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.walk`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/zillow/locations" \

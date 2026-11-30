@@ -49,7 +49,7 @@ Returns ranked Amazon Best Seller listings for a category: ASIN, title, price, r
 | `product.price.current` | Current price, in the price currency. |
 | `product.rating.average` | Average rating, normally out of 5. |
 
-+1 more (types in the full schema): `product.rating` {count}. Never filled: `product.availability`, `product.brand`, `product.description`, `product.price.original`, `product.reviews_count`, `product.seller`. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `product.price.currency`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.walk`.
++1 more (types in the full schema): `product.rating` {count}. Never filled: `product.availability`, `product.brand`, `product.description`, `product.price.original`, `product.reviews_count`, `product.seller`. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `product.price.currency`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.walk`.
 
 **Next** `amazon/reviews` (`asin` ← `data.items[].product.id`) - Get Amazon product reviews. · `amazon/product` (`asin` ← `data.items[].product.id`) - Get an Amazon product by ASIN. · `amazon/sellers` (`asin` ← `data.items[].product.id`) - Get Amazon sellers and offers for a product.
 

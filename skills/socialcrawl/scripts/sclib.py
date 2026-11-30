@@ -110,9 +110,18 @@ def catalogue_path() -> Path:
 
 def load_catalogue() -> dict | None:
     try:
-        return json.loads(catalogue_path().read_text(encoding="utf-8"))
+        cat = json.loads(catalogue_path().read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
+    # SK-05 (30/11/2026): pricing prose several endpoints share ships once in
+    # `cost_rules`, named by `cost.rule_ref`; put it back on `cost.rule`.
+    rules = cat.get("cost_rules") if isinstance(cat, dict) else None
+    if isinstance(rules, dict):
+        for e in cat.get("endpoints") or []:
+            cost = e.get("cost") if isinstance(e, dict) else None
+            if isinstance(cost, dict) and "rule_ref" in cost and "rule" not in cost:
+                cost["rule"] = rules.get(cost["rule_ref"])
+    return cat
 
 
 def normalize_id(raw: str) -> str:

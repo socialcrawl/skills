@@ -187,6 +187,84 @@ class CatalogueLayout(unittest.TestCase):
         json.loads(out)
 
 
+WALK_RULE = "1 credit. `include=contacts` costs no extra credits, whatever the contact lookup answers. Failures are free."
+
+
+def shared_catalogue(rules: dict[str, str], entries: list[dict]) -> str:
+    """The generator's layout from batch 3 (SK-05): an indented head holding
+    `cost_rules`, then one compact endpoint per line."""
+    head = json.dumps({"version": 1, "cost_rules": rules}, indent=2, ensure_ascii=False)[: -len("\n}")]
+    rows = ",\n".join("    " + json.dumps(e, separators=(",", ":"), ensure_ascii=False) for e in entries)
+    return head + ',\n  "endpoints": [\n' + rows + "\n  ]\n}\n"
+
+
+def resolved(raw: str) -> dict[str, dict]:
+    cat = json.loads(raw)
+    rules = cat.get("cost_rules") or {}
+    out = {}
+    for e in cat["endpoints"]:
+        cost = e.get("cost", {})
+        out[e["id"]] = {**cost, "rule": cost["rule"] if "rule" in cost else rules.get(cost.get("rule_ref"))}
+    return out
+
+
+class SharedCostRules(unittest.TestCase):
+    """From batch 3 a rule two endpoints share ships once in `cost_rules` and
+    each entry names it with `cost.rule_ref`. The strip must reach that text."""
+
+    def test_a_rule_only_held_endpoints_share_is_stripped_in_the_table(self) -> None:
+        raw = shared_catalogue({"r1": WALK_RULE}, [
+            {"id": "tiktok/profile", "method": "GET", "params": [], "cost": {"model": "metered", "rule_ref": "r1"}},
+            {"id": "twitter/profile", "method": "GET", "params": [], "cost": {"model": "metered", "rule_ref": "r1"}},
+        ])
+        out = hs.strip_catalogue(raw)
+        self.assertNotRegex(out, hs.CONTACT_WALK)
+        for endpoint in ("tiktok/profile", "twitter/profile"):
+            self.assertEqual(resolved(out)[endpoint]["rule"], "1 credit. Failures are free.")
+
+    def test_a_rule_shared_with_an_endpoint_outside_the_hold_is_inlined_on_the_held_one(self) -> None:
+        raw = shared_catalogue({"r1": WALK_RULE}, [
+            {"id": "prism/creators", "method": "GET", "params": [], "cost": {"model": "per_unit", "rule_ref": "r1"}},
+            {"id": "tiktok/profile", "method": "GET", "params": [], "cost": {"model": "metered", "rule_ref": "r1"}},
+        ])
+        out = hs.strip_catalogue(raw)
+        cat = json.loads(out)
+        creators, tiktok = cat["endpoints"]
+        self.assertEqual(creators["cost"], {"model": "per_unit", "rule_ref": "r1"})
+        self.assertEqual(cat["cost_rules"], {"r1": WALK_RULE})
+        self.assertEqual(tiktok["cost"], {"model": "metered", "rule": "1 credit. Failures are free."})
+
+    def test_shared_rules_without_the_walk_are_byte_identical(self) -> None:
+        raw = shared_catalogue({"r1": "5 credits per page.", "r2": "1 credit."}, [
+            {"id": "a/reviews", "method": "GET", "params": [], "cost": {"model": "flat", "rule_ref": "r1"}},
+            {"id": "b/reviews", "method": "GET", "params": [], "cost": {"model": "flat", "rule_ref": "r1"}},
+            {"id": "twitter/profile", "method": "GET", "params": [], "cost": {"model": "flat", "rule_ref": "r2"}},
+            {"id": "facebook/profile", "method": "GET", "params": [], "cost": {"model": "flat", "rule_ref": "r2"}},
+        ])
+        self.assertEqual(hs.strip_catalogue(raw), raw)
+
+    def test_shared_rule_stripping_is_idempotent_and_the_release_check_sees_it(self) -> None:
+        import tempfile
+
+        import build_skill
+
+        raw = shared_catalogue({"r1": WALK_RULE}, [
+            {"id": "prism/creators", "method": "GET", "params": [], "cost": {"model": "per_unit", "rule_ref": "r1"}},
+            {"id": "tiktok/profile", "method": "GET", "params": [], "cost": {"model": "metered", "rule_ref": "r1"}},
+            {"id": "instagram/profile", "method": "GET", "params": [], "cost": {"model": "metered", "rule_ref": "r1"}},
+        ])
+        once = hs.strip_catalogue(raw)
+        self.assertEqual(hs.strip_catalogue(once), once)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "assets").mkdir()
+            (root / "assets" / "endpoints.json").write_bytes(raw.encode("utf-8"))
+            self.assertEqual(
+                build_skill.held_surface_issues(root),
+                ["assets/endpoints.json carries a held surface (scripts/held_surfaces.py)"],
+            )
+
+
 class ReleaseCheck(unittest.TestCase):
     def test_check_reports_a_tree_that_still_carries_a_held_surface(self) -> None:
         import tempfile

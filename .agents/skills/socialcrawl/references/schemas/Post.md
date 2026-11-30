@@ -23,8 +23,8 @@ Every field the 48 field-mapped endpoints returning `Post` can carry, with paths
 | `post.engagement.shares` | number\|null | Share / repost / retweet count. On Instagram this is `reshare_count` (the paper-plane Share / Send count) and it exists only on Instagram's mobile surface, so it is returned by `/v1/instagram/post/stats`, `/v1/instagram/profile/reels/full`, and `/v1/instagram/profile/posts/full`. The web-sourced Instagram list and search endpoints return `null` (never fabricated). (on some endpoints only when the fallback source serves) |
 | `post.engagement.views` | number\|null | View count (if available). For Instagram video/reels this is the play count: the headline 'Views' the IG app shows. Instagram removed per-post play counts from its public web pages in August 2026, so `GET /v1/instagram/post` now fills the count automatically from a second source within the same call: videos and reels keep a numeric `views` with no extra endpoint or workaround. Note: since mid-July 2026 Instagram's play count is Instagram-only. It no longer includes Facebook crosspost views (Meta-side change; the app UI changed identically). For combined reach, also fetch the Facebook crosspost via `/v1/facebook/post`. (on some endpoints only when the fallback source serves) |
 | `post.ext.activity_id` | string\|null | On a LinkedIn article, the id of the post that shares it. post/comments takes this id. (seen in a sample response) |
-| `post.ext.ad.advertiser_account_type` | unknown\|null | (only when the fallback source serves) |
-| `post.ext.ad.advertiser_follower_count_text` | unknown\|null | (only when the fallback source serves) |
+| `post.ext.ad.advertiser_account_type` | unknown\|null |  |
+| `post.ext.ad.advertiser_follower_count_text` | unknown\|null |  |
 | `post.ext.ad.advertiser_id` | unknown\|null | Id of the advertiser that placed the ad, such as `AR0161...`. (only when the fallback source serves) |
 | `post.ext.ad.advertiser_profile_id` | unknown\|null |  |
 | `post.ext.ad.advertiser_profile_url` | unknown\|null |  |
@@ -43,7 +43,7 @@ Every field the 48 field-mapped endpoints returning `Post` can carry, with paths
 | `post.ext.ad.display_format` | unknown | The ad's display format, such as `DCO`. |
 | `post.ext.ad.end_date` | unknown\|null |  |
 | `post.ext.ad.end_date_iso` | unknown | When the ad stopped, ISO 8601. |
-| `post.ext.ad.estimated_audience` | unknown\|null | Audience size band, such as `10K-100K`. (only when the fallback source serves) |
+| `post.ext.ad.estimated_audience` | unknown | Audience size band, such as `10K-100K`. |
 | `post.ext.ad.eu_reach_breakdown` | unknown\|null |  |
 | `post.ext.ad.eu_total_reach` | unknown\|null |  |
 | `post.ext.ad.format` | unknown\|null |  |
@@ -52,12 +52,14 @@ Every field the 48 field-mapped endpoints returning `Post` can carry, with paths
 | `post.ext.ad.image_urls` | unknown | Links to the ad's images. |
 | `post.ext.ad.impressions` | unknown\|null |  |
 | `post.ext.ad.impressions.label` | unknown\|null |  |
+| `post.ext.ad.industry_key` | unknown\|null |  |
 | `post.ext.ad.is_active` | unknown\|null | True when the ad is still running. (on some endpoints only when the fallback source serves) |
 | `post.ext.ad.landing_page` | unknown | Landing page the ad opens. |
 | `post.ext.ad.last_shown_at` | unknown\|null |  |
 | `post.ext.ad.last_shown_date` | unknown | When the ad was last shown, Unix milliseconds. |
 | `post.ext.ad.link_url` | unknown | Where the ad sends people. |
 | `post.ext.ad.media_type` | unknown\|null | (only when the fallback source serves) |
+| `post.ext.ad.objective_key` | unknown\|null |  |
 | `post.ext.ad.objectives` | unknown | The campaign objectives the advertiser chose. |
 | `post.ext.ad.page_categories` | unknown | The advertiser page's categories. |
 | `post.ext.ad.page_id` | unknown | Id of the advertiser's page. |
@@ -81,7 +83,7 @@ Every field the 48 field-mapped endpoints returning `Post` can carry, with paths
 | `post.ext.ad.video_sd_url` | unknown\|null | Link to the standard-definition video. |
 | `post.ext.ad.video_url` | unknown\|null |  |
 | `post.ext.all_media_urls` | array\|null | Every media URL on the post in source order. Present only when there is more than one. X only. (seen in a sample response) |
-| `post.ext.alt_text` | string\|null | A description of the image, never the post's own text: Pinterest's machine caption, or on X the alt text the author wrote for the post's first photo or video (null when they wrote none). (seen in a sample response) |
+| `post.ext.alt_text` | string\|null | A description of the image, never the post's own text: Pinterest's machine caption, or on X the alt text the author wrote for the post's first photo or video (null when they wrote none). |
 | `post.ext.amazon_shop_curations` | array\|null | Shoppable post sets the creator curated. |
 | `post.ext.amazon_shop_lists` | array\|null | The creator's curated idea lists. |
 | `post.ext.amazon_shop_socials` | array\|null | The creator's profile URLs outside Amazon. Amazon Influencer Shop only. |
@@ -108,14 +110,15 @@ Every field the 48 field-mapped endpoints returning `Post` can carry, with paths
 | `post.ext.article.source` | string | The article's publisher or domain. (seen in a sample response) |
 | `post.ext.article.title` | string | Title of the shared article. (seen in a sample response) |
 | `post.ext.article.url` | string | Link to the article. (seen in a sample response) |
-| `post.ext.author_bio` | string\|null | The author's bio, as of when the source captured the row; null when it is empty. X posts; on Telegram channel posts, the channel's description. |
+| `post.ext.aspect_ratio` | number\|null | A video's width divided by its height, so 0.5625 is 9:16. LinkedIn feeds and post search. |
+| `post.ext.author_bio` | string\|null | The author's bio, as of when the source captured the row; null when it is empty. On X, on every row of `/v1/twitter/tweet`, `/v1/twitter/user/tweets`, `/v1/twitter/search/tweets`, `/v1/twitter/user/media` and `/v1/twitter/community/tweets`, not on replies. On Telegram channel posts, the channel's description. |
 | `post.ext.author_bio_link` | string\|null | The website in the author's bio, as of when the source captured the row. X. |
 | `post.ext.author_cover_url` | string\|null | A link to the author's profile banner. X; YouTube community posts with `include=channel`. |
 | `post.ext.author_followers` | number\|null | The creator's follower count as embedded in the search payload itself, when the search source happens to carry one. On `instagram/search/reels` it is null on a plain call, because Instagram stopped sending follower counts in its search payload in August 2026; send `include=creator` (or `country`) and it is filled from the creator's profile, 2 credits per creator looked up. It stays null when that lookup does not resolve. |
 | `post.ext.author_following` | number\|null | Accounts the author follows, as of when the list source captured the row. Not live. |
 | `post.ext.author_headline` | string\|null | The author's profile headline. LinkedIn only. (seen in a sample response) |
-| `post.ext.author_id` | string\|null | The creator's platform-native numeric user id. On TikTok search and list items, pass to `/v1/tiktok/profile?user_id=` for the creator's current follower count (survives username changes). On Instagram `/v1/instagram/search/reels`, `/v1/instagram/search/hashtag` and `/v1/instagram/location/posts` items it is present on every row, accepted by `/v1/instagram/profile/country?user_id=` and `/v1/instagram/basic-profile?userId=`. On Facebook it appears when the upstream exposed a numeric actor id and no real handle. (on some endpoints only when the fallback source serves) |
-| `post.ext.author_joined_at` | string\|null | When the author's account was created, as YYYY-MM-DD. X posts. |
+| `post.ext.author_id` | string\|null | The creator's platform-native numeric user id. On TikTok search and list items, pass to `/v1/tiktok/profile?user_id=` for the creator's current follower count (survives username changes). On Instagram `/v1/instagram/search/reels`, `/v1/instagram/search/hashtag` and `/v1/instagram/location/posts` items it is present on every row, accepted by `/v1/instagram/profile/country?user_id=` and `/v1/instagram/basic-profile?userId=`. On Facebook it appears when the upstream exposed a numeric actor id and no real handle. On X post endpoints it is the author's numeric account id, the same as `author.id` on `/v1/twitter/profile`. (on some endpoints only when the fallback source serves) |
+| `post.ext.author_joined_at` | string\|null | When the author's account was created, as YYYY-MM-DD. On every row of `/v1/twitter/tweet`, `/v1/twitter/user/tweets`, `/v1/twitter/search/tweets`, `/v1/twitter/user/media` and `/v1/twitter/community/tweets`, not on replies. X only. |
 | `post.ext.author_likes_count` | number\|null | Likes the author's posts have received in total, as of when the list source captured the row. Not live. TikTok. |
 | `post.ext.author_location` | string\|null | The free text the author wrote in their profile's location field, exactly as written (for example `Johannesburg, South Africa`). It is not a country code and is not checked; discover reads a country from it into `geo.country` (`source: author_location`). Present on X tweet and reply rows; null or absent when the author left it blank. |
 | `post.ext.author_media_count` | number\|null | How many photos and videos the author has posted, as of when the source captured the row. Not live. X. |
@@ -128,11 +131,13 @@ Every field the 48 field-mapped endpoints returning `Post` can carry, with paths
 | `post.ext.author_verified_type` | string\|null | The author's verification type, `Business` or `Government`; null for the blue check alone (`post.author.verified`) and for an unverified account. X. |
 | `post.ext.award_count` | number\|null | Number of awards a Reddit post received. 0 is a real zero; null where the source that answered does not report awards. (only when the fallback source serves) |
 | `post.ext.caption` | string\|null | Whether the video owner uploaded a caption track, as the string true or false. Captions YouTube makes automatically do not count, so `false` does not mean the video has no transcript. YouTube only. (seen in a sample response) |
+| `post.ext.caption_languages` | array\|null | `/v1/youtube/video?include=details` only: the video's caption tracks, `{code, name, auto_generated}`. (with `include=details`) |
 | `post.ext.captions` | array\|null | TikTok's caption files for the video, each `{ language, auto_generated, format, url, expires_at }`; `[]` when it has none, null when the row says nothing. The signed `url` stops working at `expires_at`. |
 | `post.ext.card` | object\|null | The card X shows for the post. A link card gives type (summary, summary_large_image or player), url (the destination), title, description, domain, image_url and site_username (the linked site's X account). A live broadcast card gives type broadcast, url, title, state as X reports it (for example ENDED or TIMED_OUT), broadcaster_username and image_url. Null when the post has no card, on other card kinds, and where the source that answered sends no card; a part the source does not send is null. X only. (seen in a sample response) |
 | `post.ext.categoryId` | string\|null | YouTube's category id, for example 10. (seen in a sample response) |
 | `post.ext.categoryTitle` | string\|null | Name of the YouTube category. (only when the fallback source serves) |
 | `post.ext.channel_id` | string\|null | The 24 character YouTube channel id (starts with UC). Used because these rows carry no handle. |
+| `post.ext.chapters` | array\|null | `/v1/youtube/video?include=details` only: the video's chapters, `{title, start_seconds}` in order; `[]` when it has none. (with `include=details`) |
 | `post.ext.client` | string\|null | The app the post was sent from, for example `Twitter for iPhone`. Null when the answering source does not say. X. |
 | `post.ext.closed_at` | string\|null | When the issue or pull request was closed, as an ISO 8601 UTC time. Null while it is open. GitHub only. |
 | `post.ext.coauthors` | array\|null | Instagram collaborative posts (the native "Collab" feature). The full list of co-author accounts on the post, as `{ id, username, full_name, is_verified, profile_pic_url }`. A collab post has ONE producer and appears in every co-author's grid, so `post.author` is whichever account created it, which is not necessarily the profile you queried. The complete set of accounts on a post is `post.author.username` plus every `username` in this array. An empty array means Instagram reports the post as NOT a collab; the field is absent on surfaces that carry no co-author signal, including `/v1/instagram/post` (its web source ships the field permanently empty, so use `/v1/instagram/post/stats` for a single post). (seen in a sample response) |
@@ -157,13 +162,17 @@ Every field the 48 field-mapped endpoints returning `Post` can carry, with paths
 | `post.ext.commerce.price` | unknown | The item's price: a number on a marketplace listing, an object on a shop product. |
 | `post.ext.commerce.price_formatted` | unknown | Price formatted for display. |
 | `post.ext.commerce.seller_id` | unknown\|null | The seller's id on the platform. |
+| `post.ext.commerce.seller_joined_at` | unknown\|null |  |
 | `post.ext.commerce.seller_name` | unknown\|null | The seller's name. |
+| `post.ext.commerce.seller_rating` | unknown\|null |  |
+| `post.ext.commerce.seller_rating_count` | unknown\|null |  |
 | `post.ext.commerce.strikethrough_price_formatted` | unknown | The crossed-out previous price, formatted for display. |
+| `post.ext.commerce.vehicle` | unknown\|null | (with `include=vehicle`) |
 | `post.ext.content_language` | string\|null | The language the platform itself tags the post with, when it sends one: Reddit's own language tag on Reddit endpoints, and TikTok's caption-language tag (for example `de`) on `/v1/tiktok/trending?feed=local`. Null when the platform could not tell (Reddit `und`, TikTok `un`, common on short or emoji-only captions); absent where the source sends no tag. Never inferred from the text by us: that is `post.computed.language`. |
 | `post.ext.content_type` | string\|null | YouTube format: video, short, live, channel or playlist. (seen in a sample response) |
 | `post.ext.conversation_id` | string\|null | Id of the post that opened the thread. Equals the row's own id on a top level post. X only. |
-| `post.ext.counts_approximate` | boolean\|null | (only when the fallback source serves) |
-| `post.ext.created_by_ai` | boolean\|null |  |
+| `post.ext.counts_approximate` | boolean\|null | Whether the counts in `post.engagement` are the platform's rounded display figures (`true`) or exact (`false`). On `/v1/tiktok/post` and TikTok listings with `include=exact_counts`; on `/v1/youtube/video`, `/v1/youtube/community-post` and `/v1/youtube/channel/community-posts`, read off YouTube's labels ("1K" is rounded), null when the row has none. On `/v1/youtube/community-post`, which sends no label, it is inferred from the like count: YouTube rounds like counts of 1,000 or more there. (only when the fallback source serves) |
+| `post.ext.created_by_ai` | boolean\|null | TikTok: true when TikTok's AI-made label is on the video, false when the label block is present without it, null when the row has no label block. `/v1/youtube/video?include=details`: true when the creator disclosed the video as altered or synthetic content. (with `include=details` on some endpoints) |
 | `post.ext.crosspost_count` | number\|null | Number of times a Reddit post was crossposted to other communities. Null where the source that answered does not report it. (only when the fallback source serves) |
 | `post.ext.default_language` | string\|null | Default language of the video's metadata as a BCP 47 code. (seen in a sample response) |
 | `post.ext.defaultAudioLanguage` | string\|null | Language of the video's audio track as a BCP 47 code. (seen in a sample response) |
@@ -176,6 +185,7 @@ Every field the 48 field-mapped endpoints returning `Post` can carry, with paths
 | `post.ext.event.attendance_count` | unknown | Total attendance figure. |
 | `post.ext.event.category` | unknown | The event's category. |
 | `post.ext.event.city` | unknown\|null | City. |
+| `post.ext.event.city_id` | unknown\|null |  |
 | `post.ext.event.description` | unknown | The event's description. |
 | `post.ext.event.duration_text` | unknown | How long the event lasts, as text. |
 | `post.ext.event.end_timestamp` | unknown\|null | When the event ends, in Unix seconds. |
@@ -191,8 +201,10 @@ Every field the 48 field-mapped endpoints returning `Post` can carry, with paths
 | `post.ext.event.location_name` | unknown | Name of the venue, or `Online event`. |
 | `post.ext.event.location_type` | unknown\|null |  |
 | `post.ext.event.longitude` | unknown\|null | Longitude of the venue in degrees. |
+| `post.ext.event.price_text` | unknown\|null |  |
 | `post.ext.event.privacy` | unknown | Who can see the event, such as `public`. |
 | `post.ext.event.start_timestamp` | unknown | When the event starts, in Unix seconds. |
+| `post.ext.event.ticket_source` | unknown\|null |  |
 | `post.ext.event.ticket_url` | unknown\|null | Link to buy tickets. |
 | `post.ext.event.time_text` | unknown | The event time as the platform words it, with time zone. |
 | `post.ext.feedback_id` | string\|null | Join key that /v1/facebook/post/comments takes to read the post's comments. (seen in a sample response) |
@@ -206,16 +218,19 @@ Every field the 48 field-mapped endpoints returning `Post` can carry, with paths
 | `post.ext.in_reply_to_id` | string\|null | Id of the post this row replies to. Null when it answers nothing. |
 | `post.ext.in_reply_to_username` | string\|null | Handle of the account this row replies to. |
 | `post.ext.ip_location` | string\|null | Province the note was published from. Xiaohongshu only, not a self declared location. |
+| `post.ext.is_edited` | boolean\|null | True when the post was edited: LinkedIn shows it as edited, or X keeps more than one version of it. Null where the source that answered does not report it. |
 | `post.ext.is_short` | boolean\|null | youtube/video: true when the video is a YouTube Short. |
 | `post.ext.license` | string\|null | Licence the video is published under, for example youtube or creativeCommon. (seen in a sample response) |
 | `post.ext.locked` | boolean\|null | Whether a Reddit post is locked, so nobody can comment on it. Null where the source that answered does not report it. (only when the fallback source serves) |
 | `post.ext.madeForKids` | boolean\|null | Whether the video is marked as made for kids. YouTube only. (seen in a sample response) |
-| `post.ext.media` | array\|null | The slides of an Instagram carousel, in order; on X, each photo or video of the post with its width and height (a video's `url` is its best mp4), null on a post with no media. (seen in a sample response) |
-| `post.ext.media_type` | string\|null | Media kind: image, video or carousel. (seen in a sample response) |
+| `post.ext.media` | array\|null | The slides of an Instagram carousel, in order; on X, each photo or video of the post with its width and height (a video's `url` is its best mp4), null on a post with no media. |
+| `post.ext.media_type` | string\|null | Media kind: image, video or carousel. |
+| `post.ext.mentioned_user_ids` | array\|null | Numeric ids of the accounts TikTok links in the row, in order and once each. Null when none. |
 | `post.ext.mentions` | array\|null | Handles mentioned in the caption, lower cased with the @, each listed once in order. (seen in a sample response) |
 | `post.ext.merged_at` | string\|null | When the pull request was merged, as an ISO 8601 UTC time. Null when it was not merged and on an issue. GitHub only. |
 | `post.ext.music_artist` | string\|null | TikTok only. The artist TikTok shows for the video's own sound. On an original sound this is the uploader's display name, not the song's artist; use `matched_song_artist` for that. (seen in a sample response) |
-| `post.ext.music_id` | string\|null | TikTok music/clip id (exact string): pass to `/v1/tiktok/song/videos?clipId=` to find videos using the same sound |
+| `post.ext.music_credits` | array\|null | `/v1/youtube/video?include=details` only: the music YouTube credits in the video, `{song, artist, album, writers, licensed_by}`; `[]` when there is none. The source occasionally leaves the music card out of one read, so an empty list can also mean it was not sent that time. (with `include=details`) |
+| `post.ext.music_id` | string\|null | TikTok music/clip id (exact string): pass to `/v1/tiktok/song/videos?clipId=` to find videos using the same sound. On Instagram, the sound's audio id (exact string), which `/v1/instagram/audio/reels?audio_id=` takes. |
 | `post.ext.music_is_original` | boolean\|null | TikTok only. `true` when the video's sound is an original sound a creator uploaded, `false` when it is a catalogue track. Absent when the source does not say. (seen in a sample response) |
 | `post.ext.music_title` | string\|null | TikTok only. The title of the video's own sound (`music_id`). An uploaded sound is titled like `original sound - <handle>`; the song it plays, when TikTok recognised one, is `matched_song_title`. (seen in a sample response) |
 | `post.ext.music.artist` | string\|null | The artist or account that made the sound. (seen in a sample response) |
@@ -223,8 +238,9 @@ Every field the 48 field-mapped endpoints returning `Post` can carry, with paths
 | `post.ext.music.is_original` | boolean | True when the sound is the creator's own original audio. (seen in a sample response) |
 | `post.ext.music.track_title` | string\|null | Title of the sound or track. (seen in a sample response) |
 | `post.ext.npm` | object\|null | npm package detail. |
+| `post.ext.outbound_links` | array\|null | The web links in the post's text: on the LinkedIn feed and search endpoints, and on `/v1/youtube/video?include=details`, the links in the video's description. (with `include=details`) |
 | `post.ext.playback_availability` | object\|null | Where and to whom the video plays, and its live state. Present with include=availability. (with `include=availability`) |
-| `post.ext.post_type` | string\|null | The type of the post. On LinkedIn, the activity type such as ugc or activity. On Reddit, text, link, image, video or gallery, null where the source that answered does not say. (seen in a sample response) |
+| `post.ext.post_type` | string\|null | The type of the post. On LinkedIn, the activity type such as ugc or activity. On Reddit, text, link, image, video or gallery, null where the source that answered does not say. On Facebook profile reels, reel, or video on a row served from a page with no reels tab. (seen in a sample response) |
 | `post.ext.posts_count` | number | `/v1/instagram/hashtag` only: the exact number of public posts Instagram counts under the hashtag. Live: it moves between calls minutes apart. |
 | `post.ext.published_at_epoch` | number\|null | Raw Unix epoch for `published_at` (seconds, or milliseconds when the upstream sent millis). Present only when the upstream sent a numeric epoch that was normalised to the ISO 8601 `published_at` string. Kept for one deprecation cycle for integrations pinned to the numeric form. (seen in a sample response) |
 | `post.ext.published_at_precision` | string\|null | How exactly published_at is known: hour or day on LinkedIn feeds, where the source only gives a relative age. Absent means the time is exact. |
@@ -233,16 +249,18 @@ Every field the 48 field-mapped endpoints returning `Post` can carry, with paths
 | `post.ext.pypi` | object\|null | PyPI release detail. |
 | `post.ext.quote_count` | number\|null | How many times the post was quoted. X and Threads. |
 | `post.ext.quoted_post` | object\|null | Threads quote posts: the post this one quotes, as `{ id, url, author: { id, username }, text, media_urls, thumbnail_url }`. A quote post usually carries no caption or media of its own, and the text and video you see on the post's page belong to this attachment, by a different author. It is returned here rather than merged into `post.content`, so `content.*` always stays the outer post's own content and one account's media is never attributed to another. Absent on posts that are not quote posts. On LinkedIn feeds, `/v1/linkedin/search/posts` and `/v1/linkedin/search/hashtag`, the post a quote post quotes, in the same shape with the author's `display_name`, `engagement` and `published_at`; there the leaf is present on every post and null when the post quotes none. |
-| `post.ext.ran_as_ad` | boolean\|null |  |
+| `post.ext.ran_as_ad` | boolean\|null | TikTok: true when TikTok marks the video as having run as an ad, false when the source says it did not, null when it does not say. |
 | `post.ext.reaction_counts` | array\|null | Reaction counts by type. |
 | `post.ext.region` | string\|null | TikTok only: the country TikTok registers the video to, as an ISO 3166-1 alpha-2 code (normally the creator's account country when they posted). It is not the viewer's country, not the `region` you requested, and not a language. On `/v1/tiktok/trending`, `/v1/tiktok/search`, `/v1/tiktok/search/top`, `/v1/tiktok/profile/videos`, `/v1/tiktok/search/hashtag` and `/v1/tiktok/song/videos` it is how you tell which rows are from a given country: filter on it when you need only that country. A row whose source omits the country stays null. The `region` request parameter still only sets the proxy. |
+| `post.ext.related` | array\|null | `/v1/youtube/video?include=details` only: the watch-next list YouTube shows beside the video, `{id, title, url, thumbnail, views, views_approximate, length_seconds, channel_id, channel_title}`. `views_approximate` is true when YouTube shows a rounded figure ("11M"). (with `include=details`) |
 | `post.ext.remix_count` | number\|null | How many reels were made from this reel. Instagram only. (seen in a sample response) |
+| `post.ext.reply_control` | string\|null |  |
 | `post.ext.repost_count` | number\|null | Reposts of the post. Instagram's two arrow repost count when include=saves is used. (on some endpoints only when the fallback source serves) |
 | `post.ext.reshare_count` | number\|null | The boosted reshare figure Threads shows in the app. |
 | `post.ext.retweeted_post` | object | The original post behind a retweet. It is a different post by a different author. |
 | `post.ext.selftext` | string\|null | The Reddit post body without the title. Null on link posts. |
 | `post.ext.share_count` | number\|null | Reddit's share-button count for the post. Different from engagement.shares, which counts crossposts on list endpoints. Null where the source that answered does not report it. |
-| `post.ext.sponsored_disclosed` | boolean\|null | The platform's own disclosure that the post is paid or promotional: on Instagram the paid-partnership label (`is_paid_partnership`) or a tagged brand partner, on TikTok the label TikTok shows viewers ("Paid partnership", "Commission paid", "Promotional content"), on LinkedIn the brand partnership label LinkedIn shows on the post. `false` when the post carries the flag unset, null when it carries none. Present on `/v1/instagram/post/stats`, `/v1/instagram/profile/posts`, `/v1/instagram/profile/reels`, `/v1/instagram/search/reels`, `/v1/tiktok/profile/videos` and `/v1/tiktok/search`, and on every post of the LinkedIn feeds (`/v1/linkedin/profile/posts`, `/v1/linkedin/company/posts`, `/v1/linkedin/profile/posts/archive`, `/v1/linkedin/profile/reactions`, `/v1/linkedin/post/reposts` and `/v1/linkedin/group/posts`), where it is null unless the source that answered reports the label; absent on every other endpoint. (only when the fallback source serves) |
+| `post.ext.sponsored_disclosed` | boolean\|null | The platform's own disclosure that the post is paid or promotional: on Instagram the paid-partnership label (`is_paid_partnership`) or a tagged brand partner, on TikTok the label TikTok shows viewers ("Paid partnership", "Commission paid", "Promotional content"), on LinkedIn the brand partnership label LinkedIn shows on the post. `false` when the post carries the flag unset, null when it carries none. Present on `/v1/instagram/post/stats`, `/v1/instagram/profile/posts`, `/v1/instagram/profile/reels`, `/v1/instagram/search/reels`, `/v1/tiktok/profile/videos` and `/v1/tiktok/search`, and on every post of the LinkedIn feeds (`/v1/linkedin/profile/posts`, `/v1/linkedin/company/posts`, `/v1/linkedin/profile/posts/archive`, `/v1/linkedin/profile/reactions`, `/v1/linkedin/post/reposts` and `/v1/linkedin/group/posts`), where it is null unless the source that answered reports the label; absent on every other endpoint. (on some endpoints only when the fallback source serves) |
 | `post.ext.stackoverflow` | object\|null | Stack Overflow question detail. |
 | `post.ext.state` | string\|null | open or closed, for a GitHub issue or pull request. A merged pull request reads closed with merged true. |
 | `post.ext.state_reason` | string\|null | Why a GitHub issue was closed or reopened: completed, not_planned, duplicate or reopened. Null on a pull request and on an issue that was never closed. |

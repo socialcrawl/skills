@@ -16,7 +16,7 @@ import json
 import re
 import unittest
 
-from test_upgrade_log_sync import SkillCase, read, ref, section
+from test_upgrade_log_sync import SkillCase, endpoint_catalogue, read, ref, section
 
 
 NOT_SKILL_SURFACE: dict[str, str] = {}
@@ -130,7 +130,7 @@ class XArticles(NoteCase):
         )
 
     def test_api_315_article_in_the_catalogue_at_one_credit(self) -> None:
-        catalogue = {e["id"]: e for e in json.loads(read("assets/endpoints.json"))["endpoints"]}
+        catalogue = {e["id"]: e for e in endpoint_catalogue()["endpoints"]}
         self.assertIn("twitter/article", catalogue)
         self.assertEqual(catalogue["twitter/article"]["cost"]["min"], 1)
         self.assertEqual(catalogue["twitter/article"]["cost"]["max"], 1)
@@ -175,14 +175,20 @@ class XCardsAndAuthors(NoteCase):
             "`author.ext.verification_type` and `author.ext.media_count` are filled whichever source answers",
             "null when some backups answer",
         )
-        # The 22/11 "not returned today" lists still name them, and
-        # twitter/profile/about's own text does not say who fills them.
+        # The rebaselined lists (codebase-40, hotfix after batch 3) dropped
+        # them; twitter/profile's still names bio_link, which @WhiteHouse
+        # fills (req-vjaKFyoZqSFMYDJa). profile/about's text still does not
+        # say which source fills each leaf.
+        self.assertNote("twitter/profile", "`author.ext.bio_link`", "`http://wh.gov`")
+        self.assertNote(
+            "twitter/profile/about",
+            "author.ext.verification_type", "author.ext.affiliates_count",
+            "author.ext.affiliate_label", "author.ext.media_count",
+        )
         for endpoint in ("twitter/profile", "twitter/profile/about"):
-            self.assertNote(
-                endpoint,
-                "author.ext.verification_type", "author.ext.affiliates_count",
-                "author.ext.affiliate_label", "author.ext.media_count", "predate",
-            )
+            with self.subTest(endpoint=endpoint):
+                self.assertNotIn("predate", note(endpoint))
+                self.assertNotIn("no sampled account", note(endpoint))
         self.assertNote("twitter/profile/about", "can be null when a backup answers")
 
 
@@ -203,18 +209,35 @@ class RedditRows(NoteCase):
             self.assertSection("GET", endpoint, "edited_at")
 
     def test_api_323_post_leaves_on_every_post_lane(self) -> None:
-        # Batch 2 generates the null-not-0 rule and the search lane's empty
-        # leaves (req-5e1J6EIyv9mhVUXo measured them null on 29/11/2026).
-        for endpoint in ("reddit/subreddit", "reddit/post", "reddit/search"):
-            self.assertSection("GET", endpoint, "null otherwise, never 0")
+        # Re-scoped 29/11/2026, published with batch 3 (d46858346): the leaves
+        # only a backup sent are null whichever source answers.
+        self.assertSection(
+            "GET", "reddit/subreddit",
+            "`ext.locked`, `ext.archived`, `ext.crosspost_count`, `ext.removed`, `ext.removed_by` and "
+            "`flags.pinned` are not reported on this endpoint and are null",
+            "never 0",
+        )
+        self.assertSection(
+            "GET", "reddit/post",
+            "`ext.locked`, `ext.archived`, `ext.award_count` and `ext.crosspost_count` are not reported on this endpoint and are null",
+            "`flags.nsfw`",
+        )
+        # award_count too: null on 24 of 24 rows (req-VxoYFa4lB48UyHBj, 30/11).
+        self.assertSection(
+            "GET", "reddit/profile/posts",
+            "`ext.locked`, `ext.archived`, `ext.award_count` and `ext.crosspost_count` are not reported here and are null",
+        )
+        # The search lanes keep them where the source sends them.
+        self.assertSection("GET", "reddit/search", "`ext.locked`", "filled when the source that answered reports them", "never 0")
         self.assertSection("GET", "reddit/search", "Never filled", "`post.ext.locked`", "`post.ext.archived`")
-        self.assertSection("GET", "reddit/post", "`flags.nsfw`")
         self.assertNotIn("never 0", note("reddit/search"))
-        # Still a note: the subreddit text calls post_type null on most
-        # answers, but every row carried it (req-cAf5dttAVrZnIGku, 24 of 24).
+        # Batch 3 generates the subreddit post_type and award_count, so that
+        # half of the note retired; the other lanes' text is still silent.
+        self.assertSection("GET", "reddit/subreddit", "`ext.post_type`", "`ext.award_count` are filled on nearly every row")
+        self.assertNotIn("`reddit/subreddit`", notes())
         for endpoint in REDDIT_POST_LANES:
-            self.assertNote(endpoint, "post.ext.post_type", "post.ext.link_domain")
-        self.assertNote("reddit/subreddit", "post.ext.award_count", "post.ext.share_count", "out of date")
+            if endpoint != "reddit/subreddit":
+                self.assertNote(endpoint, "post.ext.post_type", "post.ext.link_domain")
 
     def test_api_324_titled_empty_thread_is_retried_not_cached(self) -> None:
         for endpoint in ("reddit/post", "reddit/post/comments"):
@@ -251,7 +274,7 @@ class YouTubeRows(NoteCase):
         self.assertNotIn("backup_queued", s)
         # Batch 2 generates what the two email leaves mean.
         authors = ref("schemas/Author.md")
-        self.assertIn("`button` is the address behind its View email address button", authors)
+        self.assertIn("`button` is the address behind the channel's View email address button", authors)
         self.assertIn("null when it was not checked on this call", authors)
         self.assertNotIn("`about` or `button`", note("youtube/channel/about"))
         self.assertNote("youtube/channel/about", "never as queued")
@@ -274,7 +297,14 @@ class FacebookRows(NoteCase):
         self.assertSection("GET", "facebook/post/comment/replies", "expansion_token")
 
     def test_api_334_video_file_on_the_post(self) -> None:
-        self.assertNote("facebook/post", "post.content.media_urls", "/videos/", "/watch", "predates")
+        # Batch 3 generates the video-file rule (API-371), and the rebaselined
+        # "not returned today" list no longer names media_urls, so the note
+        # retired.
+        s = section("GET", "facebook/post")
+        self.assertIn("`post.content.media_urls` is the video file", s)
+        self.assertIn("never the cover image", s)
+        self.assertNotIn("`post.content.media_urls`", s.split("so not returned today:", 1)[-1].split(chr(10), 1)[0])
+        self.assertNotIn("media_urls", note("facebook/post"))
 
 
 class InstagramRows(NoteCase):

@@ -138,7 +138,7 @@ Returns written customer reviews for a Target product, 10 per page, each with th
 | `review.author.name` | Reviewer name. |
 | `computed.labels_evidence` | When 1, every labelled row also carries… (with `label_evidence=1`) |
 
-+10 more (types in the full schema): `review` {entity_id, helpful_votes, verified}; `computed.labels` {incentivized, injection, issue, reports, sentiment}; `review.rating` {max, value}. Also in the sample: `review` {url null, source null, language null, original_language null, translated null}; `review.author` {avatar_url null, url null, location null, reviews_count null} (+1 more). Empty on every row the field-health check sampled (22/11/2026), so not returned today: `review.images`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.labels`, `data.walk`.
++10 more (types in the full schema): `review` {entity_id, helpful_votes, verified}; `computed.labels` {incentivized, injection, issue, reports, sentiment}; `review.rating` {max, value}. Also in the sample: `review` {url null, source null, language null, original_language null, translated null}; `review.author` {avatar_url null, url null, location null, reviews_count null} (+1 more). Empty on every row the field-health check sampled (30/11/2026), so not returned today: `review.images`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.labels`, `data.walk`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/target/reviews" \

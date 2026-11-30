@@ -183,7 +183,7 @@ Returns a unified ReviewList of Google Play user reviews for an app, keyed by it
 | `computed.labels_evidence` | When 1, every labelled row also carries… (with `label_evidence=1`) |
 | `review.entity_id` | ID of the reviewed entity… |
 
-+9 more (types in the full schema): `review` {helpful_votes}; `computed.labels` {incentivized, injection, issue, reports, sentiment}; `review.author` {avatar_url}; `review.rating` {max, value}. Also in the sample: `review` {url null, verified null, source null, language null, original_language null, translated null, images null}; `review.author` {url null, location null, reviews_count null} (+27 more). Empty on every row the field-health check sampled (22/11/2026), so not returned today: `review.title`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.labels`.
++9 more (types in the full schema): `review` {helpful_votes}; `computed.labels` {incentivized, injection, issue, reports, sentiment}; `review.author` {avatar_url}; `review.rating` {max, value}. Also in the sample: `review` {url null, verified null, source null, language null, original_language null, translated null, images null}; `review.author` {url null, location null, reviews_count null} (+27 more). Empty on every row the field-health check sampled (30/11/2026), so not returned today: `review.title`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.labels`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/google_play/app-reviews" \
@@ -263,7 +263,7 @@ Returns Google Play books for a search, or a category's storefront shelves, on t
 | `product.image_urls` | Primary image URL, or an array of image URLs for products… |
 | `product.price.currency` | Currency code of the price. |
 
-+3 more (types in the full schema): `product.price` {current, original}; `product.rating` {average}. Never filled: `product.availability`, `product.brand`, `product.rating.count`, `product.reviews_count`, `product.seller`. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `product.ext.google_play`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.walk`.
++3 more (types in the full schema): `product.price` {current, original}; `product.rating` {average}. Never filled: `product.availability`, `product.brand`, `product.rating.count`, `product.reviews_count`, `product.seller`. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `product.ext.google_play`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.walk`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/google_play/books/search" \
@@ -361,7 +361,7 @@ Returns Google Play films and TV for a search, or a category's storefront shelve
 | `product.image_urls` | Primary image URL, or an array of image URLs for products… |
 | `product.price.currency` | Currency code of the price. |
 
-+2 more (types in the full schema): `product.price` {current}; `product.rating` {average}. Never filled: `product.availability`, `product.brand`, `product.rating.count`, `product.reviews_count`, `product.seller`. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `product.ext.google_play`, `product.price.original`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.walk`.
++2 more (types in the full schema): `product.price` {current}; `product.rating` {average}. Never filled: `product.availability`, `product.brand`, `product.rating.count`, `product.reviews_count`, `product.seller`. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `product.ext.google_play`, `product.price.original`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.walk`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/google_play/movies/search" \

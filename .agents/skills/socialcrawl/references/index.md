@@ -1,6 +1,6 @@
 # SocialCrawl Reference Index
 
-Built from **95 platforms, 806 endpoints** - the Freshness Check in SKILL.md compares the live `data.stats` against these totals. Pick the platform row, open its file, read the TOC at the top, then only the section you need.
+Built from **95 platforms, 820 endpoints** - the Freshness Check in SKILL.md compares the live `data.stats` against these totals. Pick the platform row, open its file, read the TOC at the top, then only the section you need.
 
 ## Platforms
 
@@ -8,14 +8,14 @@ Built from **95 platforms, 806 endpoints** - the Freshness Check in SKILL.md com
 
 | Platform | Endpoints | Methods | Reference |
 |----------|-----------|---------|-----------|
-| TikTok | 38 | GET | [tiktok.md](tiktok.md) |
+| TikTok | 39 | GET | [tiktok.md](tiktok.md) |
 | TikTok Shop | 6 | GET | [tiktokshop.md](tiktokshop.md) |
-| Instagram | 44 | GET | [instagram.md](instagram.md) |
+| Instagram | 46 | GET | [instagram.md](instagram.md) |
 | YouTube | 32 | GET/POST | [youtube.md](youtube.md) |
-| Facebook | 33 | GET | [facebook.md](facebook.md) |
-| Twitter/X | 20 | GET | [twitter.md](twitter.md) |
+| Facebook | 34 | GET | [facebook.md](facebook.md) |
+| Twitter/X | 28 | GET | [twitter.md](twitter.md) |
 | LinkedIn | 78 | GET | [linkedin.md](linkedin.md) |
-| Reddit | 14 | GET | [reddit.md](reddit.md) |
+| Reddit | 16 | GET | [reddit.md](reddit.md) |
 | Threads | 6 | GET | [threads.md](threads.md) |
 | Pinterest | 7 | GET | [pinterest.md](pinterest.md) |
 | Bluesky | 5 | GET | [bluesky.md](bluesky.md) |
@@ -146,7 +146,7 @@ Built from **95 platforms, 806 endpoints** - the Freshness Check in SKILL.md com
 | Yandex | 2 | GET | [yandex.md](yandex.md) |
 | Zillow | 3 | GET | [zillow.md](zillow.md) |
 
-Prism endpoints (`/v1/prism/*`) fan out across many platforms and fold the legs into one report (URL lookup, comment harvesting, reputation, share-of-voice, AI consensus answers, crisis radar, creator vetting, video/app/product intelligence). A few composites keep their platform's own path (e.g. `{platform}/profile/full`, `reddit/omni-search`) and are documented in that platform's reference. Monitors (`/v1/monitors/*`) re-run any recipe on a cadence and deliver each result to a signed webhook. Cohorts (`/v1/cohorts/*` + `/v1/cohort-queries/*`) invert social listening: you upload a panel of public identities and ask which of *them* posted your keywords. Both are stateful resource families, **not** registry endpoints, so neither is part of the 806 count, and they use POST/PUT/PATCH/DELETE in addition to GET.
+Prism endpoints (`/v1/prism/*`) fan out across many platforms and fold the legs into one report (URL lookup, comment harvesting, reputation, share-of-voice, AI consensus answers, crisis radar, creator vetting, video/app/product intelligence). A few composites keep their platform's own path (e.g. `{platform}/profile/full`, `reddit/omni-search`) and are documented in that platform's reference. Monitors (`/v1/monitors/*`) re-run any recipe on a cadence and deliver each result to a signed webhook. Cohorts (`/v1/cohorts/*` + `/v1/cohort-queries/*`) invert social listening: you upload a panel of public identities and ask which of *them* posted your keywords. Both are stateful resource families, **not** registry endpoints, so neither is part of the 820 count, and they use POST/PUT/PATCH/DELETE in addition to GET.
 
 **Withdrawn platforms:** Brave Search, Shopify are registered but soft-disabled - every endpoint returns `503 SERVICE_UNAVAILABLE` and never bills, pending a re-source. Say withdrawn, not unsupported.
 
@@ -315,6 +315,7 @@ One line per endpoint for grep, not for reading: `grep -i transcript references/
 - GET facebook/group: public record name description member count privacy visibility creation date identify url calling posts
 - GET facebook/group/events: upcoming public event title link short time line profile covers city optional include details
 - GET facebook/group/posts: post text reaction count comment breakdown author info content since profile covers send cursor
+- GET facebook/marketplace/category: browse newest listings vehicles property rentals city around point shape search follow without keyword
 - GET facebook/marketplace/item: listing title description price location condition photos seller availability flags search numeric url
 - GET facebook/marketplace/location/search: locations cities matching term lat lng coordinates turn place name pass
 - GET facebook/marketplace/search: listings near lat lng title price location photo delivery types sold live flags find
@@ -481,9 +482,11 @@ One line per endpoint for grep, not for reading: `grep -i transcript references/
 - GET instagram/profile/posts/full: views likes comments post share counts available user recent count second source exposes plus
 - GET instagram/profile/reels: user view comment counts thumbnail share included collab author ext coauthors whole post feed
 - GET instagram/profile/reels/full: views likes comments reel share counts available user count second source exposes plus coverage
+- GET instagram/profile/reposts: posts account reposted tab originally published caption media engagement counts see creators brands amplifies stats metrics
 - GET instagram/reels/trending: public shortcode url caption media urls engagement counts shown account sample global trends takes batch stats metrics
 - GET instagram/search: accounts hashtags places mixed matches query payload box shows profiles hashtag location split types
 - GET instagram/search/hashtag: feed credit ranking paginates keyword topic discovery reels public posts carrying shortcode url caption
+- GET instagram/search/hashtags: word tag post count suggests name explore url compare related pick collect hashtag
 - GET instagram/search/location: locations places matching keyword name coordinates plus title subtitle pass posts facebook place
 - GET instagram/search/mentions: posts tag mention account accounts reel caption merged newest labelled link track tags brand
 - GET instagram/search/music: audio tracks matching keyword artist title cover artwork urls duration usage details find specific batch
@@ -729,6 +732,7 @@ One line per endpoint for grep, not for reading: `grep -i transcript references/
 - GET quora/topics: search matching keyword name url follower count topic photo resolve searching questions area
 - GET realtor/property: com home link price monthly rent status beds baths size lot year built type
 - GET realtor/search: com listings homes sale rent link price monthly status beds baths size lot year
+- GET reddit/domain/posts: link site title community author score comment count linked url creation time see shared
 - GET reddit/omni-search: voc sweep keyword threads across subreddit attribution top comments inline plus roll subreddits talking
 - GET reddit/post: url including body text plus score comment count share author avatar thumbnail creation timestamp
 - GET reddit/post/comments: comment tree author body score reply count depth timestamp nested replies itself thread free
@@ -743,6 +747,7 @@ One line per endpoint for grep, not for reading: `grep -i transcript references/
 - GET reddit/subreddit/details: subscriber count active user description creation date rules icon url size community pulling posts
 - GET reddit/subreddit/search: within posts matching query inside title score comment count permalink upstream sends post body
 - GET reddit/subreddits/search: find topic communities matching name author subscriber count description icon include details adds creation
+- GET reddit/users/search: accounts name keyword matches word username account avatar profile link total karma join date
 - GET redfin/property: home price tax history status beds baths size lot year built photos description link
 - GET redfin/search: listings homes sale recently sold link region map box place name pull whole area
 - GET rumble/channel/videos: details plus shorts cursor walk uploads handle url search looks across keyword
@@ -826,6 +831,7 @@ One line per endpoint for grep, not for reading: `grep -i transcript references/
 - GET tiktok/profile/videos: user account recent public caption view comment share counts thumbnail url handle lookup covers
 - GET tiktok/search: videos keyword matching caption view counts author details thumbnail post ext region country video
 - GET tiktok/search/hashtag: videos posted given caption view comment share counts author details thumbnail track tag campaign
+- GET tiktok/search/locations: places matching name category rating address coordinates number videos tagged find location posts compare
 - GET tiktok/search/mentions: videos mention account accounts matched links well caption without track creator brand feed since
 - GET tiktok/search/music: sounds matching keyword title artist duration cover art preview audio url many videos size
 - GET tiktok/search/suggestions: autocomplete box shows partial query suggestion rows keyword research expand seed term running top
@@ -877,7 +883,12 @@ One line per endpoint for grep, not for reading: `grep -i transcript references/
 - GET twitter/ai-search: powered xai grok written answer plain english question posts cited sources many searches model
 - GET twitter/article: text whole body plain markdown blocks title images cover word count post published says scrape
 - GET twitter/community: details name description member count rules creation date url group itself tweets posted inside
+- GET twitter/community/members: handle name bio follower following post counts private flag join date see belongs people
+- GET twitter/community/moderators: account row members find runs reach
 - GET twitter/community/tweets: recent posted inside text engagement counts author info activity group details stats metrics
+- GET twitter/list/followers: accounts follow account row members see subscribes example follows competitors experts audience
+- GET twitter/list/members: accounts handle name bio follower following post counts private flag join date see curated
+- GET twitter/list/tweets: posts timeline newest post row text counts media author curated set accounts posting feed
 - GET twitter/profile: user account public follower count following tweet bio banner image urls verification status handle batch
 - GET twitter/profile/about: account details plus region based signed username changes breakdown behind blue check whether handle
 - GET twitter/profile/full: recent posts computed analytics account tweets metrics engagement rate views followers posting cadence top stats audience
@@ -885,14 +896,17 @@ One line per endpoint for grep, not for reading: `grep -i transcript references/
 - GET twitter/search/mentions: posts mention account reply checked labelled retweet link without default track people say brand
 - GET twitter/search/tweets: matching keyword phrase text retweet reply bookmark view counts media attachments author info creation
 - GET twitter/search/users: accounts matching name handle keyword display bio avatar follower following tweet counts location verification
+- GET twitter/trends: trending country place topics worldwide city rank name search opens see people talking right
 - GET twitter/tweet: details text retweet reply quote counts media attachments author info creation timestamp url complete price stock
 - GET twitter/tweet/quotes: posts quote post checked against asked stated partial coverage see quoted launch announcement said price stock
 - GET twitter/tweet/replies: reply text author info counts creation time itself url conversation cursor walks deeper threads
 - GET twitter/tweet/retweeters: accounts retweeted handle display name bio follower counts privacy flag join date url see
+- GET twitter/tweet/thread: order post belongs author opening added oldest whole replies people part
 - GET twitter/tweet/transcript: video attached including auto generated captions carries spoken words media attachment speech subtitles
 - GET twitter/user/followers: accounts following handle display name bio follower tweet counts privacy flag join date sample audience
 - GET twitter/user/following: accounts follows handle display name bio follower tweet counts privacy flag join date map
 - GET twitter/user/media: tweets account tab carrying photo video urls engagement counts creation time view bookmark null batch stats metrics
+- GET twitter/user/replies: account wrote people posts newest post row naming answers talks others threads tweets tweet
 - GET twitter/user/tweets: account recent descending order text retweet reply bookmark view counts media creation time around
 - GET us_congress_trades/members: disclosed politicians least trade name last party state find pass handle politician
 - GET us_congress_trades/politician: trading summary aggregated stats counts disclosed value reporting gap top tickers sectors last name

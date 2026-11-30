@@ -128,7 +128,7 @@ Returns Wayfair products matching a keyword, 48 per page by default, each with i
 | `product.features` | Feature bullet points from the product page. |
 | `product.image_urls` | Primary image URL, or an array of image URLs for products… |
 
-+6 more (types in the full schema): `product` {reviews_count}; `product.price` {currency, current, original}; `product.rating` {average, count}. Also in the sample: `product` {seller null, availability string}. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `product.description`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.walk`.
++6 more (types in the full schema): `product` {reviews_count}; `product.price` {currency, current, original}; `product.rating` {average, count}. Also in the sample: `product` {seller null, availability string}. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `product.description`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.walk`.
 
 **Next** `wayfair/reviews` (`sku` ← `data.items[].product.id`) - Get Wayfair product reviews. · `wayfair/product` (`sku` ← `data.items[].product.id`) - Get a Wayfair product by SKU.
 

@@ -50,7 +50,7 @@ Returns pins from a Pinterest board, up to 15 per page. Each pin includes its te
 | `computed.content_category` | Keyword-classified content category… |
 | `computed.engagement_rate` | Computed engagement rate (0..1). |
 
-+12 more (types in the full schema): `computed` {estimated_reach, language, save_rate}; `post.author` {avatar_url, display_name}; `post.content` {media_urls, thumbnail_url}; `post.engagement` {comments, likes, saves, shares}; `post.flags` {deleted}. Never filled: `post.content.duration_seconds`, `post.engagement.views`, `post.flags.nsfw`, `post.flags.pinned`, `post.flags.spoiler`. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `post.author.verified`, `post.published_at`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.hydration`, `data.walk`.
++12 more (types in the full schema): `computed` {estimated_reach, language, save_rate}; `post.author` {avatar_url, display_name}; `post.content` {media_urls, thumbnail_url}; `post.engagement` {comments, likes, saves, shares}; `post.flags` {deleted}. Never filled: `post.content.duration_seconds`, `post.engagement.views`, `post.flags.nsfw`, `post.flags.pinned`, `post.flags.spoiler`. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `post.author.verified`, `post.published_at`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.hydration`, `data.walk`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/pinterest/board" \
@@ -82,7 +82,7 @@ Returns one Pinterest pin: its text (the description, or the title when the desc
 | `computed.content_category` | Keyword-classified content category… |
 | `computed.engagement_rate` | Computed engagement rate (0..1). |
 
-+12 more (types in the full schema): `computed` {estimated_reach, language, save_rate}; `post.author` {avatar_url, display_name}; `post.content` {media_urls, thumbnail_url}; `post.engagement` {comments, likes, saves, shares}; `post.flags` {deleted}. Also in the sample: `post` {url string}; `post.flags` {nsfw null, spoiler null, pinned null}; `post.ext` {hashtags string[], mentions null}. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `post.author.verified`, `post.content.duration_seconds`, `post.engagement.views`.
++12 more (types in the full schema): `computed` {estimated_reach, language, save_rate}; `post.author` {avatar_url, display_name}; `post.content` {media_urls, thumbnail_url}; `post.engagement` {comments, likes, saves, shares}; `post.flags` {deleted}. Also in the sample: `post` {url string}; `post.flags` {nsfw null, spoiler null, pinned null}; `post.ext` {hashtags string[], mentions null}. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `post.author.verified`, `post.content.duration_seconds`, `post.engagement.views`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/pinterest/pin" \
@@ -118,7 +118,7 @@ Returns a Pinterest account's public profile by username or profile link: displa
 | `author.bio` | Profile biography or description |
 | `author.display_name` | Display name or full name |
 
-+9 more (types in the full schema): `author` {followers, posts_count}; `computed` {content_category, engagement_rate, estimated_reach, language, save_rate}; `author.ext` {business_hours, products}. Never filled: `author.likes_count`, `author.private`, `author.verified`. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `author.ext.board_count`, `author.external_url`, `author.following`, `author.joined_at`.
++9 more (types in the full schema): `author` {followers, posts_count}; `computed` {content_category, engagement_rate, estimated_reach, language, save_rate}; `author.ext` {business_hours, products}. Never filled: `author.likes_count`, `author.private`, `author.verified`. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `author.ext.board_count`, `author.external_url`, `author.following`, `author.joined_at`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/pinterest/profile" \
@@ -166,7 +166,7 @@ Searches Pinterest for pins matching a keyword. Each pin includes its permalink 
 | `post.author.username` | Author username |
 | `computed.content_category` | Keyword-classified content category… |
 
-+26 more (types in the full schema): `computed` {engagement_rate, estimated_reach, labels_evidence, language, relevance, save_rate}; `computed.labels` {ai_style, ai_written, injection, intent, mention, niche, quality, sponsored}; `post.author` {avatar_url, display_name}; `post.content` {media_urls, thumbnail_url}; `post.engagement` {comments} (+7 more). Never filled: `post.content.duration_seconds`, `post.engagement.views`, `post.flags.nsfw`, `post.flags.pinned`, `post.flags.spoiler`. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `post.author.verified`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.hydration`, `data.labels`, `data.relevance`, `data.walk`.
++26 more (types in the full schema): `computed` {engagement_rate, estimated_reach, labels_evidence, language, relevance, save_rate}; `computed.labels` {ai_style, ai_written, injection, intent, mention, niche, quality, sponsored}; `post.author` {avatar_url, display_name}; `post.content` {media_urls, thumbnail_url}; `post.engagement` {comments} (+7 more). Never filled: `post.content.duration_seconds`, `post.engagement.views`, `post.flags.nsfw`, `post.flags.pinned`, `post.flags.spoiler`. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `post.author.verified`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.hydration`, `data.labels`, `data.relevance`, `data.walk`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/pinterest/search" \

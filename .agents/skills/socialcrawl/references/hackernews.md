@@ -41,7 +41,7 @@ Returns public profile information for a Hacker News user (id, username, bio (`a
 | `computed.content_category` | Keyword-classified content category… |
 | `computed.engagement_rate` | Computed engagement rate (0..1). |
 
-+5 more (types in the full schema): `computed` {estimated_reach, language, save_rate}; `author.ext` {business_hours, products}. Also in the sample: `author` {display_name null, avatar_url null, verified null, followers null, following null, posts_count null, url null}. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `author.joined_at`.
++5 more (types in the full schema): `computed` {estimated_reach, language, save_rate}; `author.ext` {business_hours, products}. Also in the sample: `author` {display_name null, avatar_url null, verified null, followers null, following null, posts_count null, url null}. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `author.joined_at`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/hackernews/profile" \
@@ -162,7 +162,7 @@ Returns story metadata for a single HN item mapped to the unified Post schema: t
 | `computed.content_category` | Keyword-classified content category… |
 | `computed.engagement_rate` | Computed engagement rate (0..1). |
 
-+6 more (types in the full schema): `computed` {estimated_reach, language, save_rate}; `post.content` {media_urls}; `post.engagement` {likes}; `post.flags` {deleted}. Also in the sample: `post` {url string}; `post.content` {thumbnail_url null, duration_seconds null}; `post.author` {display_name null, avatar_url null, verified null}; `post.engagement` {views null, shares null, saves null}; `post.flags` {nsfw null, spoiler null, pinned null}; `post.ext` {hashtags null} (+1 more). Empty on every row the field-health check sampled (22/11/2026), so not returned today: `post.engagement.comments`, `post.ext.description`.
++6 more (types in the full schema): `computed` {estimated_reach, language, save_rate}; `post.content` {media_urls}; `post.engagement` {likes}; `post.flags` {deleted}. Also in the sample: `post` {url string}; `post.content` {thumbnail_url null, duration_seconds null}; `post.author` {display_name null, avatar_url null, verified null}; `post.engagement` {views null, shares null, saves null}; `post.flags` {nsfw null, spoiler null, pinned null}; `post.ext` {hashtags null} (+1 more). Empty on every row the field-health check sampled (30/11/2026), so not returned today: `post.engagement.comments`, `post.ext.description`.
 
 **Next** `hackernews/story/comments` (`id` ← `data.post.id`) - The comment thread on the story. · `hackernews/profile` (`handle` ← `data.post.author.username`) - Get a Hacker News user profile.
 
@@ -202,7 +202,7 @@ Returns the whole comment tree for a story under `data.items[]`, in the unified 
 | `comment.parent_id` | Parent comment ID for nested replies, or null for… |
 | `comment.post_id` | ID of the post this comment belongs to |
 
-+5 more (types in the full schema): `comment.flags` {deleted}; `computed` {language}; `computed.country` {confidence, source, value}. Also in the sample: `comment` {url string}; `comment.author` {display_name null, avatar_url null, verified null}; `comment.engagement` {replies number}; `comment.flags` {pinned null}; `comment.replies[]` {id string, url string, parent_id string, post_id string, text string}; `comment.replies[].author` {username string, display_name null, avatar_url null} (+15 more). Empty on every row the field-health check sampled (22/11/2026), so not returned today: `comment.engagement.likes`. Page-level: `data.comment_recency`, `data.dropped`, `data.empty_reason`, `data.empty_reason_note`.
++5 more (types in the full schema): `comment.flags` {deleted}; `computed` {language}; `computed.country` {confidence, source, value}. Also in the sample: `comment` {url string}; `comment.author` {display_name null, avatar_url null, verified null}; `comment.engagement` {replies number}; `comment.flags` {pinned null}; `comment.replies[]` {id string, url string, parent_id string, post_id string, text string}; `comment.replies[].author` {username string, display_name null, avatar_url null} (+15 more). Empty on every row the field-health check sampled (30/11/2026), so not returned today: `comment.engagement.likes`. Page-level: `data.comment_recency`, `data.dropped`, `data.empty_reason`, `data.empty_reason_note`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/hackernews/story/comments" \

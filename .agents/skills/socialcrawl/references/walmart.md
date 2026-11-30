@@ -54,7 +54,7 @@ Returns products listed in a Walmart category, up to 100 per call, with title, p
 | `product.description` | Product description. |
 | `product.image_urls` | Primary image URL, or an array of image URLs for products… |
 
-+8 more (types in the full schema): `product` {seller}; `product.ext` {catalog_id, seller_id}; `product.price` {currency, current, original}; `product.rating` {average, count}. Also in the sample: `product` {reviews_count null}. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `product.brand`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.walk`.
++8 more (types in the full schema): `product` {seller}; `product.ext` {catalog_id, seller_id}; `product.price` {currency, current, original}; `product.rating` {average, count}. Also in the sample: `product` {reviews_count null}. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `product.brand`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.walk`.
 
 **Next** `walmart/reviews` (`product_id` ← `data.items[].product.id`) - Get Walmart product reviews. · `walmart/product` (`product_id` ← `data.items[].product.id`) - Get a Walmart product by id. · `walmart/offers` (`product_id` ← `data.items[].product.id`) - Get every seller offering a Walmart product.
 
@@ -169,7 +169,7 @@ Returns written customer reviews for a Walmart product, each with the full revie
 | `review.author.name` | Reviewer name. |
 | `computed.labels_evidence` | When 1, every labelled row also carries… (with `label_evidence=1`) |
 
-+8 more (types in the full schema): `review` {entity_id, helpful_votes}; `computed.labels` {incentivized, injection, issue, reports, sentiment}; `review.rating` {value}. Also in the sample: `review` {url null, verified boolean, source null, original_language null, translated null, images null}; `review.rating` {max number}; `review.author` {avatar_url null, url null, location null, reviews_count null} (+1 more). Empty on every row the field-health check sampled (22/11/2026), so not returned today: `review.language`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.labels`, `data.walk`.
++8 more (types in the full schema): `review` {entity_id, helpful_votes}; `computed.labels` {incentivized, injection, issue, reports, sentiment}; `review.rating` {value}. Also in the sample: `review` {url null, verified boolean, source null, original_language null, translated null, images null}; `review.rating` {max number}; `review.author` {avatar_url null, url null, location null, reviews_count null} (+1 more). Empty on every row the field-health check sampled (30/11/2026), so not returned today: `review.language`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.labels`, `data.walk`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/walmart/reviews" \
@@ -210,7 +210,7 @@ Returns Walmart search results for a keyword: title, product id, URL, image, pri
 | `product.description` | Product description. |
 | `product.image_urls` | Primary image URL, or an array of image URLs for products… |
 
-+7 more (types in the full schema): `product` {seller}; `product.ext` {catalog_id, seller_id}; `product.price` {currency, current}; `product.rating` {average, count}. Also in the sample: `product` {reviews_count null}. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `product.brand`, `product.price.original`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.walk`.
++7 more (types in the full schema): `product` {seller}; `product.ext` {catalog_id, seller_id}; `product.price` {currency, current}; `product.rating` {average, count}. Also in the sample: `product` {reviews_count null}. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `product.brand`, `product.price.original`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.walk`.
 
 **Next** `walmart/product` (`product_id` ← `data.items[].product.id`) - Full details for each product. · `walmart/reviews` (`product_id` ← `data.items[].product.id`) - Customer reviews of each product. · `walmart/offers` (`product_id` ← `data.items[].product.id`) - Get every seller offering a Walmart product.
 

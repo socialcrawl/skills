@@ -64,7 +64,7 @@ Returns detailed information about a specific Google advertisement including ad 
 | `computed.content_category` | Keyword-classified content category… |
 | `computed.engagement_rate` | Computed engagement rate (0..1). |
 
-+8 more (types in the full schema): `computed` {estimated_reach, language, save_rate}; `post.content` {media_urls, thumbnail_url}; `post.flags` {deleted}; `post.ext.ad` {format, last_shown_at}. Also in the sample: `post.author` {display_name string}; `post.ext` {hashtags null, mentions null}. Never filled: `post.author.avatar_url`, `post.author.verified`, `post.content.duration_seconds`, `post.engagement.comments`, `post.engagement.likes`, `post.engagement.saves`, `post.engagement.shares`, `post.flags.nsfw`, `post.flags.pinned`, `post.flags.spoiler`. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `post.engagement.views`, `post.published_at`. Page-level: `data.hydration`.
++8 more (types in the full schema): `computed` {estimated_reach, language, save_rate}; `post.content` {media_urls, thumbnail_url}; `post.flags` {deleted}; `post.ext.ad` {format, last_shown_at}. Also in the sample: `post.author` {display_name string}; `post.ext` {hashtags null, mentions null}. Never filled: `post.author.avatar_url`, `post.author.verified`, `post.content.duration_seconds`, `post.engagement.comments`, `post.engagement.likes`, `post.engagement.saves`, `post.engagement.shares`, `post.flags.nsfw`, `post.flags.pinned`, `post.flags.spoiler`. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `post.engagement.views`, `post.published_at`. Page-level: `data.hydration`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/google/ad" \
@@ -226,7 +226,7 @@ Returns the Google Maps reviews one reviewer has written, across every place the
 | `review.author.name` | Reviewer name. |
 | `review.author.url` | URL of the reviewer's profile. |
 
-+14 more (types in the full schema): `computed` {labels_evidence}; `review` {entity_id, language}; `computed.labels` {incentivized, injection, issue, reports, sentiment}; `review.author` {avatar_url, reviews_count}; `review.ext` {google, place}; `review.rating` {max, value}. Also in the sample: `review` {translated boolean, images string[]}; `review.responses[]` {id null, author string, text string} (+1 more). Never filled: `review.author.location`, `review.source`, `review.title`, `review.verified`. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `review.helpful_votes`, `review.original_language`. Page-level: `data.contributor`, `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.labels`.
++14 more (types in the full schema): `computed` {labels_evidence}; `review` {entity_id, language}; `computed.labels` {incentivized, injection, issue, reports, sentiment}; `review.author` {avatar_url, reviews_count}; `review.ext` {google, place}; `review.rating` {max, value}. Also in the sample: `review` {translated boolean, images string[]}; `review.responses[]` {id null, author string, text string} (+1 more). Never filled: `review.author.location`, `review.source`, `review.title`, `review.verified`. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `review.helpful_votes`, `review.original_language`. Page-level: `data.contributor`, `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.labels`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/google/business/contributor-reviews" \
@@ -272,7 +272,7 @@ Returns reviews of a place aggregated from the Google reviews element, not only 
 | `review.author.name` | Reviewer name. |
 | `review.author.url` | URL of the reviewer's profile. |
 
-+15 more (types in the full schema): `computed` {labels_evidence}; `review` {entity_id, images, responses, source, translated}; `computed.labels` {incentivized, injection, issue, reports, sentiment}; `review.author` {avatar_url, reviews_count}; `review.rating` {max, value}. Never filled: `review.author.location`, `review.helpful_votes`, `review.language`, `review.title`, `review.verified`. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `review.original_language`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.labels`.
++15 more (types in the full schema): `computed` {labels_evidence}; `review` {entity_id, images, responses, source, translated}; `computed.labels` {incentivized, injection, issue, reports, sentiment}; `review.author` {avatar_url, reviews_count}; `review.rating` {max, value}. Never filled: `review.author.location`, `review.helpful_votes`, `review.language`, `review.title`, `review.verified`. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `review.original_language`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.labels`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/google/business/extended-reviews" \
@@ -576,7 +576,7 @@ Returns the Google Maps businesses for a keyword or category in a place, in Goog
 | `place.categories` | Additional categories beyond the primary one. |
 | `place.category` | Primary category… |
 
-+8 more (types in the full schema): `place` {image_urls, latitude, longitude, phone, reviews_count, verified}; `place.rating` {max, value}. Also in the sample: `place.ext` {status string, place_id string}; `place.ext.hours[]` {date null, day_name string, is_open boolean, opens_at string, closes_at string}; `place.ext.rating_distribution` {1 number, 2 number, 3 number, 4 number} (+8 more). Never filled: `place.description`. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `place.price_level`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`.
++8 more (types in the full schema): `place` {image_urls, latitude, longitude, phone, reviews_count, verified}; `place.rating` {max, value}. Also in the sample: `place.ext` {status string, place_id string}; `place.ext.hours[]` {date null, day_name string, is_open boolean, opens_at string, closes_at string}; `place.ext.rating_distribution` {1 number, 2 number, 3 number, 4 number} (+8 more). Never filled: `place.description`. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `place.price_level`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/google/business/search" \

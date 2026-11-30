@@ -181,7 +181,7 @@ Returns a unified ReviewList of Apple App Store user reviews for an app, keyed b
 | `review.author.name` | Reviewer name. |
 | `computed.labels_evidence` | When 1, every labelled row also carries… (with `label_evidence=1`) |
 
-+8 more (types in the full schema): `review` {entity_id}; `computed.labels` {incentivized, injection, issue, reports, sentiment}; `review.rating` {max, value}. Also in the sample: `review` {url null, verified null, source null, language null, original_language null, translated null, images null, responses null}; `review.author` {url null, location null, reviews_count null} (+16 more). Empty on every row the field-health check sampled (22/11/2026), so not returned today: `review.author.avatar_url`, `review.helpful_votes`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.labels`.
++8 more (types in the full schema): `review` {entity_id}; `computed.labels` {incentivized, injection, issue, reports, sentiment}; `review.rating` {max, value}. Also in the sample: `review` {url null, verified null, source null, language null, original_language null, translated null, images null, responses null}; `review.author` {url null, location null, reviews_count null} (+16 more). Empty on every row the field-health check sampled (30/11/2026), so not returned today: `review.author.avatar_url`, `review.helpful_votes`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.labels`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/app_store/app-reviews" \

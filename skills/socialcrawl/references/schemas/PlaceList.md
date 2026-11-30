@@ -1,6 +1,6 @@
 # PlaceList fields
 
-Every field the 25 field-mapped endpoints returning `PlaceList` can carry, with paths exactly as returned (relative to the row; each endpoint's **Response** line says where its rows sit). One endpoint fills only some of them: its own section lists its top fields, fill rates, never-filled fields and opt-in fields.
+Every field the 26 field-mapped endpoints returning `PlaceList` can carry, with paths exactly as returned (relative to the row; each endpoint's **Response** line says where its rows sit). One endpoint fills only some of them: its own section lists its top fields, fill rates, never-filled fields and opt-in fields.
 
 | Field | Type | Meaning |
 |---|---|---|
@@ -32,6 +32,7 @@ Every field the 25 field-mapped endpoints returning `PlaceList` can carry, with 
 | `place.ext.meal_types` | array\|null | The meals a restaurant serves as Tripadvisor lists them, for example Lunch or Dinner. |
 | `place.ext.menu_url` | string\|null | URL of the place's menu. |
 | `place.ext.order_url` | string\|null | On GET /v1/apple_maps/places: where to order from the place online. |
+| `place.ext.parent_place` | string\|null |  |
 | `place.ext.photos` | array\|null | On GET /v1/apple_maps/places: each photo with its category (for example Food & Drink) and who supplied it. |
 | `place.ext.place_id` | string\|null | Google Maps place id (ChIJ...). place.id holds the cid. (seen in a sample response) |
 | `place.ext.postal_code` | string\|null | Postal code part of the address. |
@@ -45,11 +46,13 @@ Every field the 25 field-mapped endpoints returning `PlaceList` can carry, with 
 | `place.ext.rating_source` | string\|null | On the apple_maps endpoints: who gave place.rating, Apple (0 to 100) or a partner such as Yelp (5 stars); place.rating.max carries the scale. |
 | `place.ext.region` | string\|null | Region part of the address as Google publishes it. |
 | `place.ext.review_snippets` | array\|null | On GET /v1/apple_maps/search and /v1/apple_maps/places: short review excerpts shown with the place (id, text, rating, date, and who wrote it; on places also the excerpt's link), from the reviews behind its rating. |
+| `place.ext.service_category` | string\|null |  |
 | `place.ext.status` | string\|null | Open or closed status as the source words it, for example Open. |
 | `place.ext.status_description` | string\|null | The line under status, for example the next opening time. Naver only. |
 | `place.ext.subtitle` | string\|null |  |
 | `place.ext.timezone` | string\|null | IANA timezone of the place, for example America/New_York. |
 | `place.ext.tool_rental_phone` | string\|null |  |
+| `place.ext.video_count` | number\|null |  |
 | `place.ext.visitor_reviews_count` | number\|null | Number of visitor reviews. Naver only. |
 | `place.ext.website` | string\|null | `/v1/instagram/location` only: the venue's own website (`place.url` is its Instagram page). |
 | `place.ext.weekly_hours` | object\|null | On the apple_maps endpoints: opening hours by weekday (monday to sunday), each day a list of ranges such as 07:00 - 19:00 in the place's own time zone. |

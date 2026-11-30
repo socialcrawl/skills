@@ -92,7 +92,7 @@ Returns Redfin homes for sale or recently sold in one call: up to limit homes (1
 | `place.category` | Primary category… |
 | `place.latitude` | Latitude in decimal degrees. |
 
-+2 more (types in the full schema): `place` {longitude}; `place.ext` {listing}. Never filled: `place.phone`, `place.price_level`, `place.rating.max`, `place.rating.value`, `place.reviews_count`, `place.verified`. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `place.description`, `place.image_urls`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`.
++2 more (types in the full schema): `place` {longitude}; `place.ext` {listing}. Never filled: `place.phone`, `place.price_level`, `place.rating.max`, `place.rating.value`, `place.reviews_count`, `place.verified`. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `place.description`, `place.image_urls`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/redfin/search" \

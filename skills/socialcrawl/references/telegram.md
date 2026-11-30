@@ -147,7 +147,7 @@ Returns one page of recent public posts from a Telegram channel or group, newest
 | `post.author.username` | Author username |
 | `computed.content_category` | Keyword-classified content category… |
 
-+12 more (types in the full schema): `computed` {engagement_rate, estimated_reach, language, save_rate}; `post.author` {display_name}; `post.content` {duration_seconds, media_urls, thumbnail_url}; `post.engagement` {likes, views}; `post.ext` {author_bio}; `post.flags` {deleted}. Also in the sample: `post.author` {avatar_url null, verified null}; `post.engagement` {comments null, shares null, saves null}; `post.flags` {nsfw null, spoiler null} (+1 more). Empty on every row the field-health check sampled (22/11/2026), so not returned today: `post.ext.reaction_counts`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.walk`.
++12 more (types in the full schema): `computed` {engagement_rate, estimated_reach, language, save_rate}; `post.author` {display_name}; `post.content` {duration_seconds, media_urls, thumbnail_url}; `post.engagement` {likes, views}; `post.ext` {author_bio}; `post.flags` {deleted}. Also in the sample: `post.author` {avatar_url null, verified null}; `post.engagement` {comments null, shares null, saves null}; `post.flags` {nsfw null, spoiler null} (+1 more). Empty on every row the field-health check sampled (30/11/2026), so not returned today: `post.ext.reaction_counts`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.walk`.
 
 **Next** `telegram/post` (`url` ← `data.items[].post.url`) - Get Telegram post.
 

@@ -50,7 +50,7 @@ Returns full metadata for an issue or PR mapped to the unified Post schema: the 
 | `post.author.username` | Author username |
 | `computed.content_category` | Keyword-classified content category… |
 
-+12 more (types in the full schema): `computed` {engagement_rate, estimated_reach, language, save_rate}; `post.author` {avatar_url, display_name}; `post.engagement` {comments, likes}; `post.ext` {description, draft, state}; `post.flags` {deleted}. Also in the sample: `post.content` {media_urls null, thumbnail_url null, duration_seconds null}; `post.author` {verified null}; `post.engagement` {views null, shares null, saves null} (+6 more). Empty on every row the field-health check sampled (22/11/2026), so not returned today: `post.ext.closed_at`, `post.ext.merged_at`, `post.ext.state_reason`.
++12 more (types in the full schema): `computed` {engagement_rate, estimated_reach, language, save_rate}; `post.author` {avatar_url, display_name}; `post.engagement` {comments, likes}; `post.ext` {description, draft, state}; `post.flags` {deleted}. Also in the sample: `post.content` {media_urls null, thumbnail_url null, duration_seconds null}; `post.author` {verified null}; `post.engagement` {views null, shares null, saves null} (+6 more). Empty on every row the field-health check sampled (30/11/2026), so not returned today: `post.ext.closed_at`, `post.ext.merged_at`, `post.ext.state_reason`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/github/issue" \
@@ -116,7 +116,7 @@ Returns public profile information for a GitHub user (login, name, avatar, bio, 
 | `author.display_name` | Display name or full name |
 | `author.followers` | Follower or subscriber count as an integer. |
 
-+12 more (types in the full schema): `author` {following, joined_at, likes_count, posts_count, verified}; `computed` {content_category, engagement_rate, estimated_reach, language, save_rate}; `author.ext` {business_hours, products}. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `author.bio`, `author.private`.
++12 more (types in the full schema): `author` {following, joined_at, likes_count, posts_count, verified}; `computed` {content_category, engagement_rate, estimated_reach, language, save_rate}; `author.ext` {business_hours, products}. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `author.bio`, `author.private`.
 
 **Next** `github/profile/repos` (`handle` ← `data.author.username`) - The account's repositories.
 
@@ -187,7 +187,7 @@ Returns repository metadata. Read the counts from their named fields, as on `/v1
 | `author.avatar_url` | URL to profile picture |
 | `author.bio` | Profile biography or description |
 
-+20 more (types in the full schema): `author` {display_name, followers, following, joined_at, likes_count, posts_count, private}; `computed` {content_category, engagement_rate, estimated_reach, language}; `author.ext` {business_hours, forks, full_name, open_issues, products, programming_language, pushed_at, stars} (+1 more). Empty on every row the field-health check sampled (22/11/2026), so not returned today: `author.verified`.
++20 more (types in the full schema): `author` {display_name, followers, following, joined_at, likes_count, posts_count, private}; `computed` {content_category, engagement_rate, estimated_reach, language}; `author.ext` {business_hours, forks, full_name, open_issues, products, programming_language, pushed_at, stars} (+1 more). Empty on every row the field-health check sampled (30/11/2026), so not returned today: `author.verified`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/github/repo" \
@@ -247,7 +247,7 @@ Returns issues for the repository under `data.items[]`. NOTE: GitHub treats pull
 | `post.author.username` | Author username |
 | `computed.content_category` | Keyword-classified content category… |
 
-+11 more (types in the full schema): `computed` {engagement_rate, estimated_reach, language, save_rate}; `post.author` {avatar_url}; `post.engagement` {comments, likes}; `post.ext` {description, draft, state}; `post.flags` {deleted}. Also in the sample: `post.content` {media_urls null, thumbnail_url null, duration_seconds null}; `post.author` {display_name null, verified null}; `post.engagement` {views null, shares null, saves null} (+4 more). Empty on every row the field-health check sampled (22/11/2026), so not returned today: `post.ext.closed_at`, `post.ext.merged_at`, `post.ext.state_reason`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.walk`.
++11 more (types in the full schema): `computed` {engagement_rate, estimated_reach, language, save_rate}; `post.author` {avatar_url}; `post.engagement` {comments, likes}; `post.ext` {description, draft, state}; `post.flags` {deleted}. Also in the sample: `post.content` {media_urls null, thumbnail_url null, duration_seconds null}; `post.author` {display_name null, verified null}; `post.engagement` {views null, shares null, saves null} (+4 more). Empty on every row the field-health check sampled (30/11/2026), so not returned today: `post.ext.closed_at`, `post.ext.merged_at`, `post.ext.state_reason`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.walk`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/github/repo/issues" \
@@ -278,7 +278,7 @@ Returns the repository's README in raw form (the file contents, not base64-wrapp
 | `computed.estimated_reach` | Estimated reach based on views or follower count. |
 | `computed.language` | ISO 639-1 language code detected from the post text. |
 
-+2 more (types in the full schema): `computed` {save_rate}; `post.flags` {deleted}. Also in the sample: `post.content` {thumbnail_url null, duration_seconds null}; `post.author` {username null, display_name null, avatar_url null, verified null}; `post.engagement` {views null, likes null, comments null, shares null, saves null}; `post.flags` {nsfw null, spoiler null, pinned null}; `post` {published_at null}; `post.ext` {hashtags null, mentions null}. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `post.content.media_urls`, `post.url`.
++2 more (types in the full schema): `computed` {save_rate}; `post.flags` {deleted}. Also in the sample: `post.content` {thumbnail_url null, duration_seconds null}; `post.author` {username null, display_name null, avatar_url null, verified null}; `post.engagement` {views null, likes null, comments null, shares null, saves null}; `post.flags` {nsfw null, spoiler null, pinned null}; `post` {published_at null}; `post.ext` {hashtags null, mentions null}. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `post.content.media_urls`, `post.url`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/github/repo/readme" \
@@ -394,7 +394,7 @@ Searches issues and PRs across all of GitHub via the `/search/issues` endpoint. 
 | `post.author.username` | Author username |
 | `computed.content_category` | Keyword-classified content category… |
 
-+12 more (types in the full schema): `computed` {engagement_rate, estimated_reach, language, save_rate}; `post.author` {avatar_url}; `post.engagement` {comments, likes}; `post.ext` {description, draft, numeric_id, state}; `post.flags` {deleted}. Also in the sample: `post.ext` {type string}. Never filled: `post.author.display_name`, `post.author.verified`, `post.content.duration_seconds`, `post.content.media_urls`, `post.content.thumbnail_url`, `post.engagement.saves`, `post.engagement.shares`, `post.engagement.views`, `post.flags.nsfw`, `post.flags.pinned`, `post.flags.spoiler`. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `post.ext.closed_at`, `post.ext.merged_at`, `post.ext.state_reason`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.walk`.
++12 more (types in the full schema): `computed` {engagement_rate, estimated_reach, language, save_rate}; `post.author` {avatar_url}; `post.engagement` {comments, likes}; `post.ext` {description, draft, numeric_id, state}; `post.flags` {deleted}. Also in the sample: `post.ext` {type string}. Never filled: `post.author.display_name`, `post.author.verified`, `post.content.duration_seconds`, `post.content.media_urls`, `post.content.thumbnail_url`, `post.engagement.saves`, `post.engagement.shares`, `post.engagement.views`, `post.flags.nsfw`, `post.flags.pinned`, `post.flags.spoiler`. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `post.ext.closed_at`, `post.ext.merged_at`, `post.ext.state_reason`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.walk`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/github/search" \

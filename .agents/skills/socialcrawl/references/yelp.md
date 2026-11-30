@@ -169,7 +169,7 @@ Searches Yelp businesses by term and location. Returns a unified PlaceList of 10
 | `place.latitude` | Latitude in decimal degrees. |
 | `place.longitude` | Longitude in decimal degrees. |
 
-+3 more (types in the full schema): `place` {price_level, reviews_count}; `place.rating` {value}. Also in the sample: `place` {category string, phone null, verified null, description null, image_urls string[], categories string[]}; `place.rating` {max number}. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `place.ext.is_ad`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.walk`.
++3 more (types in the full schema): `place` {price_level, reviews_count}; `place.rating` {value}. Also in the sample: `place` {category string, phone null, verified null, description null, image_urls string[], categories string[]}; `place.rating` {max number}. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `place.ext.is_ad`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.walk`.
 
 **Next** `yelp/business/reviews` (`id` ← `data.items[].place.id`) - Get Yelp reviews for a business. · `yelp/business/info` (`id` ← `data.items[].place.id`) - Get a Yelp business by id, alias or URL.
 
@@ -209,7 +209,7 @@ Same search and the same PlaceList as GET /v1/yelp/search: same required query +
 | `place.latitude` | Latitude in decimal degrees. |
 | `place.longitude` | Longitude in decimal degrees. |
 
-+3 more (types in the full schema): `place` {price_level, reviews_count}; `place.rating` {value}. Also in the sample: `place` {category string, phone null, verified null, description null, image_urls string[], categories string[]}; `place.rating` {max number}. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `place.ext.is_ad`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.walk`.
++3 more (types in the full schema): `place` {price_level, reviews_count}; `place.rating` {value}. Also in the sample: `place` {category string, phone null, verified null, description null, image_urls string[], categories string[]}; `place.rating` {max number}. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `place.ext.is_ad`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.walk`.
 
 **Next** `yelp/business/reviews` (`id` ← `data.items[].place.id`) - Customer reviews of each business. · `yelp/business/info` (`id` ← `data.items[].place.id`) - Get a Yelp business by id, alias or URL.
 

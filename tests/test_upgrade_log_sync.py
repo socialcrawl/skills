@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import sys
 import unittest
 from pathlib import Path
 
@@ -27,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CANONICAL = Path(os.environ.get("SOCIALCRAWL_SKILL_ROOT") or ROOT / ".agents" / "skills" / "socialcrawl")
 REFS = CANONICAL / "references"
 
-SYNC_CURSOR = "API-362"
+SYNC_CURSOR = "API-427"
 
 # Rows the skill has nothing to say about, with the reason.
 NOT_SKILL_SURFACE = {
@@ -44,6 +45,20 @@ def read(relative: str) -> str:
 
 def ref(name: str) -> str:
     return read(f"references/{name}")
+
+
+def endpoint_catalogue() -> dict:
+    """assets/endpoints.json as the bundled scripts read it. From batch 3
+    (SK-05) a rule several endpoints share ships once in `cost_rules` and the
+    entries name it by `cost.rule_ref`; it is put back on `cost.rule`, as
+    `scripts/sclib.py` `load_catalogue` does."""
+    cat = json.loads(read("assets/endpoints.json"))
+    rules = cat.get("cost_rules") or {}
+    for e in cat["endpoints"]:
+        cost = e.get("cost", {})
+        if "rule_ref" in cost and "rule" not in cost:
+            cost["rule"] = rules.get(cost["rule_ref"])
+    return cat
 
 
 def section(method: str, endpoint: str) -> str:
@@ -360,9 +375,11 @@ class HeldSurfacesStayOut(SkillCase):
                 for method in ("GET", "POST"):
                     text = text.replace(section(method, "prism/creators"), "")
             if path.name == "endpoints.json":
-                catalogue = json.loads(text)
-                catalogue["endpoints"] = [e for e in catalogue["endpoints"] if e["id"] != "prism/creators"]
-                text = json.dumps(catalogue)
+                # Each entry carries its resolved rule, so the shared table can go.
+                cat = endpoint_catalogue()
+                cat.pop("cost_rules", None)
+                cat["endpoints"] = [e for e in cat["endpoints"] if e["id"] != "prism/creators"]
+                text = json.dumps(cat)
             for fragment in self.HELD:
                 with self.subTest(path=str(path.relative_to(CANONICAL)), fragment=fragment):
                     self.assertNotIn(fragment, text)
@@ -373,8 +390,7 @@ class HeldSurfacesStayOut(SkillCase):
             self.assertNotRegex(text, r"each value one of [^\n]*\bcontacts\b", path.name)
 
     def test_catalogue_has_no_contact_params(self) -> None:
-        catalogue = json.loads(read("assets/endpoints.json"))
-        for e in catalogue["endpoints"]:
+        for e in endpoint_catalogue()["endpoints"]:
             names = {p["name"] for p in e["params"]}
             with self.subTest(endpoint=e["id"]):
                 self.assertFalse(names & {"min_confidence", "max_duration", "roles"} and e["id"] in {
@@ -392,7 +408,7 @@ class HeldSurfacesStayOut(SkillCase):
 
 class EveryEndpointIsCoveredAndPriced(SkillCase):
     def setUp(self) -> None:
-        self.catalogue = json.loads(read("assets/endpoints.json"))["endpoints"]
+        self.catalogue = endpoint_catalogue()["endpoints"]
 
     def test_index_totals_match_the_catalogue(self) -> None:
         m = re.search(r"\*\*(\d+) platforms, (\d+) endpoints\*\*", ref("index.md"))
@@ -428,6 +444,39 @@ class EveryEndpointIsCoveredAndPriced(SkillCase):
                     # A per-unit price must name its unit and the rule.
                     self.assertTrue(cost.get("unit"))
                     self.assertTrue(cost.get("rule"))
+
+    def test_shared_rules_resolve_the_same_way_for_the_scripts(self) -> None:
+        # SK-05: every `cost.rule_ref` names a `cost_rules` entry, every entry
+        # is used, and the bundled sclib.load_catalogue reads the same rule.
+        import importlib.util
+
+        raw = json.loads(read("assets/endpoints.json"))
+        rules = raw.get("cost_rules") or {}
+        refs = [e["cost"]["rule_ref"] for e in raw["endpoints"] if "rule_ref" in e["cost"]]
+        self.assertEqual(sorted(set(refs) - set(rules)), [], "rule_ref with no cost_rules entry")
+        self.assertEqual(sorted(set(rules) - set(refs)), [], "cost_rules entry no endpoint uses")
+        for e in raw["endpoints"]:
+            self.assertFalse("rule" in e["cost"] and "rule_ref" in e["cost"], e["id"])
+        spec = importlib.util.spec_from_file_location("bundled_sclib", CANONICAL / "scripts" / "sclib.py")
+        sclib = importlib.util.module_from_spec(spec)
+        # No __pycache__ in the skill tree: the mirrors and package must match it.
+        writes, sys.dont_write_bytecode = sys.dont_write_bytecode, True
+        try:
+            spec.loader.exec_module(sclib)
+        finally:
+            sys.dont_write_bytecode = writes
+        old = os.environ.get("SOCIALCRAWL_ENDPOINTS")
+        os.environ["SOCIALCRAWL_ENDPOINTS"] = str(CANONICAL / "assets" / "endpoints.json")
+        try:
+            loaded = sclib.load_catalogue()
+        finally:
+            if old is None:
+                os.environ.pop("SOCIALCRAWL_ENDPOINTS")
+            else:
+                os.environ["SOCIALCRAWL_ENDPOINTS"] = old
+        ours = {(e["method"], e["id"]): e["cost"].get("rule") for e in self.catalogue}
+        theirs = {(e["method"], e["id"]): e["cost"].get("rule") for e in loaded["endpoints"]}
+        self.assertEqual(theirs, ours)
 
 
 class UpdatesReachTheUser(SkillCase):

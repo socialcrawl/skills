@@ -73,7 +73,7 @@ Returns public profile information for a Twitch streamer including display name,
 | `author.display_name` | Display name or full name |
 | `author.followers` | Follower or subscriber count as an integer. |
 
-+8 more (types in the full schema): `author` {verified}; `computed` {content_category, engagement_rate, estimated_reach, language, save_rate}; `author.ext` {business_hours, products}. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `author.following`, `author.joined_at`, `author.likes_count`, `author.posts_count`, `author.private`, `author.url`.
++8 more (types in the full schema): `author` {verified}; `computed` {content_category, engagement_rate, estimated_reach, language, save_rate}; `author.ext` {business_hours, products}. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `author.following`, `author.joined_at`, `author.likes_count`, `author.posts_count`, `author.private`, `author.url`.
 
 **Next** `twitch/user/videos` (`handle` ← `data.author.username`) - List a Twitch user's videos.
 

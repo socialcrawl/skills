@@ -15,7 +15,7 @@ import json
 import re
 import unittest
 
-from test_upgrade_log_sync import CANONICAL, SkillCase, heading, read, ref, section
+from test_upgrade_log_sync import CANONICAL, SkillCase, heading, endpoint_catalogue, read, ref, section
 
 
 # Rows the skill has nothing to teach: same request, same price, same fields;
@@ -76,8 +76,10 @@ class EveryRowIsAccountedFor(unittest.TestCase):
 
 class Pricing(SkillCase):
     def test_api_106_include_joins_cost_one_more(self) -> None:
-        for endpoint in ("tiktok/post", "tiktok/profile", "youtube/video"):
+        for endpoint in ("tiktok/post", "tiktok/profile"):
             self.assertIn(" - 1-2 credits", heading("GET", endpoint), endpoint)
+        # API-413 (batch 3) adds include=details, one more credit on top.
+        self.assertIn(" - 1-3 credits", heading("GET", "youtube/video"))
 
     def test_api_161_ads_top_include_total(self) -> None:
         self.assertIn("10-400 credits", heading("GET", "tiktok/ads/top"))
@@ -480,7 +482,7 @@ class Behaviour(SkillCase):
 
 class CatalogueCarriesNewEndpoints(SkillCase):
     def test_catalogue_grew_to_the_current_registry(self) -> None:
-        catalogue = json.loads(read("assets/endpoints.json"))["endpoints"]
+        catalogue = endpoint_catalogue()["endpoints"]
         ids = {e["id"] for e in catalogue}
         for endpoint in ("telegram/post/comments", "github/search/repos", "prism/reviews/bulk", "zillow/search"):
             self.assertIn(endpoint, ids)

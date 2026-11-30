@@ -40,7 +40,7 @@ Returns public profile information for a Snapchat user including display name, B
 | `author.display_name` | Display name or full name |
 | `author.followers` | Follower or subscriber count as an integer. |
 
-+9 more (types in the full schema): `author` {joined_at, verified}; `computed` {content_category, engagement_rate, estimated_reach, language, save_rate}; `author.ext` {business_hours, products}. Also in the sample: `author` {private boolean}. Never filled: `author.likes_count`. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `author.following`, `author.posts_count`, `author.url`.
++9 more (types in the full schema): `author` {joined_at, verified}; `computed` {content_category, engagement_rate, estimated_reach, language, save_rate}; `author.ext` {business_hours, products}. Also in the sample: `author` {private boolean}. Never filled: `author.likes_count`. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `author.following`, `author.posts_count`, `author.url`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/snapchat/profile" \

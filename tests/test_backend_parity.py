@@ -22,7 +22,7 @@ import sys
 import unittest
 from pathlib import Path
 
-from test_upgrade_log_sync import CANONICAL, read, ref, section
+from test_upgrade_log_sync import CANONICAL, endpoint_catalogue, read, ref, section
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import held_surfaces  # noqa: E402
@@ -67,7 +67,7 @@ class SkillMatchesTheBackendRegistry(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.backend = load_reference()
-        catalogue = json.loads(read("assets/endpoints.json"))["endpoints"]
+        catalogue = endpoint_catalogue()["endpoints"]
         cls.catalogue = {(e["method"], e["id"]): e for e in catalogue}
         cls.pricing = ref("pricing.md")
 

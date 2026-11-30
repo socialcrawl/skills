@@ -14,7 +14,7 @@ import json
 import re
 import unittest
 
-from test_upgrade_log_sync import SkillCase, heading, read, ref, section
+from test_upgrade_log_sync import SkillCase, heading, endpoint_catalogue, read, ref, section
 
 
 NOT_SKILL_SURFACE = {
@@ -391,7 +391,7 @@ class CountryJoins(SkillCase):
 
 class CatalogueCarriesTheNewEndpoints(SkillCase):
     def test_new_endpoints_are_in_the_catalogue_with_a_price(self) -> None:
-        catalogue = {e["id"]: e for e in json.loads(read("assets/endpoints.json"))["endpoints"]}
+        catalogue = {e["id"]: e for e in endpoint_catalogue()["endpoints"]}
         for endpoint in ("twitter/tweet/quotes", "github/repo/star-history", "linkedin/post/reposters"):
             with self.subTest(endpoint=endpoint):
                 self.assertIn(endpoint, catalogue)

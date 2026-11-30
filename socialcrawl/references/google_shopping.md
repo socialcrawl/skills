@@ -113,7 +113,7 @@ Searches Google Shopping for products matching a keyword. Returns a unified Prod
 | `product.price.currency` | Currency code of the price. |
 | `product.price.current` | Current price, in the price currency. |
 
-+3 more (types in the full schema): `product.price` {original}; `product.rating` {average, count}. Also in the sample: `product` {brand null, image_urls string[], availability null}; `product.ext` {gid string, data_docid string}. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `product.description`, `product.reviews_count`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`.
++3 more (types in the full schema): `product.price` {original}; `product.rating` {average, count}. Also in the sample: `product` {brand null, image_urls string[], availability null}; `product.ext` {gid string, data_docid string}. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `product.description`, `product.reviews_count`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`.
 
 **Next** `google_shopping/product` (`product_id` ← `data.items[].product.id`) - Full details for each product. · `google_shopping/sellers` (`product_id` ← `data.items[].product.id`) - The stores selling each product, with prices. · `google_shopping/price-history` (`product_id` ← `data.items[].product.id`) - Get Google Shopping price history for a product.
 
@@ -160,7 +160,7 @@ Returns a unified ReviewList for a Google Shopping product, aggregated across re
 | `review.author.name` | Reviewer name. |
 | `computed.labels_evidence` | When 1, every labelled row also carries… (with `label_evidence=1`) |
 
-+9 more (types in the full schema): `review` {entity_id, source}; `computed.labels` {incentivized, injection, issue, reports, sentiment}; `review.rating` {max, value}. Also in the sample: `review.author` {avatar_url null, url null, location null, reviews_count null}; `review` {helpful_votes null, verified null, language null, original_language null, translated null, images null} (+1 more). Empty on every row the field-health check sampled (22/11/2026), so not returned today: `review.url`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.labels`.
++9 more (types in the full schema): `review` {entity_id, source}; `computed.labels` {incentivized, injection, issue, reports, sentiment}; `review.rating` {max, value}. Also in the sample: `review.author` {avatar_url null, url null, location null, reviews_count null}; `review` {helpful_votes null, verified null, language null, original_language null, translated null, images null} (+1 more). Empty on every row the field-health check sampled (30/11/2026), so not returned today: `review.url`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.labels`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/google_shopping/reviews" \

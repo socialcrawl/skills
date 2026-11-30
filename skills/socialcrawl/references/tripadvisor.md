@@ -101,7 +101,7 @@ Returns a unified ReviewList of visitor reviews for a TripAdvisor attraction, ke
 | `review.url` | URL of the review. |
 | `review.author.name` | Reviewer name. |
 
-+20 more (types in the full schema): `review.author` {url, avatar_url, location, reviews_count}; `computed` {labels_evidence}; `review` {entity_id, helpful_votes, language, original_language}; `computed.labels` {incentivized, injection, issue, reports, sentiment}; `review.ext` {tripadvisor, visit_month, published_relative}; `review.rating` {max, value} (+1 more). Empty on every row the field-health check sampled (22/11/2026), so not returned today: `review.ext.sub_ratings`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.labels`.
++20 more (types in the full schema): `review.author` {url, avatar_url, location, reviews_count}; `computed` {labels_evidence}; `review` {entity_id, helpful_votes, language, original_language}; `computed.labels` {incentivized, injection, issue, reports, sentiment}; `review.ext` {tripadvisor, visit_month, published_relative}; `review.rating` {max, value} (+1 more). Empty on every row the field-health check sampled (30/11/2026), so not returned today: `review.ext.sub_ratings`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.labels`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/tripadvisor/attraction/reviews" \
@@ -140,7 +140,7 @@ Searches TripAdvisor attractions, tours, museums, and activities in a destinatio
 | `place.longitude` | Longitude in decimal degrees. |
 | `place.reviews_count` | Number of ratings |
 
-+1 more (types in the full schema): `place.rating` {value}. Also in the sample: `place` {url string, address null, image_urls string}; `place.rating` {max number}. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `place.categories`, `place.description`, `place.ext.diets`, `place.ext.meal_types`, `place.phone`, `place.price_level`, `place.verified`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`.
++1 more (types in the full schema): `place.rating` {value}. Also in the sample: `place` {url string, address null, image_urls string}; `place.rating` {max number}. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `place.categories`, `place.description`, `place.ext.diets`, `place.ext.meal_types`, `place.phone`, `place.price_level`, `place.verified`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/tripadvisor/attractions" \
@@ -173,7 +173,7 @@ Type-ahead lookup for TripAdvisor destinations, hotels, restaurants, and attract
 | `place.description` | Description of the place. |
 | `place.price_level` | Price band ("inexpensive" / "$$" / null) |
 
-+2 more (types in the full schema): `place` {reviews_count}; `place.rating` {value}. Also in the sample: `place` {url string, address null, image_urls string}; `place.rating` {max null}. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `place.ext.diets`, `place.ext.meal_types`, `place.latitude`, `place.longitude`, `place.phone`, `place.verified`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`.
++2 more (types in the full schema): `place` {reviews_count}; `place.rating` {value}. Also in the sample: `place` {url string, address null, image_urls string}; `place.rating` {max null}. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `place.ext.diets`, `place.ext.meal_types`, `place.latitude`, `place.longitude`, `place.phone`, `place.verified`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/tripadvisor/autocomplete" \
@@ -248,7 +248,7 @@ Returns a unified ReviewList of passenger reviews for a TripAdvisor cruise ship,
 | `review.url` | URL of the review. |
 | `review.author.name` | Reviewer name. |
 
-+17 more (types in the full schema): `review.author` {url, avatar_url, reviews_count}; `computed` {labels_evidence}; `review` {entity_id, helpful_votes, language, original_language}; `computed.labels` {incentivized, injection, issue, reports, sentiment}; `review.ext` {tripadvisor, visit_month, published_relative}; `review.rating` {value}. Also in the sample: `review.rating` {max number}; `review.author` {location null} (+5 more). Empty on every row the field-health check sampled (22/11/2026), so not returned today: `review.ext.sub_ratings`, `review.ext.traveler_type`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.labels`.
++17 more (types in the full schema): `review.author` {url, avatar_url, reviews_count}; `computed` {labels_evidence}; `review` {entity_id, helpful_votes, language, original_language}; `computed.labels` {incentivized, injection, issue, reports, sentiment}; `review.ext` {tripadvisor, visit_month, published_relative}; `review.rating` {value}. Also in the sample: `review.rating` {max number}; `review.author` {location null} (+5 more). Empty on every row the field-health check sampled (30/11/2026), so not returned today: `review.ext.sub_ratings`, `review.ext.traveler_type`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.labels`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/tripadvisor/cruise/reviews" \
@@ -343,7 +343,7 @@ Searches TripAdvisor hotels in a destination, with filters for nightly price ban
 | `place.longitude` | Longitude in decimal degrees. |
 | `place.reviews_count` | Number of ratings |
 
-+1 more (types in the full schema): `place.rating` {value}. Also in the sample: `place` {url string, address null, image_urls null}; `place.rating` {max null}. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `place.categories`, `place.description`, `place.ext.diets`, `place.ext.meal_types`, `place.phone`, `place.price_level`, `place.verified`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`.
++1 more (types in the full schema): `place.rating` {value}. Also in the sample: `place` {url string, address null, image_urls null}; `place.rating` {max null}. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `place.categories`, `place.description`, `place.ext.diets`, `place.ext.meal_types`, `place.phone`, `place.price_level`, `place.verified`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/tripadvisor/hotels" \
@@ -490,7 +490,7 @@ Searches TripAdvisor restaurants in a destination, with filters for cuisine, mea
 | `place.latitude` | Latitude in decimal degrees. |
 | `place.longitude` | Longitude in decimal degrees. |
 
-+3 more (types in the full schema): `place` {price_level, reviews_count}; `place.rating` {value}. Also in the sample: `place` {url string, address null, image_urls string}; `place.rating` {max number}. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `place.description`, `place.ext.diets`, `place.ext.meal_types`, `place.phone`, `place.verified`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`.
++3 more (types in the full schema): `place` {price_level, reviews_count}; `place.rating` {value}. Also in the sample: `place` {url string, address null, image_urls string}; `place.rating` {max number}. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `place.description`, `place.ext.diets`, `place.ext.meal_types`, `place.phone`, `place.verified`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/tripadvisor/restaurants" \
@@ -537,7 +537,7 @@ Returns a unified ReviewList of traveler reviews for a TripAdvisor place, keyed 
 | `review.url` | URL of the review. |
 | `review.author.name` | Reviewer name. |
 
-+20 more (types in the full schema): `review.author` {url, avatar_url, location, reviews_count}; `computed` {labels_evidence}; `review` {entity_id, helpful_votes, language, original_language}; `computed.labels` {incentivized, injection, issue, reports, sentiment}; `review.ext` {tripadvisor, visit_month, published_relative}; `review.rating` {max, value} (+1 more). Empty on every row the field-health check sampled (22/11/2026), so not returned today: `review.ext.sub_ratings`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.labels`.
++20 more (types in the full schema): `review.author` {url, avatar_url, location, reviews_count}; `computed` {labels_evidence}; `review` {entity_id, helpful_votes, language, original_language}; `computed.labels` {incentivized, injection, issue, reports, sentiment}; `review.ext` {tripadvisor, visit_month, published_relative}; `review.rating` {max, value} (+1 more). Empty on every row the field-health check sampled (30/11/2026), so not returned today: `review.ext.sub_ratings`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`, `data.estimate`, `data.held_back`, `data.labels`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/tripadvisor/reviews" \
@@ -571,7 +571,7 @@ Searches TripAdvisor for businesses and places (restaurants, hotels, attractions
 | `place.image_urls` | Image URL, or a list of image URLs, for the place. |
 | `place.reviews_count` | Number of ratings |
 
-+2 more (types in the full schema): `place.rating` {max, value}. Also in the sample: `place` {url string, address null, phone null, latitude null, longitude null, verified null}. Empty on every row the field-health check sampled (22/11/2026), so not returned today: `place.price_level`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`.
++2 more (types in the full schema): `place.rating` {max, value}. Also in the sample: `place` {url string, address null, phone null, latitude null, longitude null, verified null}. Empty on every row the field-health check sampled (30/11/2026), so not returned today: `place.price_level`. Page-level: `data.dropped`, `data.empty_reason`, `data.empty_reason_note`.
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/tripadvisor/search" \

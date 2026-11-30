@@ -16,8 +16,12 @@ Every field the 32 field-mapped endpoints returning `CommentList` can carry, wit
 | `comment.ext.author_following` | number\|null | The commenter's following count as embedded in this row. Same snapshot caveat as `author_followers`. |
 | `comment.ext.author_headline` | string\|null | The commenter's profile headline. LinkedIn only. |
 | `comment.ext.author_id` | string\|null | The commenter's platform-native numeric user id, where the upstream exposes one. |
+| `comment.ext.author_joined_at` | string\|null | (on some endpoints only when the fallback source serves) |
+| `comment.ext.author_karma` | number\|null | (on some endpoints only when the fallback source serves) |
+| `comment.ext.author_language` | string\|null | TikTok: the commenter's app language, for example `es`; filled by the first source, null on the backups. |
 | `comment.ext.author_location` | string\|null | Location the commenter set on their profile, as free text. X only. |
 | `comment.ext.author_posts_count` | number\|null | The commenter's post count as embedded in this row. Same snapshot caveat as `author_followers`. |
+| `comment.ext.author_region` | string\|null | TikTok: the commenter's account region, for example `MX`; filled by the first source, null on the backups. |
 | `comment.ext.author_sec_uid` | string\|null | TikTok's stable secUid for the commenter, the id TikTok's own user lookups take. TikTok. |
 | `comment.ext.author_type` | string\|null | Whether the commenter is a member (user) or a page (company). LinkedIn only. |
 | `comment.ext.author_url` | string\|null | URL of the commenter's channel or profile page. On Facebook it is Facebook's own profile link when the source sends one, else `https://www.facebook.com/profile.php?id=` with the numeric id, which `/v1/facebook/profile` accepts; null for a commenter known only by `comment.ext.author_profile_token`. |
@@ -25,6 +29,7 @@ Every field the 32 field-mapped endpoints returning `CommentList` can carry, wit
 | `comment.ext.card` | object\|null | The link card or live broadcast card on an X reply, in the same shape as post.ext.card. Null when the reply has none or the source that answered sends no card. X only. (seen in a sample response) |
 | `comment.ext.content_language` | string\|null | ISO 639-1 language tag for this comment, when the source reports one. X writes `zxx` / `und` for no linguistic content; those collapse to null. (on some endpoints only when the fallback source serves) |
 | `comment.ext.controversiality` | number\|null | Reddit's controversiality flag, 1 when up and down votes are roughly balanced and 0 otherwise. |
+| `comment.ext.creator_liked` | boolean\|null | TikTok: true when the video's creator liked the comment. |
 | `comment.ext.depth` | number\|null | Reddit comment nesting depth as the source reports it: 0 on a top-level comment, 1 on a direct reply, and so on. Present when the thread arrived flat and was re-nested into `replies[]`, so you can verify that nesting independently. |
 | `comment.ext.edited_at` | string\|null | When the comment was last edited, as an ISO 8601 UTC time. Null if it never was. (on some endpoints only when the fallback source serves) |
 | `comment.ext.expansion_token` | string\|null | Facebook comment expansion/paginator token: feeds `/v1/facebook/post/comment/replies` |
@@ -34,6 +39,7 @@ Every field the 32 field-mapped endpoints returning `CommentList` can carry, wit
 | `comment.ext.is_channel_owner` | boolean\|null | `/v1/youtube/video/comments` and `/v1/youtube/video/comment/replies`: true when the video's own channel wrote the comment, false otherwise. (only when the fallback source serves) |
 | `comment.ext.is_edited` | boolean\|null | Whether the comment was edited. |
 | `comment.ext.is_submitter` | boolean\|null | Whether the commenter also wrote the post they are replying under: Reddit's OP badge and LinkedIn's Author badge. |
+| `comment.ext.language` | string\|null | TikTok: the comment's own language code, for example `en`. |
 | `comment.ext.media` | array | The stickers, GIFs, photos and videos attached to the comment, in order; null when it has none. A comment that is only a sticker or a GIF has `text: null` and its attachment here. Facebook only. |
 | `comment.ext.post_author` | string\|null | Username of the author of the parent post. (on some endpoints only when the fallback source serves) |
 | `comment.ext.post_comment_count` | number\|null | Number of comments on the parent post. (on some endpoints only when the fallback source serves) |
@@ -50,6 +56,7 @@ Every field the 32 field-mapped endpoints returning `CommentList` can carry, wit
 | `comment.ext.reaction_counts` | array\|null | Reaction counts by type. |
 | `comment.ext.removed_by` | string\|null |  |
 | `comment.ext.replies_token` | string\|null | YouTube reply continuation token: pass to `/v1/youtube/video/comment/replies?continuationToken=` (only when the fallback source serves) |
+| `comment.ext.reply_level` | number\|null |  |
 | `comment.ext.saves` | number\|null | Bookmark / save count for this comment, when the source reports it. On X this is `legacy.bookmark_count`. |
 | `comment.ext.stackoverflow` | object\|null | Stack Overflow answer or comment detail. |
 | `comment.ext.subreddit` | string\|null | Name of the subreddit the comment was made in. |
@@ -60,6 +67,7 @@ Every field the 32 field-mapped endpoints returning `CommentList` can carry, wit
 | `comment.ext.viewer_rating` | string\|null | Whether the requesting viewer liked the comment: like or none. YouTube only. (seen in a sample response) |
 | `comment.ext.views` | number\|null | View count for this comment, when the source reports it. On X a reply is a tweet and the count is public on posts from ~2022 onward. |
 | `comment.flags.deleted` | boolean | Whether the comment is tombstoned (always present, even when false) |
+| `comment.flags.liked_by_creator` | boolean\|null | `/v1/instagram/post/comments` only: true when the post's creator liked (hearted) the comment, false when not, null when the source that served the call could not tell. Absent on every other endpoint. |
 | `comment.flags.pinned` | boolean\|null | Pinned flag (null when platform does not surface) (on some endpoints only when the fallback source serves) |
 | `comment.id` | string | Platform-specific comment ID (always a string) |
 | `comment.parent_id` | string\|null | Parent comment ID for nested replies, or null for top-level comments |

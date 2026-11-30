@@ -204,17 +204,67 @@ def _strip_entry(e: dict) -> dict:
 
 
 ENTRY_LINE = re.compile(r'^(\s*)(\{"id":.*\})(,?)$')
+# A line of the head's `cost_rules` table: `    "r1": "<rule text>",`.
+RULE_LINE = re.compile(r'^(\s*)"(r\d+)": (".*")(,?)$')
+
+
+def _held(entry: dict) -> bool:
+    return entry.get("id") in HELD_CONTACT_WALK_ENDPOINTS or entry.get("id") in HELD_COPY_ENDPOINTS
+
+
+def _shared_rule_plan(raw: str) -> tuple[dict[str, str], set[str]]:
+    """From batch 3 (SK-05) a rule several endpoints share ships once in
+    `cost_rules` and each entry names it by `cost.rule_ref`. A held rule only
+    held endpoints use is stripped in the table; one an endpoint outside the
+    hold also uses stays there, and each held entry gets its stripped copy.
+    Returns (table keys to rewrite -> stripped text, keys to inline)."""
+    try:
+        cat = json.loads(raw)
+    except ValueError:
+        return {}, set()
+    rules = cat.get("cost_rules") if isinstance(cat, dict) else None
+    if not isinstance(rules, dict):
+        return {}, set()
+    users: dict[str, list[bool]] = {}
+    for e in cat.get("endpoints", []):
+        ref = e.get("cost", {}).get("rule_ref") if isinstance(e.get("cost"), dict) else None
+        if ref in rules:
+            users.setdefault(ref, []).append(_held(e))
+    rewrite, inline = {}, set()
+    for key, text in rules.items():
+        if not isinstance(text, str) or drop_held_sentences(text) == text or not any(users.get(key, [])):
+            continue
+        if all(users[key]):
+            rewrite[key] = drop_held_sentences(text)
+        else:
+            inline.add(key)
+    return rewrite, inline
 
 
 def strip_catalogue(raw: str) -> str:
     """assets/endpoints.json, one compact endpoint per line: only the lines of
     entries that change are rewritten, so the layout and every other byte stay."""
+    rewrite, inline = _shared_rule_plan(raw)
+    rules = json.loads(raw).get("cost_rules", {}) if inline else {}
     out = []
+    in_rules = False
     for line in raw.split("\n"):
+        if line.strip() == '"cost_rules": {':
+            in_rules = True
+        elif in_rules and line.strip().startswith("}"):
+            in_rules = False
+        r = RULE_LINE.match(line) if in_rules else None
+        if r and r.group(2) in rewrite:
+            line = f'{r.group(1)}"{r.group(2)}": {json.dumps(rewrite[r.group(2)], ensure_ascii=False)}{r.group(4)}'
         m = ENTRY_LINE.match(line)
         if m:
             entry = json.loads(m.group(2))
-            stripped = _strip_entry(entry)
+            source = entry
+            ref = entry.get("cost", {}).get("rule_ref")
+            if ref in inline and _held(entry):
+                cost = {k: v for k, v in entry["cost"].items() if k != "rule_ref"}
+                source = {**entry, "cost": {**cost, "rule": rules[ref]}}
+            stripped = _strip_entry(source)
             if stripped != entry:
                 line = m.group(1) + json.dumps(stripped, ensure_ascii=False, separators=(",", ":")) + m.group(3)
         out.append(line)

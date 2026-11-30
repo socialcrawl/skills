@@ -11,6 +11,7 @@ Every field the 47 field-mapped endpoints returning `Author` can carry, with pat
 | `author.ext.about_localized` | object\|null | The About text in the member's other profile languages, keyed by locale (for example de_DE). The primary locale is left out because it repeats author.ext.about. Null when the profile has one language. |
 | `author.ext.account_based_in` | string\|null |  |
 | `author.ext.account_created` | string\|null | When the account was created, as a readable label such as 'August 2013'. |
+| `author.ext.account_type` | string\|null | The kind of account: on LinkedIn reactor endpoints `user` or `company`; on tiktok/profile and instagram/profile `personal`, `creator` or `business`. |
 | `author.ext.activity_summary` | string\|null |  |
 | `author.ext.ad_library_page_id` | string\|null | The page's id in the Facebook Ad Library, which differs from the profile id. Pass it as the company id to the Ad Library ads endpoint. |
 | `author.ext.ad_library_status` | string\|null | Whether the page is running ads, as the Ad Library reports it. |
@@ -19,6 +20,7 @@ Every field the 47 field-mapped endpoints returning `Author` can carry, with pat
 | `author.ext.affiliate_username` | string\|null |  |
 | `author.ext.affiliated_pages` | array\|null | The company's showcase and affiliated pages on LinkedIn, with `include=related` on `linkedin/company`. Null without it, and when the page lists none. (with `include=related` on some endpoints) |
 | `author.ext.affiliates_count` | number\|null | Number of accounts affiliated to this organisation account on X. Filled by the main source; null on other accounts and when a backup that does not report it answers. X only. |
+| `author.ext.allowed_post_types` | array\|null | (with `include=community`) (only when the fallback source serves) |
 | `author.ext.average_rating` | number\|null | Spotify podcasts only: mean listener rating from 0 to 5. Fractional (e.g. 4.66) despite the integer type this schema emits for every numeric leaf |
 | `author.ext.awardee_karma` | number\|null | Karma earned from awards received. Reddit accounts only. |
 | `author.ext.banner_url` | string\|null | URL of the profile banner image. Reddit only. |
@@ -29,11 +31,14 @@ Every field the 47 field-mapped endpoints returning `Author` can carry, with pat
 | `author.ext.blog_name` | string\|null | The blog's own name. The display name is the owner's nickname. Naver only. |
 | `author.ext.blog_no` | string\|null | Naver's blog number for the blog. |
 | `author.ext.board_count` | number\|null |  |
+| `author.ext.broadcast_channels` | array\|null | instagram/profile: the account's public broadcast channels, each `{ title, member_count, invite_url }`; `[]` when it has none, null when the answering source does not say. |
 | `author.ext.business_category` | string\|null | Professional or page category label, for example 'Live Music Venue'. Instagram and Facebook. (on some endpoints only when the fallback source serves) |
 | `author.ext.business_hours` | array\|null | The page's opening hours as the source reports them. The source's format is not normalised and the field is null on every sampled page. |
 | `author.ext.call_to_action_url` | string\|null | Where the page's main button leads. |
+| `author.ext.checkins_count` | number\|null | (with `include=details`) (only when the fallback source serves) |
 | `author.ext.collects_received` | number\|null | How many times the account's notes were collected. Xiaohongshu only, separate from likes_count. |
 | `author.ext.comment_karma` | number\|null | Karma earned from comments. Reddit accounts only. |
+| `author.ext.comments_count` | number\|null |  |
 | `author.ext.company_type` | string\|null | Company type from the About tab, for example 'Public Company' or 'Privately Held'. |
 | `author.ext.company_type_code` | string\|null | LinkedIn's stable code for the company type, for example PUBLIC_COMPANY. Match on this rather than on the label. |
 | `author.ext.contact_email` | string\|null | Opt-in (`contact_email=1` on instagram/profile, youtube/channel and youtube/channel/about). When the bio lists two or more email addresses, the one the creator gives for contacting them personally, copied verbatim. Null when there is one address or none, when every address belongs to a manager, agency or brand, or when the choice was not confident. `author.ext.public_email` (the first address in the bio) is unchanged. (with `contact_email=1`) |
@@ -41,13 +46,13 @@ Every field the 47 field-mapped endpoints returning `Author` can carry, with pat
 | `author.ext.country_name` | string\|null | English name of country, for example 'South Korea' for KR. (seen in a sample response) |
 | `author.ext.cover_url` | string\|null | URL of the page banner or cover image. (on some endpoints only when the fallback source serves) |
 | `author.ext.created_country_accurate` | boolean\|null |  |
-| `author.ext.creator_subscriptions_count` | number\|null | Number of creator subscriptions the account holds on X. Null where the source that answered does not report it. X only. |
+| `author.ext.creator_subscriptions_count` | number\|null | Number of creator subscriptions the account holds on X. Null where the source that answered does not report it. X only. (with `include=details` on some endpoints) |
 | `author.ext.creator_username` | string\|null | Handle of the person who created the community. X communities only. |
 | `author.ext.credit_level` | string\|null |  |
 | `author.ext.crunchbase_url` | string\|null | The company's Crunchbase profile, when the page links one. |
 | `author.ext.current_position` | object\|null | The member's current role as LinkedIn shows it in the profile header, or null when they show none. |
 | `author.ext.current_school` | object\|null | The school LinkedIn shows in the profile header, or null when the member shows none. |
-| `author.ext.default_language` | string\|null | (seen in a sample response) |
+| `author.ext.default_language` | string\|null | youtube/channel: the channel's own language code, for example `en`. (seen in a sample response) |
 | `author.ext.domain` | string\|null | The host of the company's website as LinkedIn records it, for example stripe.com. |
 | `author.ext.embed_html` | string\|null | Instagram's embed snippet for the profile, ready to paste into a page. |
 | `author.ext.embed_url` | string\|null | The iframe source the embed snippet loads. |
@@ -83,8 +88,9 @@ Every field the 47 field-mapped endpoints returning `Author` can carry, with pat
 | `author.ext.headline_localized` | object\|null | The headline in the member's other profile languages, keyed by locale. The primary locale is left out because it repeats author.bio. Null when the profile has one language. |
 | `author.ext.headquarters` | object\|null | The company's headquarters address. |
 | `author.ext.hiddenSubscriberCount` | boolean\|null | Whether the channel hides its subscriber count. YouTube only. (seen in a sample response) |
+| `author.ext.highlights_count` | number\|null | (with `include=details`) |
 | `author.ext.hometown` | string\|null |  |
-| `author.ext.identity_verified` | boolean\|null | Whether the account holder verified their identity with X. Null where the source that answered does not report it. X only. |
+| `author.ext.identity_verified` | boolean\|null | Whether the account holder verified their identity with X. Null where the source that answered does not report it. X only. (with `include=details` on some endpoints) |
 | `author.ext.industries` | array\|null | Industries the company lists. |
 | `author.ext.industry` | string\|null | The member's industry label. The wording can vary between answers for the same industry, so match on author.ext.industry_id. |
 | `author.ext.industry_hierarchy` | string\|null | The company's industry with its parent categories, for example 'Manufacturing > Paper and Forest Product Manufacturing'. |
@@ -97,14 +103,17 @@ Every field the 47 field-mapped endpoints returning `Author` can carry, with pat
 | `author.ext.is_auto_generated` | boolean\|null | Whether LinkedIn created the page itself rather than the company. |
 | `author.ext.is_claimable` | boolean\|null | Whether the company page is unclaimed and can still be claimed by the company. |
 | `author.ext.is_creator` | boolean\|null | Whether the member is in LinkedIn's creator programme. |
+| `author.ext.is_employee` | boolean\|null |  |
+| `author.ext.is_gilded` | boolean\|null |  |
 | `author.ext.is_hiring` | boolean\|null | Whether the member shows a hiring badge. |
 | `author.ext.is_influencer` | boolean\|null | Whether the member is flagged as a LinkedIn influencer. |
 | `author.ext.is_memorialized` | unknown\|null | LinkedIn members only: whether LinkedIn has memorialised this member's account. |
-| `author.ext.is_nsfw` | boolean\|null | Whether the community is marked as adult. X communities only. (on some endpoints only when the fallback source serves) |
+| `author.ext.is_nsfw` | boolean\|null | Whether the community or account is marked as adult (NSFW): X and Reddit communities, and Reddit accounts on reddit/users/search. (on some endpoints only when the fallback source serves) |
 | `author.ext.is_open_profile` | boolean\|null | Whether the member accepts messages from anyone (LinkedIn's Open Profile). |
 | `author.ext.is_open_to_work` | boolean\|null | Whether the member shows the open to work badge. |
 | `author.ext.is_political_page` | boolean\|null |  |
 | `author.ext.is_premium` | boolean\|null | Whether the member has a LinkedIn Premium subscription, or on a company page whether it is a paid Premium page. (on some endpoints only when the fallback source serves) |
+| `author.ext.is_quarantined` | boolean\|null | (with `include=community`) (only when the fallback source serves) |
 | `author.ext.is_top_voice` | boolean\|null | Whether the member carries LinkedIn's Top Voice badge. (only when the fallback source serves) |
 | `author.ext.join_policy` | string\|null | How people join the community, as the platform labels it. X communities only. |
 | `author.ext.joined_at_precision` | string\|null | month when author.joined_at is the first day of the month the member joined, because the answering source gives the month and year only. Null when author.joined_at is the exact day. LinkedIn only. |
@@ -113,8 +122,9 @@ Every field the 47 field-mapped endpoints returning `Author` can carry, with pat
 | `author.ext.language` | string\|null | The community's primary language tag, for example en. Reddit only. (only when the fallback source serves) |
 | `author.ext.last_name` | string\|null | The member's last name, or its initial when LinkedIn shows only that. LinkedIn members only. |
 | `author.ext.last_name_is_initial` | boolean\|null | True when LinkedIn shows only the initial of the member's last name. Null otherwise. |
-| `author.ext.likes_given` | number\|null | Number of posts this account has liked, not likes it received, so author.likes_count stays null. Null where the source that answered does not report it. X only. |
+| `author.ext.likes_given` | number\|null | Number of posts this account has liked, not likes it received, so author.likes_count stays null. Null where the source that answered does not report it. X only. (with `include=details` on some endpoints) |
 | `author.ext.links` | array\|null | Links the profile lists. On linktree/page each is `{ id, type, title, url }`. On X profiles each is one of the destination URLs written in the bio, in order. On facebook/profile they are the outbound links the page lists in its About tab. (on some endpoints only when the fallback source serves) |
+| `author.ext.listed_count` | number\|null | Number of X lists the account is on. On X account lists (`user/followers`, `user/following`, `tweet/retweeters`, `search/users`); null where a backup source answered. X only. (with `include=details`) |
 | `author.ext.location_accurate` | boolean\|null |  |
 | `author.ext.locations` | array\|null | The company's offices and other locations. |
 | `author.ext.madeForKids` | boolean\|null | Whether the channel is marked as made for kids. YouTube only. (seen in a sample response) |
@@ -135,17 +145,22 @@ Every field the 47 field-mapped endpoints returning `Author` can carry, with pat
 | `author.ext.page_verification` | string\|null |  |
 | `author.ext.post_karma` | number\|null | Karma earned from posts. Reddit accounts only. |
 | `author.ext.posting_region` | string\|null | (with `include=account`) |
+| `author.ext.posting_restricted` | boolean\|null | (with `include=community`) (only when the fallback source serves) |
 | `author.ext.power_blog` | boolean\|null | Whether the blog carries Naver's power blog flag. |
 | `author.ext.price_range` | string\|null | Price range the business page lists, for example '$$'. Facebook only. |
 | `author.ext.primary_locale` | string\|null | The member's main profile language and region as a locale tag, for example en_US. |
 | `author.ext.products` | array\|null | The products the company page lists, as the source sends them. Null when it lists none. |
+| `author.ext.professional_category` | string\|null | The first category of the account's X professional profile, such as Science & Technology. On X account lists; null where the account names none and where a backup source answered. X only. (with `include=details`) |
+| `author.ext.professional_type` | string\|null | The account's X professional type, Business or Creator. On X account lists; null on other accounts and where a backup source answered. X only. (with `include=details`) |
 | `author.ext.profile_actions` | array\|null | The buttons in the member's profile header, such as 'Visit my website'. Not the contact links, which are author.ext.bio_links. Null when the answer gives none. |
 | `author.ext.profile_title` | string\|null | Profile title the account set, independent of its username. Reddit only. |
 | `author.ext.programming_language` | string\|null | The repository's main programming language as GitHub detects it, for example TypeScript. Null when GitHub detected none. GitHub only. |
 | `author.ext.pronoun` | string\|null | The pronouns the member shows, for example she/her. Null when none. |
 | `author.ext.public_email` | string\|null | The public contact address the account publishes, or null. On instagram/profile/about it is the address on the account's contact panel, and the first address in the bio only when the panel has none. On instagram/profile it is the first address in the bio. |
+| `author.ext.public_email_repeat` | boolean\|null | youtube/channel/about with `unique_emails=true`: true when this account was already charged for this address, on this channel or another, so this call is free; false when this call charged it. Absent without `unique_emails=true`. |
+| `author.ext.public_email_revealed_at` | string\|null | youtube/channel/about: when the address behind the View email address button was read (ISO 8601, UTC). The time of this call for a fresh read, an earlier time when the address was answered from an earlier read. Null for an `about` address and when there is no address. |
 | `author.ext.public_email_verified` | boolean\|null | youtube/channel/about: true when the mailbox behind `author.ext.public_email` was confirmed to accept mail, false when it was found not to, and null when it was not checked on this call (an address from the About tab, or one answered from an earlier lookup) or there is no address. |
-| `author.ext.public_email_via` | string\|null | youtube/channel/about: where `author.ext.public_email` came from. `about` is an address the channel shows on its About tab, `button` is the address behind its View email address button, and null when there is no address. |
+| `author.ext.public_email_via` | string\|null | youtube/channel/about: where `author.ext.public_email` came from. `button` is the address behind the channel's View email address button, read by opening it. `about` is an address read from the channel's public data without opening the button. Null when there is no address. Send `email_source=button` to receive only `button` addresses. |
 | `author.ext.public_phone` | string\|null | Business phone number the account publishes, when it exposes one. |
 | `author.ext.public_phone_extension` | string\|null | The extension of the page's phone number, or null. |
 | `author.ext.pushed_at` | string\|null | When code was last pushed to the repository, as an ISO 8601 UTC time. GitHub only. |
@@ -157,6 +172,7 @@ Every field the 47 field-mapped endpoints returning `Author` can carry, with pat
 | `author.ext.rules_status` | string | Whether the rules are in this answer: listed, or not_reported when the source sent none, which does not mean the community has no rules. Reddit community details only. |
 | `author.ext.rules_text` | string\|null | The community rules as one newline separated text block. Reddit only. |
 | `author.ext.section_totals` | object\|null | The source's own count for each profile section. It can exceed the length of a section list, so trust this for a count. |
+| `author.ext.services` | array\|null |  |
 | `author.ext.signup_source` | string\|null |  |
 | `author.ext.similar_pages` | array\|null | The company pages LinkedIn shows as similar to this one, with `include=related` on `linkedin/company`. Null without it, and when the page lists none. (with `include=related` on some endpoints) |
 | `author.ext.social_links` | array\|null | Social profiles linked from the account. |
@@ -169,6 +185,7 @@ Every field the 47 field-mapped endpoints returning `Author` can carry, with pat
 | `author.ext.topic` | string\|null | The topic the blog is filed under. Naver only. |
 | `author.ext.topic_ids` | array\|null | Freebase topic ids for the channel. YouTube only. (seen in a sample response) |
 | `author.ext.topicCategories` | array\|null | Wikipedia URLs for the channel's topics. YouTube only. (seen in a sample response) |
+| `author.ext.topics` | array\|null | (with `include=community`) (only when the fallback source serves) |
 | `author.ext.total_ratings` | number\|null | Spotify podcasts only: how many listeners have rated the show. Cumulative over the show's whole run, so it reflects longevity as well as size, and it is NOT an audience count (Spotify publishes no play, download, subscriber or follower count for a podcast) |
 | `author.ext.total_views` | number\|null | Lifetime view count of the channel. YouTube only. (seen in a sample response) |
 | `author.ext.trophy_count` | number\|null | Number of trophies on the Reddit profile. |
@@ -176,7 +193,7 @@ Every field the 47 field-mapped endpoints returning `Author` can carry, with pat
 | `author.ext.urn` | string\|null | Opaque LinkedIn urn for the member or company. The /user endpoints take it as their join key. (only when the fallback source serves) |
 | `author.ext.username_changes` | number\|null |  |
 | `author.ext.username_last_changed_at` | string\|null |  |
-| `author.ext.verification_reason` | string\|null | X's own sentence explaining why the account is verified. Null where the source that answered does not report it. X only. |
+| `author.ext.verification_reason` | string\|null | X's own sentence explaining why the account is verified. Null where the source that answered does not report it. X only. (with `include=details` on some endpoints) |
 | `author.ext.verification_type` | string\|null | The kind of organisation check X shows on the account, for example Government or Business. Null on an account with a paid check only, which author.verified says. X only. |
 | `author.ext.verification_updated_at` | string\|null | When LinkedIn last changed the page's verification record, as an ISO 8601 timestamp. It is not the date the page was verified. |
 | `author.ext.verifications` | array\|null | The verifications LinkedIn lists on the profile, such as an identity check or a work email. Null when the answer did not include the list. |
@@ -185,6 +202,7 @@ Every field the 47 field-mapped endpoints returning `Author` can carry, with pat
 | `author.ext.verified_legacy` | boolean\|null |  |
 | `author.ext.verified_name` | string\|null |  |
 | `author.ext.verified_reason` | string\|null |  |
+| `author.ext.verified_since` | string\|null | (with `include=details`) |
 | `author.ext.verified_type` | number\|null |  |
 | `author.ext.visitors_today` | number\|null | Visitors the blog counted today. Naver only. |
 | `author.ext.visitors_total` | number\|null | Visitors the blog counted in total. Naver only. |

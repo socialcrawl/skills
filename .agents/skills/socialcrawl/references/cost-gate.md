@@ -212,6 +212,7 @@ Bound the spend with the row cap param where the endpoint offers one — on thos
 | `GET /v1/facebook/adlibrary/company/ads` | `include=audience` | 5 | 1 | 35 | **35** | up to 30 rows; `limit` is not a row cap |
 | `GET /v1/facebook/events` | `include=details` | 1 | 1 | 13 | **13** | up to 12 rows; `limit` is not a row cap |
 | `GET /v1/facebook/group/events` | `include=details` | 1 | 1 | 9 | **9** | up to 8 rows; `limit` is not a row cap |
+| `GET /v1/facebook/marketplace/item` | `include=vehicle` | 1 | 1 | 2 | **2** | up to 1 rows; `limit` is not a row cap |
 | `GET /v1/facebook/post` | `include=group` | 1 | 1 | 2 | **2** | up to 1 rows; `limit` is not a row cap |
 | `GET /v1/facebook/profile` | `include=details` | 1 | 0 | 1 | **1** | up to 1 rows; `limit` is not a row cap |
 | `GET /v1/facebook/profile/events` | `include=details` | 1 | 1 | 9 | **9** | up to 8 rows; `limit` is not a row cap |
@@ -226,6 +227,7 @@ Bound the spend with the row cap param where the endpoint offers one — on thos
 | `GET /v1/instagram/post/stats` | `include=saves` | 5 | 4 | 9 | **9** | up to 1 rows; `limit` is not a row cap |
 | `GET /v1/instagram/profile/posts` | `include=audio` | 1 | 1 | 13 | **13** | up to 12 rows; `limit` is not a row cap |
 | `GET /v1/instagram/profile/posts` | `include=tags` | 1 | 1 | 13 | **13** | up to 12 rows; `limit` is not a row cap |
+| `GET /v1/instagram/profile/posts` | `include=counts` | 1 | 1 | 13 | **13** | up to 12 rows; `limit` is not a row cap |
 | `GET /v1/instagram/profile/reels` | `include=audio` | 1 | 1 | 13 | **13** | up to 12 rows; `limit` is not a row cap |
 | `GET /v1/instagram/search/hashtag` | `include=engagement` | 1 | 1 | 31 | **31** | up to 30 rows; `limit` is not a row cap |
 | `GET /v1/instagram/search/hashtag` | `include=country` | 1 | 1 | 31 | **31** | up to 30 rows; `limit` is not a row cap |
@@ -243,6 +245,10 @@ Bound the spend with the row cap param where the endpoint offers one — on thos
 | `GET /v1/linkedin/search/people` | `include=profile` | 10 | 4 | 50 | **50** | `limit` caps rows + credits (max 10) |
 | `GET /v1/pinterest/board` | `include=engagement` | 1 | 1 | 16 | **16** | `limit` caps rows + credits (max 15) |
 | `GET /v1/pinterest/search` | `include=engagement` | 1 | 1 | 26 | **26** | `limit` caps rows + credits (max 25) |
+| `GET /v1/reddit/profile` | `include=activity` | 1 | 1 | 2 | **2** | up to 1 rows; `limit` is not a row cap |
+| `GET /v1/reddit/search` | `include=media` | 1 | 1 | 26 | **26** | up to 25 rows; `limit` is not a row cap |
+| `GET /v1/reddit/subreddit` | `include=media` | 1 | 1 | 26 | **26** | up to 25 rows; `limit` is not a row cap |
+| `GET /v1/reddit/subreddit/details` | `include=community` | 1 | 1 | 2 | **2** | up to 1 rows; `limit` is not a row cap |
 | `GET /v1/reddit/subreddits/search` | `include=details` | 1 | 1 | 26 | **26** | `limit` caps rows + credits (max 25) |
 | `GET /v1/redfin/property` | `include=details` | 1 | 1 | 2 | **2** | up to 1 rows; `limit` is not a row cap |
 | `GET /v1/telegram/search` | `include=details` | 2 | 1 | 12 | **12** | `limit` caps rows + credits (max 10) |
@@ -267,6 +273,8 @@ Bound the spend with the row cap param where the endpoint offers one — on thos
 | `GET /v1/tiktok/trending` | `include=exact_counts` | 5 | 1 | 15 | **15** | up to 10 rows; `limit` is not a row cap |
 | `GET /v1/tiktok/user/liked` | `include=exact_counts` | 1 | 1 | 11 | **11** | up to 10 rows; `limit` is not a row cap |
 | `GET /v1/tiktokshop/product` | `include=details` | 1 | 3 | 4 | **4** | up to 1 rows; `limit` is not a row cap |
+| `GET /v1/twitter/profile` | `include=details` | 1 | 1 | 2 | **2** | up to 1 rows; `limit` is not a row cap |
+| `GET /v1/twitter/user/followers` | `include=verified` | 1 | 1 | 2 | **2** | up to 1 rows; `limit` is not a row cap |
 | `GET /v1/youtube/channel/community-posts` | `include=channel` | 1 | 1 | 2 | **2** | up to 1 rows; `limit` is not a row cap |
 | `GET /v1/youtube/channel/lives` | `include=engagement` | 1 | 1 per id, max 5 per 50 ids | 6 | **6** | up to 50 rows; `limit` is not a row cap |
 | `GET /v1/youtube/channel/lives` | `include=channel` | 1 | 1 | 2 | **2** | up to 1 rows; `limit` is not a row cap |
@@ -285,6 +293,7 @@ Bound the spend with the row cap param where the endpoint offers one — on thos
 | `GET /v1/youtube/search/hashtag` | `include=channel` | 1 | 1 per id, max 5 per 50 ids | 6 | **6** | up to 50 rows; `limit` is not a row cap |
 | `GET /v1/youtube/shorts/trending` | `include=channel` | 5 | 1 per id, max 5 per 50 ids | 15 | **15** | up to 100 rows; `limit` is not a row cap |
 | `GET /v1/youtube/video` | `include=availability` | 1 | 1 | 2 | **2** | up to 1 rows; `limit` is not a row cap |
+| `GET /v1/youtube/video` | `include=details` | 1 | 1 | 2 | **2** | up to 1 rows; `limit` is not a row cap |
 | `GET /v1/youtube/video/related` | `include=engagement` | 1 | 1 per id, max 5 per 50 ids | 6 | **6** | up to 50 rows; `limit` is not a row cap |
 | `GET /v1/youtube/video/related` | `include=channel` | 1 | 1 per id, max 5 per 50 ids | 6 | **6** | up to 50 rows; `limit` is not a row cap |
 | `GET /v1/youtube/videos/trending` | `include=channel` | 1 | 1 per id, max 5 per 50 ids | 6 | **6** | up to 50 rows; `limit` is not a row cap |

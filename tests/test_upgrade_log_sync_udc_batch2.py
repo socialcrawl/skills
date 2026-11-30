@@ -145,8 +145,10 @@ class TikTokRows(NoteCase):
 
 class YouTubeRows(NoteCase):
     def test_api_350_is_short(self) -> None:
-        self.assertSection("GET", "youtube/video", "is_short")
-        self.assertIn("`post.ext.is_short`", ref("schemas/Post.md"))
+        # Batch 3's section names the include blocks, not every leaf; the
+        # Post schema pins is_short to youtube/video.
+        self.assertTrue(section("GET", "youtube/video"))
+        self.assertIn("| `post.ext.is_short` | boolean\|null | youtube/video: true when the video is a YouTube Short. |", ref("schemas/Post.md"))
 
     def test_api_351_transcript_languages(self) -> None:
         self.assertSection(
