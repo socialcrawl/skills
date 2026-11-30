@@ -1423,7 +1423,7 @@ Sniffs the platform + endpoint from a URL and returns that endpoint's unified da
 
 **Query params**
 
-- `url` (required) - Absolute http(s) URL of a single post, video, product or repo. Profile, channel and storefront URLs are NOT accepted: use that platform's own `/profile` endpoint for those. · e.g. `https://www.youtube.com/watch?v=dQw4w9WgXcQ`
+- `url` (required) - Absolute http(s) URL of a single post, video, product or repo. A GitHub link to anything inside a repo (pull, issue, blob, tree, wiki, releases) is read as that repository, with a note in `_warnings`. Profile, channel and storefront URLs are NOT accepted: use that platform's own `/profile` endpoint for those. · e.g. `https://www.youtube.com/watch?v=dQw4w9WgXcQ`
 - `include` (optional, string) - CSV of optional flags to forward verbatim to the resolved endpoint (e.g. `trim`). Each member must be an optional param of that endpoint.
 
 **Response** `Analytics` object at `data`, `{ resolved, post, computed, legs }` (inferred from a sample): `resolved` {platform string, endpoint string, archetype string}; `resolved.params` {url string}; `post` {id string, url string, published_at string}; `post.content` {text string, media_urls null, thumbnail_url string, duration_seconds number}; `post.author` {username null, display_name string, avatar_url null, verified null}; `post.engagement` {views number, likes number, comments number, shares null, saves null}; `post.flags` {nsfw null, spoiler null, pinned null, deleted boolean}; `post.ext` {content_type string} (+22 more).

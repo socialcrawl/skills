@@ -846,7 +846,7 @@ Behaviour the per-endpoint sections do not spell out yet. Each row names its end
 | Instagram endpoints that take a `cursor` | While one of the Instagram sources is switched off, a `cursor` that only that source can read is a free 400 asking you to start again from the first page. It is never served as the first page billed as the next one. |
 | `tiktok/profile` | A business account carries `author.ext.company_name`, the company TikTok shows for it (for example `Nike, Inc.`), with `author.ext.account_type` `business`. |
 | `prism/creators`, `prism/discover` | `account.signals.ai_labelled_share` (with `view=accounts` on `prism/discover`) is the share, 0 to 1, of the creator's labelled posts that TikTok marks as AI-made, and null when none of its posts carries a label. |
-| `instagram/post/stats`, `instagram/profile/posts`, `instagram/profile/reels`, `instagram/search/reels`, `instagram/search/hashtag`, `instagram/highlight/detail` | `post.ext.sponsor_tags` is `[]` only when the post has no paid partner. It is null when that is unknown, including a paid partnership whose record names no partner accounts, so do not read a null as no sponsor. |
+| `instagram/post/stats` | `post.ext.sponsor_tags` lists the brand accounts the post tags as its paid partners: `[]` means no paid partner; null means a paid partnership whose partners the record does not name, and it is also null when the source that answered does not carry it (named on `data._warnings`). |
 
 ## Platform Status
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-11-30 (batch 4 follow-ups)
+
+- **Re-synced with the batch 4 follow-ups (backend UPGRADE-LOG API-440 to API-444, deployed and smoked 30/11/2026).** Still 95 platforms / 820 endpoints and the same registry fingerprint; only generated text changed.
+- **Instagram.** Each lane that carries `post.ext.sponsor_tags` now says what its values mean: `[]` means no paid partner, and null means a paid partnership whose partners the record does not name (or a source that does not carry the field, named on `data._warnings`). The `post.ext.sponsored_disclosed` lane list in the Post schema adds `instagram/search/hashtag`, `highlight/detail`, `tagged` and `stories` (with `include=branded`).
+- **Prism.** `prism/lookup` reads a GitHub link to anything inside a repo (a pull, issue, file, tree, wiki or release page) as that repository, at the repo price, with a note in `_warnings`.
+- **Endpoint Behaviour Notes: still 26 rows.** The `sponsor_tags` row now covers `instagram/post/stats` alone, whose section does not name the field; the other five lanes say it themselves.
+- **Not skill surface:** API-440 (the `sort=likes` text already said direct replies) and API-441 (a repeated page on `linkedin/post/reposts` is free and ends the walk). API-442 (corrected "not returned today" lists on `twitter/profile`, `twitter/profile/about` and `facebook/post`) shipped with batch 4 and is now pinned in `tests/test_upgrade_log_sync_udc_batch5.py`.
+
+Upgrade-log cursor: API-444 (open: API-027 held, API-074 held). Registry fingerprint `7ae238a672d167c1d9b41e01b19992ac5e988b23433fe43ee17d4ec209af9fa4`.
+
 ## 2026-11-30 (batch 4)
 
 - **Re-synced with the fourth upstream-data batch (backend UPGRADE-LOG API-428 to API-439, deployed and smoked 30/11/2026).** Still 95 platforms / 820 endpoints; no new endpoints. The bundled registry fingerprint matches production again.

@@ -65,10 +65,13 @@ class EveryRowIsAccountedFor(unittest.TestCase):
 
 class InstagramRows(NoteCase):
     def test_api_428_sponsor_tags_empty_only_without_sponsors(self) -> None:
-        # The sections say `[]` when none; the null case is a note.
-        self.assertSection("GET", "instagram/profile/posts", "`post.ext.sponsor_tags`", "`[]` when none")
+        # From API-444 the sections say it themselves; post/stats, whose
+        # section does not name the field, keeps it in a note.
         for endpoint in SPONSOR_TAG_LANES:
-            self.assertNote(endpoint, "`post.ext.sponsor_tags` is `[]` only when the post has no paid partner", "null")
+            with self.subTest(endpoint=endpoint):
+                text = note(endpoint) if endpoint == "instagram/post/stats" else section("GET", endpoint)
+                self.assertIn("`post.ext.sponsor_tags`", text)
+                self.assertIn("`[]` means no paid partner", text)
 
     def test_api_429_stories_include_branded(self) -> None:
         self.assertSection(
