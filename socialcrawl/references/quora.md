@@ -38,7 +38,7 @@ Returns Quora answers matching a keyword, including the answer text, author name
 - `query` (required) - Search keywords, for example learn programming. · e.g. `learn programming`
 - `time` (optional, enum: all | hour | day | week | month | year) - Recency window: all, hour, day, week, month, or year. Default all.
 - `limit` (optional, integer, 1-10) - Maximum rows to return, 1 to 10. Default 10.
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the answer, which is one page with no next page. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `until` → [date window](api-overview.md#date-window-since-until)
 
 **Response** `PostList` rows at `data.items[]`, each `{ computed, post }` ([full schema](schemas/PostList.md))
@@ -105,7 +105,7 @@ Returns posts from Quora Spaces matching a keyword: URL, author, upvotes, commen
 - `query` (required) - Search keywords. · e.g. `learn programming`
 - `time` (optional, enum: all | hour | day | week | month | year) - Recency window: all, hour, day, week, month, or year. Default all.
 - `limit` (optional, integer, 1-10) - Maximum rows to return, 1 to 10. Default 10.
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the answer, which is one page with no next page. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `until` → [date window](api-overview.md#date-window-since-until)
 
 **Response** `PostList` rows at `data.items[]`, each `{ computed, post }` ([full schema](schemas/PostList.md))
@@ -177,7 +177,7 @@ Returns Quora questions matching a keyword: title, URL, answer count, follower c
 - `query` (required) - Search keywords, for example learn programming. · e.g. `learn programming`
 - `time` (optional, enum: all | hour | day | week | month | year) - Recency window: all, hour, day, week, month, or year. Default all.
 - `limit` (optional, integer, 1-10) - Maximum rows to return, 1 to 10. Default 10.
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the answer, which is one page with no next page. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `until` → [date window](api-overview.md#date-window-since-until)
 
 **Response** `PostList` rows at `data.items[]`, each `{ computed, post }` ([full schema](schemas/PostList.md))

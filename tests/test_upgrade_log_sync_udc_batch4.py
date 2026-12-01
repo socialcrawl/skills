@@ -65,11 +65,12 @@ class EveryRowIsAccountedFor(unittest.TestCase):
 
 class InstagramRows(NoteCase):
     def test_api_428_sponsor_tags_empty_only_without_sponsors(self) -> None:
-        # From API-444 the sections say it themselves; post/stats, whose
-        # section does not name the field, keeps it in a note.
+        # From API-444 the sections say it themselves, post/stats included
+        # since its description was reworded (01/12/2026), which retired the
+        # one note row that carried it.
         for endpoint in SPONSOR_TAG_LANES:
             with self.subTest(endpoint=endpoint):
-                text = note(endpoint) if endpoint == "instagram/post/stats" else section("GET", endpoint)
+                text = section("GET", endpoint)
                 self.assertIn("`post.ext.sponsor_tags`", text)
                 self.assertIn("`[]` means no paid partner", text)
 
@@ -118,8 +119,9 @@ class FacebookRows(NoteCase):
         self.assertSection(
             "GET", "facebook/post/comment/replies",
             "`stale_expansion_token` note in `_warnings`",
-            "a comment whose replies are all hidden",
-            "Replies to a reply (the third level) are not listed by this endpoint",
+            "a comment whose replies are hidden",
+            "a reply whose answers this endpoint does not list",
+            "`/v1/facebook/post/comments/full` lists every comment and reply at every level",
         )
         self.assertNotIn("facebook/post/comment/replies", read("references/api-overview.md").split("## Endpoint Behaviour Notes", 1)[1])
 

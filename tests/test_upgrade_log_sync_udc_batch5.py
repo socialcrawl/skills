@@ -96,10 +96,11 @@ class InstagramRows(NoteCase):
             self.assertSection("GET", endpoint, "`post.ext.sponsor_tags`", NO_PARTNER, UNNAMED_PARTNER)
             with self.subTest(endpoint=endpoint):
                 self.assertNotIn("sponsor_tags", note(endpoint))
-        # post/stats publishes the field but its section does not name it, so
-        # the note keeps the same two meanings for that endpoint alone.
-        self.assertNotIn("sponsor_tags", section("GET", "instagram/post/stats"))
-        self.assertNote("instagram/post/stats", "`post.ext.sponsor_tags`", NO_PARTNER, UNNAMED_PARTNER)
+        # post/stats names the field in its own section since 01/12/2026, so
+        # the one note row that carried its meanings was retired (API-444 asked
+        # for that, and the registry text now says it).
+        self.assertSection("GET", "instagram/post/stats", "`post.ext.sponsor_tags`", NO_PARTNER, UNNAMED_PARTNER)
+        self.assertNotIn("sponsor_tags", note("instagram/post/stats"))
 
     def test_api_444_paid_flag_lane_list(self) -> None:
         from test_upgrade_log_sync import ref

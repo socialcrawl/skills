@@ -154,7 +154,10 @@ class UsageError(Exception):
 def split_endpoint(endpoint: str, params: list[str]) -> tuple[str, list[str]]:
     """`sc.py "finance/ticker-search keyword=NVIDIA"`: one quoted argument holding the id and
     its params is split on whitespace, the same as passing them separately."""
-    parts = endpoint.split()
+    stripped = sclib.strip_msys_prefix(endpoint)
+    if stripped == endpoint.strip() and sclib.is_msys_rewrite(endpoint):
+        raise UsageError(sclib.MSYS_REWRITE_HINT)
+    parts = stripped.split()
     if not parts:
         raise UsageError("missing <platform/resource>")
     endpoint_id = sclib.normalize_id(parts[0])

@@ -42,7 +42,7 @@ CONTACT_WALK = re.compile(
     r"\"include\":\s*\"contacts\"|include: \"contacts\""
 )
 SECTION_HEADING = re.compile(r"^## (GET|POST|PUT|PATCH|DELETE) /v1/(\S+) - ", re.M)
-SENTENCE_BREAK = re.compile(r"(?<=\.)\s+(?=[`A-Z])")
+SENTENCE_BREAK = re.compile(r'(?<=\.)\s+(?=[`A-Z"])')
 PARAM_LINE = re.compile(r"^- `([a-z_.]+)`")
 INCLUDE_CONSTRAINT = re.compile(
     r"^- `include`: at most (\d+) comma-separated values; each value one of (.+)\.$"
@@ -96,7 +96,9 @@ def _strip_held_section(body: str) -> str:
 
 
 # Endpoints that keep their own contact options (not part of API-074).
-UNTOUCHED_ENDPOINTS = frozenset({"prism/creators"})
+# `prism/profiles` names `author.ext.contacts[]` only as the shape of
+# `author.ext.insights.contacts` (API-451, live with no hold).
+UNTOUCHED_ENDPOINTS = frozenset({"prism/creators", "prism/profiles"})
 WALK_FIELD_ROW = re.compile(r"^\| `(?:author\.ext\.contacts|data\.contact_lookup)")
 
 

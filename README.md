@@ -5,7 +5,7 @@
 **Give your AI agent access to 95 social, commerce + research platforms through a single API**
 
 [![Platforms](https://img.shields.io/badge/Platforms-95-blue?style=flat-square)](https://socialcrawl.dev)
-[![Endpoints](https://img.shields.io/badge/Endpoints-820-green?style=flat-square)](https://socialcrawl.dev/docs)
+[![Endpoints](https://img.shields.io/badge/Endpoints-827-green?style=flat-square)](https://socialcrawl.dev/docs)
 [![skills.sh](https://img.shields.io/badge/skills.sh-listed-black?style=flat-square)](https://skills.sh)
 [![Agents](https://img.shields.io/badge/Agents-40+-blueviolet?style=flat-square)](https://skills.sh)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
@@ -18,7 +18,7 @@
 
 ## Overview
 
-`@socialcrawl` is a skill for AI coding agents (Claude Code, Cursor, Windsurf, Codex, Gemini CLI, and [40+ more](https://skills.sh)) that lets your agent fetch live social, commerce, and research data — profiles, posts, comments, search results, transcripts, ad libraries, product/app/business reviews, places & hotels, prediction markets, news, finance quotes, AI-grounded answers, job listings and salary bands, market quotes and financial statements, congressional trading disclosures, a universal cross-platform search, cross-platform **Prism** composites, scheduled **Monitors**, and audience-filtered **Cohorts** — from 95 platforms (820 endpoints) using the [SocialCrawl API](https://socialcrawl.dev).
+`@socialcrawl` is a skill for AI coding agents (Claude Code, Cursor, Windsurf, Codex, Gemini CLI, and [40+ more](https://skills.sh)) that lets your agent fetch live social, commerce, and research data — profiles, posts, comments, search results, transcripts, ad libraries, product/app/business reviews, places & hotels, prediction markets, news, finance quotes, AI-grounded answers, job listings and salary bands, market quotes and financial statements, congressional trading disclosures, a universal cross-platform search, cross-platform **Prism** composites, scheduled **Monitors**, and audience-filtered **Cohorts** — from 95 platforms (827 endpoints) using the [SocialCrawl API](https://socialcrawl.dev).
 
 One API key. One consistent response format. Every platform. Every response is wrapped in a unified envelope with transparent credit accounting. Social archetypes (`Author`, `Post`, `Comment`) go through per-platform **field maps** that normalize dozens of quirky upstream shapes into a single schema — plus four computed fields (`engagement_rate`, `language`, `content_category`, `estimated_reach`) that most data APIs don't give you. Commerce, review, place, and app-store endpoints share first-class canonical `Product` / `Review` / `Seller` / `Place` / `App` schemas.
 
@@ -32,7 +32,7 @@ One API key. One consistent response format. Every platform. Every response is w
 - Generates working code snippets that call the SocialCrawl API
 - Answers questions about endpoints, parameters, and capabilities
 - Scrapes, crawls, and monitors arbitrary web pages, and drives interactive browser sessions (`/v1/web/*`)
-- Gives exact per-endpoint pricing for all 820 endpoints — cost, tier, cache TTL, and the full rule behind every metered endpoint (bundled pricing reference)
+- Gives exact per-endpoint pricing for all 827 endpoints — cost, tier, cache TTL, and the full rule behind every metered endpoint (bundled pricing reference)
 - Quotes the cost before spending your credits, and reports the real charge afterwards
 - Checks your credit balance
 
@@ -234,7 +234,7 @@ Every response follows a unified envelope:
 | **Prism** | 54 | Cross-platform composites — creator search by topic, market and measured views (`prism/creators`), comments under up to 25 post URLs (`prism/post-comments`), URL lookup, comment harvesting and comment leads, batch comment/profile lookup (plus async bulk `prism/jobs` up to 5,000 items), find-accounts (name → ranked public accounts), mentions, handle-audit, adverse screening, brief check, brand mentions, demand signals, AI visibility, crisis radar/post-mortem, reputation, share-of-voice, trend board, earliness, format lift, audience language, creator vetting & creator cards, org radar, Korea gap, AI consensus answers, video/app/product intelligence |
 | **Instagram** | 46 | Profiles, promoted trending searches, account transparency (profile/about), posts, reels, comments & comment replies, highlights, stories, tagged & location feeds, on-screen text extraction, followers/following, similar accounts, post likers, reshare stats, one-call reels/posts feeds with share counts, engagement analytics, universal + popular-post search, reels/hashtag/profile/location/music search, trending, transcripts, profile-360 |
 | **TikTok** | 39 | Profiles, videos, comments & replies, on-screen text extraction, keyword/hashtag/user/music search + suggestions, hashtag details, trending, audience, followers, similar accounts, liked videos, playlists & collections, place feeds, effects, live, songs, transcripts, Ad Library, profile-360 |
-| **Facebook** | 34 | Pages, Ad Library advertiser profiles and placement/category filters, groups & group posts, posts, comments, photos, reels (incl. full reels feed with view counts), events, Marketplace, keyword search over posts/videos/pages/people/groups, transcripts, full Ad Library; group events and event details |
+| **Facebook** | 35 | Pages, Ad Library advertiser profiles and placement/category filters, groups & group posts, posts, comments (and a post's whole thread with every reply), photos, reels (incl. full reels feed with view counts), events, Marketplace, keyword search over posts/videos/pages/people/groups, transcripts, full Ad Library; group events and event details |
 | **YouTube** | 32 | Channels, videos, shorts, comments & replies, sponsors, playlists & items, community posts, search (advanced + autocomplete), trending, live streams, channel contact email lookup, media files (audio/video/subtitles/thumbnails), transcripts, batch videos/channels/transcripts, profile-360; channel search, podcasts, lives and playlists with sorts |
 | **Web Scraping** | 22 | Scrape, web search, site map, LLM extract, async crawl/batch-scrape/agent jobs with per-page error feeds, change monitors, interactive browser sessions, document parse |
 | **US Congress Trades** | 19 | US Congress STOCK Act disclosures — trade feeds (all/48h/7d), members, per-politician and per-ticker stats and trades, state delegations, and the full statistics suite (party, sectors, issuers, volume, unusual activity, buy/sell ratio, late filings) |
@@ -275,7 +275,7 @@ Every response follows a unified envelope:
 | **Kohl's** | 5 | Keyword search, reviews, product questions and answers, store lookup, category tree |
 | **Rumble** | 5 | Search, channel videos, video details, comments, transcripts |
 | **Target** | 5 | Product details by TCIN, reviews, category browsing, full taxonomy, store lookup |
-| **TikTok Shop** | 6 | Products, reviews, listings, search, creator showcases |
+| **TikTok Shop** | 11 | Products, reviews, listings, search, creator showcases, a creator's Shop sales (GMV, growth, units sold, products promoted), affiliate creators found by filters, product, shop or a product description |
 | **Universal Search** | 6 | One query fanned out across up to 23 sources on 18 platforms (20 credits per search; stored runs, lists, watches and `more`); `search/multi` (each platform's native search in one call, metered as the sum of the pages); forums lane; multi-country news lane (metered); creator-discovery lane across TikTok/Threads/Instagram |
 | **Walmart** | 5 | Product details, reviews, keyword search, category browsing, seller offers |
 | **Yelp** | 5 | Business profiles (by encid, name slug or any /biz/ link: phone, website, amenities, neighbourhoods), reviews with sort, filters, up to 49 a page, hidden "not recommended" reviews and `review.ext.yelp`, async full review history, business search with `bbox` tiling |
@@ -285,7 +285,7 @@ Every response follows a unified envelope:
 | **Home Depot** | 4 | Keyword search, product details by item id or URL (store/zip-aware pricing), reviews, store lookup by ZIP |
 | **Tavily** | 4 | Web search (with LLM answer), URL extraction, sitemap, full crawl |
 | **Twitch** | 4 | Profiles, clips, videos, schedules |
-| **Google Trends** | 3 | Interest-over-time (explore), rising/breakout related queries, Trending Now by location |
+| **Google Trends** | 4 | Interest-over-time (explore), interest by region (regions), rising/breakout related queries, Trending Now by location |
 | **Kwai** | 3 | Profiles, posts |
 | **Telegram** | 5 | Public channel profiles, channel post feeds, single post lookup; post comments |
 | **Truth Social** | 3 | Profiles, posts |
@@ -326,7 +326,7 @@ Every response follows a unified envelope:
 | **SoundCloud** | 1 | Track detail |
 | **Yahoo Search** | 1 | Web search results page |
 
-**Total: 820 endpoints across 95 platforms** — plus two stateful families that are not counted in the endpoint total: **Monitors** (`/v1/monitors/*`, scheduled recipe runs with webhook delivery) and **Cohorts** (`/v1/cohorts/*`, audience-filtered mention search over a panel you upload).
+**Total: 827 endpoints across 95 platforms** — plus two stateful families that are not counted in the endpoint total: **Monitors** (`/v1/monitors/*`, scheduled recipe runs with webhook delivery) and **Cohorts** (`/v1/cohorts/*`, audience-filtered mention search over a panel you upload).
 
 ## Credit System
 
@@ -335,9 +335,9 @@ Every API call costs credits based on its complexity:
 | Tier | Cost | Endpoints | Examples |
 |------|------|-----------|----------|
 | **Standard** | 1 credit | 331 | Profiles, posts, search, comments, Naver corpora, GitHub, HN, Tavily, Perplexity, reference data |
-| **Advanced** | 5 credits | 183 | Audience demographics, ad libraries, trending, app data, retail catalogs, business/place reviews, Google + Naver trends, LinkedIn social graph + jobs, Instagram relationship/discovery data |
+| **Advanced** | 5 credits | 181 | Audience demographics, ad libraries, trending, app data, retail catalogs, business/place reviews, Google + Naver trends, LinkedIn social graph + jobs, Instagram relationship/discovery data |
 | **Premium** | 10 credits | 23 | Video transcripts, LinkedIn people/job search + reactions, app listings search, web agent jobs |
-| **Custom (flat / request-shaped)** | varies by request | 271 | Free discovery, fixed composites, per-row batches, per-probe AI visibility, per-page crawl and search, browser sessions, and recurring monitors |
+| **Custom (flat / request-shaped)** | varies by request | 292 | Free discovery, fixed composites, per-row batches, per-probe AI visibility, per-page crawl and search, browser sessions, and recurring monitors |
 
 ### Pricing
 
@@ -380,7 +380,7 @@ socialcrawl/
     ├── errors.md          # Every error code and what to do next
     ├── api-overview.md    # Auth, envelope, schemas, pagination, walks, caching, idempotency, events, notifications
     ├── cost-gate.md       # Mandatory request-level pricing formulas and preflight format
-    ├── pricing.md         # Exact credit cost and rule for every one of the 820 endpoints + credit packs
+    ├── pricing.md         # Exact credit cost and rule for every one of the 827 endpoints + credit packs
     ├── recipes.md         # Multi-step jobs with cost, pitfalls and code
     ├── codegen.md         # TypeScript and Python clients and the helper scripts
     ├── prism.md           # Cross-platform Prism composites, Discover and creator search (/v1/prism/*)

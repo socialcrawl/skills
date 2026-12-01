@@ -1,6 +1,6 @@
 # CommentList fields
 
-Every field the 32 field-mapped endpoints returning `CommentList` can carry, with paths exactly as returned (relative to the row; each endpoint's **Response** line says where its rows sit). One endpoint fills only some of them: its own section lists its top fields, fill rates, never-filled fields and opt-in fields.
+Every field the 33 field-mapped endpoints returning `CommentList` can carry, with paths exactly as returned (relative to the row; each endpoint's **Response** line says where its rows sit). One endpoint fills only some of them: its own section lists its top fields, fill rates, never-filled fields and opt-in fields.
 
 | Field | Type | Meaning |
 |---|---|---|
@@ -15,12 +15,13 @@ Every field the 32 field-mapped endpoints returning `CommentList` can carry, wit
 | `comment.ext.author_followers` | number\|null | The commenter's follower count as embedded in this row. Snapshot as of whenever the replies source saw the account, not a live figure. On X this is present on every `tweet/replies` row. |
 | `comment.ext.author_following` | number\|null | The commenter's following count as embedded in this row. Same snapshot caveat as `author_followers`. |
 | `comment.ext.author_headline` | string\|null | The commenter's profile headline. LinkedIn only. |
-| `comment.ext.author_id` | string\|null | The commenter's platform-native numeric user id, where the upstream exposes one. |
+| `comment.ext.author_id` | string\|null | The commenter's platform-native numeric user id, where the upstream exposes one. (with `include=author_ids` on some endpoints) |
 | `comment.ext.author_joined_at` | string\|null | (on some endpoints only when the fallback source serves) |
 | `comment.ext.author_karma` | number\|null | (on some endpoints only when the fallback source serves) |
 | `comment.ext.author_language` | string\|null | TikTok: the commenter's app language, for example `es`; filled by the first source, null on the backups. |
 | `comment.ext.author_location` | string\|null | Location the commenter set on their profile, as free text. X only. |
 | `comment.ext.author_posts_count` | number\|null | The commenter's post count as embedded in this row. Same snapshot caveat as `author_followers`. |
+| `comment.ext.author_profile_token` | string\|null | Facebook's `pfbid0...` profile token for a commenter with no public numeric id, case sensitive and the same on every page that lists them; null when the commenter has a numeric id (`comment.ext.author_id`). Never a username. Facebook only. (seen in a sample response) |
 | `comment.ext.author_region` | string\|null | TikTok: the commenter's account region, for example `MX`; filled by the first source, null on the backups. |
 | `comment.ext.author_sec_uid` | string\|null | TikTok's stable secUid for the commenter, the id TikTok's own user lookups take. TikTok. |
 | `comment.ext.author_type` | string\|null | Whether the commenter is a member (user) or a page (company). LinkedIn only. |
@@ -30,17 +31,17 @@ Every field the 32 field-mapped endpoints returning `CommentList` can carry, wit
 | `comment.ext.content_language` | string\|null | ISO 639-1 language tag for this comment, when the source reports one. X writes `zxx` / `und` for no linguistic content; those collapse to null. (on some endpoints only when the fallback source serves) |
 | `comment.ext.controversiality` | number\|null | Reddit's controversiality flag, 1 when up and down votes are roughly balanced and 0 otherwise. |
 | `comment.ext.creator_liked` | boolean\|null | TikTok: true when the video's creator liked the comment. |
-| `comment.ext.depth` | number\|null | Reddit comment nesting depth as the source reports it: 0 on a top-level comment, 1 on a direct reply, and so on. Present when the thread arrived flat and was re-nested into `replies[]`, so you can verify that nesting independently. |
+| `comment.ext.depth` | number\|null | Comment nesting depth as the source reports it: 0 on a top-level comment, 1 on a direct reply, and so on. On Reddit, present when the thread arrived flat and was re-nested into `replies[]`, so you can verify that nesting independently. On `/v1/facebook/post/comments/full`, the level Facebook shows the row at (0, 1 or 2; deeper answers show at 2 and `parent_id` names the exact comment they answer). |
 | `comment.ext.edited_at` | string\|null | When the comment was last edited, as an ISO 8601 UTC time. Null if it never was. (on some endpoints only when the fallback source serves) |
 | `comment.ext.expansion_token` | string\|null | Facebook comment expansion/paginator token: feeds `/v1/facebook/post/comment/replies` |
-| `comment.ext.feedback_id` | string\|null | Facebook comment feedback id: feeds `/v1/facebook/post/comment/replies` (only when the fallback source serves) |
+| `comment.ext.feedback_id` | string\|null | Facebook comment feedback id: feeds `/v1/facebook/post/comment/replies` (on some endpoints only when the fallback source serves) |
 | `comment.ext.has_previous_replies` | boolean\|null | Whether the thread has more replies than comment.replies carries. LinkedIn only. |
 | `comment.ext.ip_location` | string\|null | Province the commenter posted from. Xiaohongshu only, not a profile location. |
 | `comment.ext.is_channel_owner` | boolean\|null | `/v1/youtube/video/comments` and `/v1/youtube/video/comment/replies`: true when the video's own channel wrote the comment, false otherwise. (only when the fallback source serves) |
 | `comment.ext.is_edited` | boolean\|null | Whether the comment was edited. |
 | `comment.ext.is_submitter` | boolean\|null | Whether the commenter also wrote the post they are replying under: Reddit's OP badge and LinkedIn's Author badge. |
 | `comment.ext.language` | string\|null | TikTok: the comment's own language code, for example `en`. |
-| `comment.ext.media` | array | The stickers, GIFs, photos and videos attached to the comment, in order; null when it has none. A comment that is only a sticker or a GIF has `text: null` and its attachment here. Facebook only. |
+| `comment.ext.media` | array\|null | The stickers, GIFs, photos and videos attached to the comment, in order; null when it has none. A comment that is only a sticker or a GIF has `text: null` and its attachment here. Facebook only. |
 | `comment.ext.post_author` | string\|null | Username of the author of the parent post. (on some endpoints only when the fallback source serves) |
 | `comment.ext.post_comment_count` | number\|null | Number of comments on the parent post. (on some endpoints only when the fallback source serves) |
 | `comment.ext.post_flair` | string\|null | Link flair of the parent post. (on some endpoints only when the fallback source serves) |

@@ -1,6 +1,6 @@
 # SocialCrawl Reference Index
 
-Built from **95 platforms, 820 endpoints** - the Freshness Check in SKILL.md compares the live `data.stats` against these totals. Pick the platform row, open its file, read the TOC at the top, then only the section you need.
+Built from **95 platforms, 827 endpoints** - the Freshness Check in SKILL.md compares the live `data.stats` against these totals. Pick the platform row, open its file, read the TOC at the top, then only the section you need.
 
 ## Platforms
 
@@ -9,10 +9,10 @@ Built from **95 platforms, 820 endpoints** - the Freshness Check in SKILL.md com
 | Platform | Endpoints | Methods | Reference |
 |----------|-----------|---------|-----------|
 | TikTok | 39 | GET | [tiktok.md](tiktok.md) |
-| TikTok Shop | 6 | GET | [tiktokshop.md](tiktokshop.md) |
+| TikTok Shop | 11 | GET | [tiktokshop.md](tiktokshop.md) |
 | Instagram | 46 | GET | [instagram.md](instagram.md) |
 | YouTube | 32 | GET/POST | [youtube.md](youtube.md) |
-| Facebook | 34 | GET | [facebook.md](facebook.md) |
+| Facebook | 35 | GET | [facebook.md](facebook.md) |
 | Twitter/X | 28 | GET | [twitter.md](twitter.md) |
 | LinkedIn | 78 | GET | [linkedin.md](linkedin.md) |
 | Reddit | 16 | GET | [reddit.md](reddit.md) |
@@ -69,7 +69,7 @@ Built from **95 platforms, 820 endpoints** - the Freshness Check in SKILL.md com
 | Google News (news SERP search) | 1 | GET | [google_news.md](google_news.md) |
 | Finance (quotes, history, statements, options, news) | 8 | GET | [finance.md](finance.md) |
 | Economy (consumer, tourism + US federal spend, contracts, import records) | 5 | GET | [economy.md](economy.md) |
-| Google Trends (trending now, interest over time, rising) | 3 | GET | [google_trends.md](google_trends.md) |
+| Google Trends (trending now, interest over time, rising) | 4 | GET | [google_trends.md](google_trends.md) |
 | Naver (Korean search corpora, Data Lab trends, brief) | 21 | GET | [naver.md](naver.md) |
 
 **App stores:**
@@ -146,7 +146,7 @@ Built from **95 platforms, 820 endpoints** - the Freshness Check in SKILL.md com
 | Yandex | 2 | GET | [yandex.md](yandex.md) |
 | Zillow | 3 | GET | [zillow.md](zillow.md) |
 
-Prism endpoints (`/v1/prism/*`) fan out across many platforms and fold the legs into one report (URL lookup, comment harvesting, reputation, share-of-voice, AI consensus answers, crisis radar, creator vetting, video/app/product intelligence). A few composites keep their platform's own path (e.g. `{platform}/profile/full`, `reddit/omni-search`) and are documented in that platform's reference. Monitors (`/v1/monitors/*`) re-run any recipe on a cadence and deliver each result to a signed webhook. Cohorts (`/v1/cohorts/*` + `/v1/cohort-queries/*`) invert social listening: you upload a panel of public identities and ask which of *them* posted your keywords. Both are stateful resource families, **not** registry endpoints, so neither is part of the 820 count, and they use POST/PUT/PATCH/DELETE in addition to GET.
+Prism endpoints (`/v1/prism/*`) fan out across many platforms and fold the legs into one report (URL lookup, comment harvesting, reputation, share-of-voice, AI consensus answers, crisis radar, creator vetting, video/app/product intelligence). A few composites keep their platform's own path (e.g. `{platform}/profile/full`, `reddit/omni-search`) and are documented in that platform's reference. Monitors (`/v1/monitors/*`) re-run any recipe on a cadence and deliver each result to a signed webhook. Cohorts (`/v1/cohorts/*` + `/v1/cohort-queries/*`) invert social listening: you upload a panel of public identities and ask which of *them* posted your keywords. Both are stateful resource families, **not** registry endpoints, so neither is part of the 827 count, and they use POST/PUT/PATCH/DELETE in addition to GET.
 
 **Withdrawn platforms:** Brave Search, Shopify are registered but soft-disabled - every endpoint returns `503 SERVICE_UNAVAILABLE` and never bills, pending a re-source. Say withdrawn, not unsupported.
 
@@ -322,6 +322,7 @@ One line per endpoint for grep, not for reading: `grep -i transcript references/
 - GET facebook/post: details text comment share counts reactions breakdown media whether video photo author group posted
 - GET facebook/post/comment/replies: author name reply text count creation time comments pass response feedback expansion token
 - GET facebook/post/comments: commenter name comment text count reply creation time discussion feedback expansion token replies
+- GET facebook/post/comments/full: comment reply depth flat row names answers replies whole thread level
 - GET facebook/post/transcript: video spoken words minutes captions none transcription said photo text nothing transcribe check media subtitles
 - GET facebook/profile: public display name image bio follower count url quick snapshot pulling posts photos reels
 - GET facebook/profile/events: upcoming past title link start time venue city rendered line cancelled online flags covers
@@ -422,6 +423,7 @@ One line per endpoint for grep, not for reading: `grep -i transcript references/
 - GET google_shopping/reviews: product gathered across retailers retailer domain title text star rating images date shopper opinions ratings
 - GET google_shopping/sellers: product offering seller name domain base price tax shipping total rating condition availability compare
 - GET google_trends/explore: interest time five keywords dated points scored keyword plus average window size search term
+- GET google_trends/regions: interest region map five keywords row country metro area city inside keyword score leads
 - GET google_trends/rising: related queries searches keyword growth percentage top popularity score find breakout driving trend explore
 - GET google_trends/trending: now location country region trend search volume increase start end time categories related searches
 - GET gumtree/categories: category tree name seo slug parent children pick search filters omit
@@ -691,7 +693,7 @@ One line per endpoint for grep, not for reading: `grep -i transcript references/
 - GET prism/earliness: early term appeared platform trends ads relevant post date started whether exist gap days
 - GET prism/earned-media: brand footprint news tech press fresh web clips deduped ranked outlet coverage rollup deduplicated
 - GET prism/employer-brand: company people say working across reddit web youtube naver linkedin voice news plus tone
-- GET prism/find-accounts: turn person company name ranked candidate instagram tiktok linkedin threads youtube request match level
+- GET prism/find-accounts: turn person company name ranked candidate instagram tiktok linkedin threads youtube facebook request match
 - GET prism/format-lift: hook works creator measured against posts recent compares median small bucket leaves empty see
 - GET prism/handle-audit: should pull scores across platforms ranks best ones projects volume credit cost scored verdict
 - GET prism/investigate: bounded walk socialcrawl turns research goal trail searches profiles comments profile opens comment pulls
@@ -849,11 +851,16 @@ One line per endpoint for grep, not for reading: `grep -i transcript references/
 - GET tiktok/video/comment/replies: reply text author likes timestamps post comments pass together url expand thread
 - GET tiktok/video/screen-text: shown itself native stickers plus ocr cover frame burned editor captions caught too overlay subtitles transcript
 - GET tiktok/videos/popular: top board japan vietnam thailand indonesia metered credits plus video days rank lifetime window
+- GET tiktokshop/affiliates/search: find tiktok shop affiliate creators sales ranked gmv growth followers credits creator filtered market audience
+- GET tiktokshop/affiliates/similar: find tiktok shop promote products yours credits creator affiliate creators describe sales ranked gmv
 - GET tiktokshop/product: tiktok shop details price discount rating review count stock seller include credits adds description
+- GET tiktokshop/product/affiliates: find tiktok creators promote shop credits creator sales ranked gmv growth followers see drives audience
 - GET tiktokshop/product/reviews: tiktok shop star rating review text author timestamp buyers actually said since count through ratings
 - GET tiktokshop/products: tiktok shop listed storefront title cover images url price discount percent sold count review
 - GET tiktokshop/sales: tiktok shop units sold estimated market keyword top listings search compare much product sells
 - GET tiktokshop/search: tiktok shop products matching keyword canonical shape plus trust label shipping origin promotion badges
+- GET tiktokshop/shop/affiliates: find tiktok creators promote products credits creator product sales ranked gmv growth followers map audience
+- GET tiktokshop/user/sales: tiktok creator shop gmv days lifetime growth units sold views products promote credits charged
 - GET tiktokshop/user/showcase: tiktok products creator profile product object title price rating sold count images sku plus
 - GET tripadvisor/attraction: description star rating review count address phone coordinates opening hours destination rank photos attractions
 - GET tripadvisor/attraction/reviews: visitor star rating title text reviewer photos helpful votes publish date once attractions given ratings

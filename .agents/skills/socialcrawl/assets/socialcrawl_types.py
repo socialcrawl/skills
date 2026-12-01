@@ -66,6 +66,85 @@ class AuthorExtBioLinksItem(TypedDict, total=False):
     url: Optional[str]
     link_type: Optional[str]
 
+class AuthorExtShopSales(TypedDict, total=False):
+    sales_market: Optional[str]
+    period_days: Optional[float]
+    gmv_usd_7d: Optional[float]
+    gmv_usd_30d: Optional[float]
+    gmv_usd_90d: Optional[float]
+    lifetime_gmv_usd: Optional[float]
+    gmv_growth_pct_7d: Optional[float]
+    gmv_growth_pct_30d: Optional[float]
+    gmv_growth_pct_90d: Optional[float]
+    previous_period_gmv_usd: Optional[float]
+    units_sold: Optional[float]
+    gpm_usd: Optional[float]
+    avg_item_price_usd: Optional[float]
+    min_item_price_usd: Optional[float]
+    max_item_price_usd: Optional[float]
+    products_promoted: Optional[float]
+    shops_promoted: Optional[float]
+    promoted_product_categories: Optional[List[str]]
+    last_promotion_date: Optional[str]
+    commerce_user: Optional[bool]
+    seller: Optional[bool]
+    commerce_category: Optional[str]
+    data_through: Optional[str]
+
+class AuthorExtShopProductsItem(TypedDict, total=False):
+    product_id: Optional[str]
+    name: Optional[str]
+    url: Optional[str]
+    shop_name: Optional[str]
+    seller_id: Optional[str]
+    price_usd: Optional[float]
+    videos: Optional[float]
+    last_promoted_date: Optional[str]
+    units_sold_7d: Optional[float]
+    units_sold_30d: Optional[float]
+    units_sold_90d: Optional[float]
+    gmv_usd_7d: Optional[float]
+    gmv_usd_30d: Optional[float]
+    gmv_usd_90d: Optional[float]
+
+class AuthorExtInsightsContactsItemVerification(TypedDict, total=False):
+    syntax: bool
+    mx: Optional[bool]
+    disposable: bool
+    role_account: bool
+
+class AuthorExtInsightsContactsItemSourcesItem(TypedDict, total=False):
+    tier: Literal["bio", "bio_link", "caption", "external_url", "about", "instagram_panel", "video_description", "link_in_bio", "website", "button"]
+    url: str
+    snippet: str
+    first_seen: str
+    last_seen: str
+
+class AuthorExtInsightsContactsItem(TypedDict, total=False):
+    kind: Literal["email"]
+    value: str
+    role: Literal["own", "management", "agency"]
+    confidence: float
+    provenance: Literal["published", "gated_reveal"]
+    verification: AuthorExtInsightsContactsItemVerification
+    sources: List[AuthorExtInsightsContactsItemSourcesItem]
+
+class AuthorExtInsights(TypedDict, total=False):
+    follower_growth_90d_pct: Optional[float]
+    view_growth_90d_pct: Optional[float]
+    likes_growth_90d_pct: Optional[float]
+    post_count_growth_90d_pct: Optional[float]
+    median_views: Optional[float]
+    median_likes: Optional[float]
+    median_comments: Optional[float]
+    gender: Optional[str]
+    primary_language: Optional[str]
+    languages_spoken: Optional[List[str]]
+    family_friendly: Optional[bool]
+    private: Optional[bool]
+    last_posted_at: Optional[str]
+    contacts: Optional[List[AuthorExtInsightsContactsItem]]
+
 class AuthorExtBroadcastChannelsItem(TypedDict, total=False):
     title: Optional[str]
     member_count: Optional[float]
@@ -297,6 +376,8 @@ class AuthorExt(TypedDict, total=False):
     youtube_channel_id: Optional[str]
     twitter_handle: Optional[str]
     public_email_verified: Optional[bool]
+    public_email_in_description: Optional[bool]
+    public_email_fresh: Optional[bool]
     public_phone_source: Optional[str]
     similar_source: Optional[str]
     instagram_username: Optional[str]
@@ -311,6 +392,9 @@ class AuthorExt(TypedDict, total=False):
     has_highlights: Optional[bool]
     threads_username: Optional[str]
     latest_story_at: Optional[str]
+    shop_sales: Optional[AuthorExtShopSales]
+    shop_products: Optional[List[AuthorExtShopProductsItem]]
+    insights: Optional[AuthorExtInsights]
     broadcast_channels: Optional[List[AuthorExtBroadcastChannelsItem]]
     creator_marketplace: Optional[bool]
     verification_label: Optional[str]
@@ -1610,6 +1694,12 @@ class AudienceAudienceLocationsItem(TypedDict, total=False):
     count: int
     percentage: str
 
+class AudienceCountriesItem(TypedDict, total=False):
+    country_code: str
+    country: str
+    count: int
+    share: float
+
 class AudienceAudienceAgesItem(TypedDict, total=False):
     key: str
     percentage: float
@@ -1624,6 +1714,9 @@ class AudienceAudienceStatesItem(TypedDict, total=False):
 
 class Audience(TypedDict, total=False):
     audienceLocations: Optional[List[AudienceAudienceLocationsItem]]
+    countries: Optional[List[AudienceCountriesItem]]
+    n: Optional[int]
+    basis: Optional[str]
     audienceAges: Optional[List[AudienceAudienceAgesItem]]
     audienceGenders: Optional[List[AudienceAudienceGendersItem]]
     audienceStates: Optional[List[AudienceAudienceStatesItem]]

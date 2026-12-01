@@ -477,10 +477,10 @@ curl -G "https://www.socialcrawl.dev/v1/jobs/linkedin/organizations" \
 
 ## GET /v1/jobs/linkedin/search - 10 credits (premium)
 
-Returns LinkedIn job listings matching a keyword and optional location, date, employment type, experience, workplace, or company-id filters. Each row has job id, title, company, location, posting date, and listing URL. Pass an id to GET /v1/jobs/linkedin for the full description. Page 2 with the cursor from page 1.
+Returns LinkedIn job listings matching a keyword and optional location, date, employment type, experience, workplace, or company-id filters. Each row has job id, title, company, location, posting date, and listing URL. Pass an id to GET /v1/jobs/linkedin for the full description. Page 2 with the cursor from page 1. When a backup source answers a keyword and location search, job.url is LinkedIn's short job link, and job.company.url and job.ext.linkedin_company_name are null.
 
 **Use when** you want to search LinkedIn openings with location, date, employment type, experience, workplace, or company-id filters, then pass an id to linkedin.
-**Cost** cache 120 s
+**Cost** cache 120 s · multi-source (billed once)
 **Empty results** An upstream 404 means "zero items", not "not found" - you get `200 {items: []}` and a refund.
 **Paging** cursor · ≈10/page (observed once) · depth unknown · N items ≈ ceil(N/10) x 10 credits · typical 1.1-2.9 s
 

@@ -105,7 +105,7 @@ Returns what a country is playing most on Apple Music right now: the Top Songs, 
 - `country` (optional, string) - Country as an ISO 3166-1 alpha-2 code, in any case (`us`, `DE`, `kr`). Apple Music publishes a chart for most countries where it is sold; one it does not is rejected with a free 400. `uk` is read as `gb`. Defaults to `us`. · e.g. `de`
 - `type` (optional, enum: songs | albums | music-videos | playlists) - Which chart: `songs` (the default), `albums`, `music-videos` or `playlists`. · e.g. `songs`
 - `limit` (optional, integer, 1-100) - How many chart positions to return, from the top, 1 to 100. Defaults to 50. · e.g. `10`
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the answer, which is one page with no next page. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `until` → [date window](api-overview.md#date-window-since-until)
 
 **Response** `PostList` rows at `data.items[]`, each `{ computed, post }` ([full schema](schemas/PostList.md))

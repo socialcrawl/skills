@@ -109,7 +109,7 @@ Returns top-level comments on a Douyin video: text, commenter, like count, reply
 
 - `url` (required) - Douyin video URL or the bare numeric aweme ID. · e.g. `https://www.douyin.com/video/7681266289940544369`
 - `limit` (optional, integer, 1-100) - Comments to return, 1 to 100. Default 20. Each comment costs 1 credit and you are charged only for comments returned.
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the answer, which is one page with no next page. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `until` → [date window](api-overview.md#date-window-since-until)
 
 **Response** `CommentList` rows at `data.items[]`, each `{ comment, computed }` ([full schema](schemas/CommentList.md))
@@ -188,7 +188,7 @@ Returns a Douyin creator's recent videos with caption, likes, comments, shares, 
 - `limit` (optional, integer, 1-25) - Rows to return, 1 to 25. Default 10. Each row costs 5 credits and you are charged only for rows returned.
 - `recent_days` (optional, integer, 1-3650) - Only return videos published in the last N days. Leave unset for the newest regardless of age.
 - `exclude_pinned` (optional, boolean) - Set true to skip videos pinned to the top of the profile, which can be old.
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the answer, which is one page with no next page. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `until` → [date window](api-overview.md#date-window-since-until)
 
 **Constraints**
@@ -233,7 +233,7 @@ Returns Douyin videos matching a keyword: caption, creator, likes, comments, sha
 - `sort` (optional, enum: relevance | most_liked | latest) - Result ordering: relevance, most_liked, or latest. Default relevance.
 - `published` (optional, enum: all | day | week | half_year) - Recency window: all, day, week, or half_year. Default all.
 - `duration` (optional, enum: all | under_1m | one_to_five_m | over_5m) - Length filter: all, under_1m, one_to_five_m, or over_5m. Default all.
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the answer, which is one page with no next page. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `until` → [date window](api-overview.md#date-window-since-until)
 
 **Response** `PostList` rows at `data.items[]`, each `{ computed, post }` ([full schema](schemas/PostList.md))

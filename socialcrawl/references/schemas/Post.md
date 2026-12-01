@@ -286,5 +286,5 @@ Every field the 48 field-mapped endpoints returning `Post` can carry, with paths
 | `post.flags.pinned` | boolean\|null | Pinned-to-profile flag (null when platform does not surface) |
 | `post.flags.spoiler` | boolean\|null | Spoiler flag (null when platform does not surface) (seen in a sample response) |
 | `post.id` | string | Platform-specific post ID (always a string; numeric upstream IDs are stringified) |
-| `post.published_at` | string\|number\|null | Post creation timestamp as an ISO 8601 UTC string. When the upstream sent a Unix epoch it is converted here and the raw epoch is preserved under `post.ext.published_at_epoch` for one deprecation cycle. (with `include=first_shown` on some endpoints) (on some endpoints only when the fallback source serves) |
-| `post.url` | string\|null | Direct URL to the post on the source platform (on some endpoints only when the fallback source serves) |
+| `post.published_at` | string\|number\|null | Post creation timestamp as an ISO 8601 UTC string. When the upstream sent a Unix epoch it is converted here and the raw epoch is preserved under `post.ext.published_at_epoch` for one deprecation cycle. (with `include=first_shown` on some endpoints) |
+| `post.url` | string\|null | Direct URL to the post on the source platform |

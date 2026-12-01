@@ -184,7 +184,7 @@ Returns the whole comment tree for a story under `data.items[]`, in the unified 
 
 - `id` (optional, string) - HN story id (the numeric `objectID`). Send id or url. · e.g. `8863`
 - `url` (optional, string) - The story's Hacker News permalink, for example https://news.ycombinator.com/item?id=8863 (each row's `post.url`). Send id or url.
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the answer, which is one page with no next page. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `until` → [date window](api-overview.md#date-window-since-until)
 
 **Constraints**

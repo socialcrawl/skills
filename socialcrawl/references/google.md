@@ -205,7 +205,7 @@ Returns the Google Maps reviews one reviewer has written, across every place the
 - `limit` (optional, integer, 1-200) - How many reviews to return, from 1 to 200 (default 100), newest first. The price is the same at any limit. · e.g. `50`
 - `language` (optional, string) - Language for review labels and place names, for example en or fr (default en).
 - `country` (optional, string) - Two-letter country for localisation, for example us or fr.
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the answer, which is one page with no next page. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `label` (sentiment | issue | reports | incentivized | injection; paid: reports, incentivized, injection) · `label_evidence` (1) · `reports` → [labels](api-overview.md#labels-relevance-and-quality); `until` → [date window](api-overview.md#date-window-since-until)
 
 **Constraints**
@@ -251,7 +251,7 @@ Returns reviews of a place aggregated from the Google reviews element, not only 
 - `location_name` (optional, string) - Geographic context as 'City,Region,Country'.
 - `language_name` (optional, string) - Result language (default 'English').
 - `depth` (optional, integer) - Number of reviews to return (default 20, step 20, max 1000).
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the answer, which is one page with no next page. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `label` (sentiment | issue | reports | incentivized | injection; paid: reports, incentivized, injection) · `label_evidence` (1) · `reports` → [labels](api-overview.md#labels-relevance-and-quality); `until` → [date window](api-overview.md#date-window-since-until)
 
 **Constraints**
@@ -432,7 +432,7 @@ Returns the community Q&A on a Google Business Profile: each question and its an
 - `location_name` (optional, string) - Geographic context as 'City,Region,Country'.
 - `language_name` (optional, string) - Result language (default 'English').
 - `depth` (optional, integer) - Number of questions to return (default 20).
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the answer, which is one page with no next page. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `until` → [date window](api-overview.md#date-window-since-until)
 
 **Constraints**
@@ -599,7 +599,7 @@ Returns the owner-published posts (updates) on a Google Business Profile: text, 
 - `cid` (optional, string) - Google customer id (cid) of the business.
 - `location_name` (optional, string) - Geographic context as 'City,Region,Country'.
 - `language_name` (optional, string) - Result language (default 'English').
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the answer, which is one page with no next page. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `until` → [date window](api-overview.md#date-window-since-until)
 
 **Constraints**

@@ -10,6 +10,7 @@ import json
 import math
 import os
 import random
+import re
 import ssl
 import subprocess
 import sys
@@ -124,11 +125,33 @@ def load_catalogue() -> dict | None:
     return cat
 
 
+# Git Bash (MSYS) turns an argument that starts with `/` into a Windows path, so `/v1/tiktok/profile`
+# arrives as `C:/Program Files/Git/v1/tiktok/profile`.
+MSYS_REWRITE_HINT = (
+    "Git Bash rewrote the leading slash into a Windows path; drop the leading slash "
+    "(tiktok/profile) or set MSYS_NO_PATHCONV=1"
+)
+_DRIVE_PATH = re.compile(r"^[A-Za-z]:[\\/]")
+# The first separator sits in its own group so the pattern never holds a close bracket
+# followed by an open parenthesis, which the skill's markdown link check reads as a link.
+_MSYS_V1_PREFIX = re.compile(r"^[A-Za-z]:(?:[\\/])(?:[^\\/]*[\\/])*?v1[\\/]")
+
+
+def strip_msys_prefix(raw: str) -> str:
+    """`C:/Program Files/Git/v1/tiktok/profile` -> `tiktok/profile`; anything else is returned as is."""
+    return _MSYS_V1_PREFIX.sub("", raw.strip(), count=1)
+
+
+def is_msys_rewrite(raw: str) -> bool:
+    """A drive-letter path: no endpoint id starts like one."""
+    return bool(_DRIVE_PATH.match(raw.strip()))
+
+
 def normalize_id(raw: str) -> str:
-    s = raw.strip()
-    if s.startswith("/v1/"):
-        s = s[4:]
-    return s.strip("/")
+    s = strip_msys_prefix(raw).strip("/")
+    while s == "v1" or s.startswith("v1/"):
+        s = s[3:].lstrip("/")
+    return s
 
 
 def find_endpoint(cat: dict | None, endpoint_id: str, method: str | None = None) -> dict | None:

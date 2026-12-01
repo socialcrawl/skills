@@ -140,7 +140,7 @@ Returns a unified ReviewList for a Google Shopping product, aggregated across re
 - `depth` (optional, integer) - Number of reviews to retrieve (default 10, multiples of 10, max 8000).
 - `country` (optional, string) - Country as an ISO code ('US', 'GB') or full name ('United States'). Defaults to United States.
 - `language` (optional, string) - Language code. Defaults to en.
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the answer, which is one page with no next page. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `label` (sentiment | issue | reports | incentivized | injection; paid: reports, incentivized, injection) · `label_evidence` (1) · `reports` → [labels](api-overview.md#labels-relevance-and-quality); `until` → [date window](api-overview.md#date-window-since-until)
 
 **Constraints**

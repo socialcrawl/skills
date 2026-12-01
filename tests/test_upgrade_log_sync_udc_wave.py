@@ -263,9 +263,12 @@ class YouTubeRows(NoteCase):
 
     def test_api_329_email_route_and_no_false_queue(self) -> None:
         s = section("GET", "youtube/channel/about")
-        for fragment in ("public_email_via", "public_email_verified", "bannerExternalUrl"):
+        for fragment in ("public_email_via", "bannerExternalUrl"):
             with self.subTest(fragment=fragment):
                 self.assertIn(fragment, s)
+        # `public_email_verified` moved behind the section's "+N more" list when
+        # two leaves were added (API-452); the Author schema still names it.
+        self.assertIn("`author.ext.public_email_verified`", ref("schemas/Author.md"))
         self.assertNotIn("backup_queued", s)
         # Batch 2 generates what the two email leaves mean.
         authors = ref("schemas/Author.md")

@@ -124,7 +124,7 @@ Returns recent news articles for one financial instrument as a unified NewsArtic
 
 - `keyword` (required) - Instrument ticker. A bare symbol ('AAPL', '005930.KS') or the 'TICKER:EXCHANGE' form from ticker-search ('AAPL:NASDAQ'); the exchange suffix is ignored. · e.g. `AAPL`
 - `limit` (optional, integer, 1-50) - Maximum articles to return, 1 to 50. Defaults to the upstream batch size.
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the answer, which is one page with no next page. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `until` → [date window](api-overview.md#date-window-since-until)
 
 **Response** `NewsArticleList` rows at `data.items[]`, each `{ article }` ([full schema](schemas/NewsArticleList.md))

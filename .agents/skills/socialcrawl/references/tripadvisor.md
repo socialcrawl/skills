@@ -81,7 +81,7 @@ Returns a unified ReviewList of visitor reviews for a TripAdvisor attraction, ke
 - `url_path` (required) - The TripAdvisor `url_path` of the attraction, or a full TripAdvisor attraction URL. · e.g. `Attraction_Review-g60763-d105127-Reviews-Central_Park-New_York_City_New_York.html`
 - `depth` (optional, integer) - Number of reviews to retrieve (default 20). Up to 40 costs 1 credit, as before; above 40, up to 500 in one call, the reviews are read 20 at a time, newest first, and it costs 1 credit per started 80 reviews returned (200 reviews: 3 credits). A request with a `language` other than English returns up to 40. · e.g. `20`
 - `language` (optional, string) - Review language code, e.g. 'en'.
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the answer, which is one page with no next page. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `label` (sentiment | issue | reports | incentivized | injection; paid: reports, incentivized, injection) · `label_evidence` (1) · `reports` → [labels](api-overview.md#labels-relevance-and-quality); `until` → [date window](api-overview.md#date-window-since-until)
 
 **Constraints**
@@ -228,7 +228,7 @@ Returns a unified ReviewList of passenger reviews for a TripAdvisor cruise ship,
 - `url_path` (required) - The TripAdvisor cruise `url_path`, or a full TripAdvisor cruise URL. · e.g. `Cruise_Review-d15691642-Reviews-MSC_Seaside`
 - `depth` (optional, integer) - Number of reviews to retrieve (default 20, max 40). · e.g. `20`
 - `language` (optional, string) - Review language code, e.g. 'en'.
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the answer, which is one page with no next page. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `label` (sentiment | issue | reports | incentivized | injection; paid: reports, incentivized, injection) · `label_evidence` (1) · `reports` → [labels](api-overview.md#labels-relevance-and-quality); `until` → [date window](api-overview.md#date-window-since-until)
 
 **Constraints**
@@ -431,7 +431,7 @@ Returns a unified ReviewList of diner reviews for a TripAdvisor restaurant, keye
 - `url_path` (required) - The TripAdvisor `url_path` of the restaurant, or a full TripAdvisor restaurant URL. · e.g. `Restaurant_Review-g187147-d14039269-Reviews-Can_Alegria_Paris-Paris_Ile_de_France.html`
 - `depth` (optional, integer) - Number of reviews to retrieve (default 20). Up to 40 costs 1 credit, as before; above 40, up to 500 in one call, the reviews are read 20 at a time, newest first, and it costs 1 credit per started 80 reviews returned (200 reviews: 3 credits). A request with a `language` other than English returns up to 40. · e.g. `20`
 - `language` (optional, string) - Review language code, e.g. 'en'.
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the answer, which is one page with no next page. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `label` (sentiment | issue | reports | incentivized | injection; paid: reports, incentivized, injection) · `label_evidence` (1) · `reports` → [labels](api-overview.md#labels-relevance-and-quality); `until` → [date window](api-overview.md#date-window-since-until)
 
 **Constraints**

@@ -116,7 +116,7 @@ Fetches up to 100 videos for a Twitch user: id, slug, URL, embed URL, title, vie
 - `handle` (required) - Twitch username. · e.g. `ishowspeed`
 - `filter_by` (optional, enum: HIGHLIGHT | UPLOAD) - Filter the returned videos by type: `HIGHLIGHT` or `UPLOAD`. (Archived past broadcasts are not currently available upstream.)
 - `sort_by` (optional, enum: TIME | VIEWS) - Sort order: `TIME` (newest first) or `VIEWS`.
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the answer, which is one page with no next page. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `until` → [date window](api-overview.md#date-window-since-until)
 
 **Response** `PostList` rows at `data.items[]`, each `{ computed, post }` ([full schema](schemas/PostList.md))

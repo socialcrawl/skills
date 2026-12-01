@@ -223,7 +223,7 @@ Returns the most recent tweets posted inside a Twitter/X community, each with th
 **Query params**
 
 - `url` (required) - Full URL of the Twitter/X community, in the form https://x.com/i/communities/{id} · e.g. `https://x.com/i/communities/1926186499399139650`
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the answer, which is one page with no next page. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `until` → [date window](api-overview.md#date-window-since-until)
 
 **Response** `PostList` rows at `data.items[]`, each `{ computed, post }` ([full schema](schemas/PostList.md))
@@ -780,7 +780,7 @@ Returns the thread an X post belongs to: the author's opening post and every pos
 
 - `url` (optional, string) - The link to any post in the thread, for example https://x.com/NASA/status/2118397868562071609. · e.g. `https://x.com/NASA/status/2118397868562071609`
 - `id` (optional, string) - The post's numeric id, instead of url.
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the answer, which is one page with no next page. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `until` → [date window](api-overview.md#date-window-since-until)
 
 **Constraints**

@@ -164,7 +164,7 @@ curl -G "https://www.socialcrawl.dev/v1/amazon/product-search" \
 
 ## GET /v1/amazon/reviews - 5-9 credits (request-shaped)
 
-Returns Amazon's top customer reviews for a product (by ASIN), usually 10 per call. Each review carries the full text, star rating, reviewer, verified-purchase flag, helpful-vote count, publish date, and any review images. A product with no reviews returns a refunded empty list. On the Mexico store (country=MX) a listed product can occasionally come back as not found; retry once. A product that does not exist takes up to about 50s to come back as a refunded not-found, so use a 60s timeout.
+Returns Amazon's top customer reviews for a product (by ASIN), usually 10 per call: Amazon shows 10 reviews per product without sign-in, so there is no page 2, and `data.total` is the product's full review count, with `_warnings` saying so. Each review carries the full text, star rating, reviewer, verified-purchase flag, helpful-vote count, publish date, and any review images. A product with no reviews returns a refunded empty list. On the Mexico store (country=MX) a listed product can occasionally come back as not found; retry once. A product that does not exist takes up to about 50s to come back as a refunded not-found, so use a 60s timeout.
 
 **Use when** you want what shoppers wrote about an ASIN. This is one page of on-page reviews, not a full review crawl. **Not for** a rating comparison across shops with themed pros and cons (prism/product-reviews) or whether the ratings look genuine (prism/review-integrity).
 **Cost** price moves with `label` · cache 300 s · multi-source (billed once)
@@ -175,7 +175,7 @@ Returns Amazon's top customer reviews for a product (by ASIN), usually 10 per ca
 
 - `asin` (required) - 10-character Amazon ASIN (the product identifier). · e.g. `B0BTYCRJSS`
 - `country` (optional, enum: US | GB | CA | DE | FR | IT | ES | JP | IN | MX | BR | AU | NL) - Amazon marketplace as an ISO 3166-1 alpha-2 country code (default US). Supported: US, GB, CA, DE, FR, IT, ES, JP, IN, MX, BR, AU, NL. Amazon shows reviews across a product's whole variant family, so a review row can originate from a sibling ASIN; review.entity_id is always the ASIN you requested. · e.g. `US`
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the answer, which is one page with no next page. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `label` (sentiment | issue | reports | incentivized | injection; paid: reports, incentivized, injection) · `label_evidence` (1) · `reports` → [labels](api-overview.md#labels-relevance-and-quality); `until` → [date window](api-overview.md#date-window-since-until)
 
 **Constraints**

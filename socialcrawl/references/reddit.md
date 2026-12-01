@@ -252,7 +252,7 @@ Returns the comments one Reddit account has written, newest first, read from the
 - `handle` (required) - Reddit username without the u/ prefix. Case-insensitive. · e.g. `spez`
 - `limit` (optional, integer, 1-100) - How many comments to return, 1-100, default 25. This is a depth control, not a page size: a higher limit reaches further back into the account's history at the same speed.
 - `before` (optional, string) - Only return comments older than this date (YYYY-MM-DD). Use it to walk a long history in windows instead of raising limit.
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off the answer, which is one page with no next page. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `label` (sentiment | spam | question | purchase_intent | complaint | toxic | low_quality | injection; paid: spam, toxic, low_quality, injection) · `exclude` (spam | low_quality) · `label_evidence` (1) → [labels](api-overview.md#labels-relevance-and-quality); `until` → [date window](api-overview.md#date-window-since-until)
 
 **Constraints**

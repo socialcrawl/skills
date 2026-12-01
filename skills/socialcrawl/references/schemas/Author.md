@@ -1,6 +1,6 @@
 # Author fields
 
-Every field the 47 field-mapped endpoints returning `Author` can carry, with paths exactly as returned (relative to the row; each endpoint's **Response** line says where its rows sit). One endpoint fills only some of them: its own section lists its top fields, fill rates, never-filled fields and opt-in fields.
+Every field the 48 field-mapped endpoints returning `Author` can carry, with paths exactly as returned (relative to the row; each endpoint's **Response** line says where its rows sit). One endpoint fills only some of them: its own section lists its top fields, fill rates, never-filled fields and opt-in fields.
 
 | Field | Type | Meaning |
 |---|---|---|
@@ -157,6 +157,8 @@ Every field the 47 field-mapped endpoints returning `Author` can carry, with pat
 | `author.ext.programming_language` | string\|null | The repository's main programming language as GitHub detects it, for example TypeScript. Null when GitHub detected none. GitHub only. |
 | `author.ext.pronoun` | string\|null | The pronouns the member shows, for example she/her. Null when none. |
 | `author.ext.public_email` | string\|null | The public contact address the account publishes, or null. On instagram/profile/about it is the address on the account's contact panel, and the first address in the bio only when the panel has none. On instagram/profile it is the first address in the bio. |
+| `author.ext.public_email_fresh` | boolean\|null | youtube/channel/about: true when the button address was read live for this request, false when it came from an earlier read of the same button made before this request. Null when the read that answered does not report it, for an address answered from an earlier call (see `author.ext.public_email_revealed_at`), for an `about` address and when there is no address. |
+| `author.ext.public_email_in_description` | boolean\|null | youtube/channel/about: true when the button address in `author.ext.public_email` is also written in the channel's own description, false when it is not. Null when the read that answered does not report it, for an address answered from an earlier call (see `author.ext.public_email_revealed_at`), for an `about` address and when there is no address. |
 | `author.ext.public_email_repeat` | boolean\|null | youtube/channel/about with `unique_emails=true`: true when this account was already charged for this address, on this channel or another, so this call is free; false when this call charged it. Null without `unique_emails=true`, and when there is no address. |
 | `author.ext.public_email_revealed_at` | string\|null | youtube/channel/about: when the address behind the View email address button was read (ISO 8601, UTC). The time of this call for a fresh read, an earlier time when the address was answered from an earlier read. Null for an `about` address and when there is no address. |
 | `author.ext.public_email_verified` | boolean\|null | youtube/channel/about: true when the mailbox behind `author.ext.public_email` was confirmed to accept mail, false when it was found not to, and null when it was not checked on this call (an address from the About tab, or one answered from an earlier lookup) or there is no address. |
@@ -171,8 +173,11 @@ Every field the 47 field-mapped endpoints returning `Author` can carry, with pat
 | `author.ext.rules` | array\|null | The community's rules. (on some endpoints only when the fallback source serves) |
 | `author.ext.rules_status` | string | Whether the rules are in this answer: listed, or not_reported when the source sent none, which does not mean the community has no rules. Reddit community details only. |
 | `author.ext.rules_text` | string\|null | The community rules as one newline separated text block. Reddit only. |
+| `author.ext.sec_uid` | string\|null | tiktok/profile: the account's `sec_uid`, which `user_id` also accepts. |
 | `author.ext.section_totals` | object\|null | The source's own count for each profile section. It can exceed the length of a section list, so trust this for a count. |
 | `author.ext.services` | array\|null |  |
+| `author.ext.shop_products` | array\|null | tiktokshop/user/sales: up to 100 products the creator promotes, each with id, name, link, shop, seller id, price, videos, last promotion date, and this creator's units sold and GMV of it over 7, 30 and 90 days. |
+| `author.ext.shop_sales` | object\|null | tiktokshop/user/sales: the creator's TikTok Shop sales in `sales_market` (USD): GMV for 7, 30 and 90 days and lifetime, growth on the period before each, and for `period_days` the units sold, GMV per 1,000 views and the previous period's GMV; item prices, products and shops promoted, categories, last promotion date, commerce and seller flags, and `data_through`, the last day covered. |
 | `author.ext.signup_source` | string\|null |  |
 | `author.ext.similar_pages` | array\|null | The company pages LinkedIn shows as similar to this one, with `include=related` on `linkedin/company`. Null without it, and when the page lists none. (with `include=related` on some endpoints) |
 | `author.ext.social_links` | array\|null | Social profiles linked from the account. |

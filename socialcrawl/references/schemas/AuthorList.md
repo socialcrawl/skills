@@ -1,6 +1,6 @@
 # AuthorList fields
 
-Every field the 46 field-mapped endpoints returning `AuthorList` can carry, with paths exactly as returned (relative to the row; each endpoint's **Response** line says where its rows sit). One endpoint fills only some of them: its own section lists its top fields, fill rates, never-filled fields and opt-in fields.
+Every field the 50 field-mapped endpoints returning `AuthorList` can carry, with paths exactly as returned (relative to the row; each endpoint's **Response** line says where its rows sit). One endpoint fills only some of them: its own section lists its top fields, fill rates, never-filled fields and opt-in fields.
 
 | Field | Type | Meaning |
 |---|---|---|
@@ -82,6 +82,9 @@ Every field the 46 field-mapped endpoints returning `AuthorList` can carry, with
 | `author.ext.search_hit.matched_urls` | array | Every distinct URL the search matched for this channel, in order. Telegram only. |
 | `author.ext.search_hit.snippet` | string\|null | The hit text as the search index showed it. It is not the account's own description. |
 | `author.ext.search_hit.title` | string\|null | The hit title as the search index showed it. It is not the account's own name. |
+| `author.ext.sec_uid` | string\|null | tiktok/profile: the account's `sec_uid`, which `user_id` also accepts. |
+| `author.ext.shop_products` | array\|null | tiktokshop/user/sales: up to 100 products the creator promotes, each with id, name, link, shop, seller id, price, videos, last promotion date, and this creator's units sold and GMV of it over 7, 30 and 90 days. |
+| `author.ext.shop_sales` | object\|null | tiktokshop/user/sales: the creator's TikTok Shop sales in `sales_market` (USD): GMV for 7, 30 and 90 days and lifetime, growth on the period before each, and for `period_days` the units sold, GMV per 1,000 views and the previous period's GMV; item prices, products and shops promoted, categories, last promotion date, commerce and seller flags, and `data_through`, the last day covered. |
 | `author.ext.similar_pages` | array\|null | The company pages LinkedIn shows as similar to this one, with `include=related` on `linkedin/company`. Null without it, and when the page lists none. |
 | `author.ext.specialities` | array\|null | Specialities the company lists. |
 | `author.ext.tagline` | string\|null | The page tagline. |

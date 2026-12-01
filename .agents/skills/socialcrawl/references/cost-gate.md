@@ -214,6 +214,9 @@ Bound the spend with the row cap param where the endpoint offers one — on thos
 | `GET /v1/facebook/group/events` | `include=details` | 1 | 1 | 9 | **9** | up to 8 rows; `limit` is not a row cap |
 | `GET /v1/facebook/marketplace/item` | `include=vehicle` | 1 | 1 | 2 | **2** | up to 1 rows; `limit` is not a row cap |
 | `GET /v1/facebook/post` | `include=group` | 1 | 1 | 2 | **2** | up to 1 rows; `limit` is not a row cap |
+| `GET /v1/facebook/post/comment/replies` | `include=author_ids` | 1 | 1 | 51 | **51** | up to 50 rows; `limit` is not a row cap |
+| `GET /v1/facebook/post/comments` | `include=author_ids` | 1 | 1 | 51 | **51** | up to 50 rows; `limit` is not a row cap |
+| `GET /v1/facebook/post/comments/full` | `include=author_ids` | 1 | 1 | 101 | **101** | up to 100 rows; `limit` is not a row cap |
 | `GET /v1/facebook/profile` | `include=details` | 1 | 0 | 1 | **1** | up to 1 rows; `limit` is not a row cap |
 | `GET /v1/facebook/profile/events` | `include=details` | 1 | 1 | 9 | **9** | up to 8 rows; `limit` is not a row cap |
 | `GET /v1/facebook/profile/photos` | `include=details` | 1 | 1 | 9 | **9** | up to 8 rows; `limit` is not a row cap |

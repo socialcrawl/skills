@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CANONICAL = Path(os.environ.get("SOCIALCRAWL_SKILL_ROOT") or ROOT / ".agents" / "skills" / "socialcrawl")
 REFS = CANONICAL / "references"
 
-SYNC_CURSOR = "API-444"
+SYNC_CURSOR = "API-475"
 
 # Rows the skill has nothing to say about, with the reason.
 NOT_SKILL_SURFACE = {
@@ -374,6 +374,11 @@ class HeldSurfacesStayOut(SkillCase):
                 # prism/creators keeps its own contact options (not API-074).
                 for method in ("GET", "POST"):
                     text = text.replace(section(method, "prism/creators"), "")
+                # prism/profiles names `author.ext.contacts[]` only as the shape of
+                # `author.ext.insights.contacts` (API-451, live with no hold); every
+                # other held fragment stays guarded in its section.
+                profiles = section("POST", "prism/profiles")
+                text = text.replace(profiles, profiles.replace("`author.ext.contacts[]`", ""))
             if path.name == "endpoints.json":
                 # Each entry carries its resolved rule, so the shared table can go.
                 cat = endpoint_catalogue()
