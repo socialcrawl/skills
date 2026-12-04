@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-04 (listening insights, team billing, Discover resume)
+
+- **Listening insights (beta), API-489 to API-492.** `references/listening.md` rule 13 covers `GET /v1/listening/streams/{id}/insights`, `/insights/summary`, `/insights/posts` and `/insights/comments`: the periods (`days`, `period`, `tz`), the summary's `summary=write` and its 20 writes a day, the row pages' filters, the free reads at 30 a minute, `beta_version: "2026-12"`, sentiment as counts of posts (net sentiment is deprecated), no ranking on a `rank_off` period and a question's `share` as `yes / asked`. The routes went live on 03/12/2026 and the public changelog announced them.
+- **Team billing, API-479 and API-480.** `api-overview.md` describes `data.billing` on `GET /v1/credits/balance` and `GET /v1/keys/current` (`source`, `team`, `own_balance_set_aside`, `auto_recharge.enabled`), and that a member's `balance` is what the team can spend. `errors.md` says a team member's 402 carries no top-up link: relay `credits_added_by` and `next_step`, never offer a top-up.
+- **Discover resume, API-477.** The `attach_stored_only` resume row adds `data.attached.posts_expired`: a page whose stored rows have expired is counted there and left as it was.
+- **API-517** (the LinkedIn skills fix) went live in the backend's `4b73a43e3` during the earlier sync and changed no skill text, so it moves to the not-skill-surface list. The entry below said it was not deployed.
+
+Upgrade-log cursor: API-520 (open: API-027 held, API-074 held). Registry fingerprint `d43ece429e2fc9a07a5e2bc8e5dd73d15818f2455d2c1f9d3e45491f000f4c2b`.
+
 ## 2026-12-04 (tenders, Google Maps bulk reviews, the Instagram and Facebook fixes)
 
 - **Re-synced with backend UPGRADE-LOG API-476 to API-520, deployed and smoked 01/12/2026 to 04/12/2026: 95 platforms / 827 endpoints -> 95 platforms / 831 endpoints.** The bundled registry fingerprint matches production again.
@@ -12,7 +21,7 @@
 - **Other lanes.** YouTube channel tabs return up to 50 rows a page (API-487); `facebook/search/videos` fills reel avatars and its `include=details` time reads 7 to 10 seconds (API-488); `reddit/search/comments` gives a plain `comment.ext.post_url` (API-494); `g2/reviews` adds `review.ext.updated_at` (API-496); `linkedin/profile/skills/endorsers` matches the named skill list again and `linkedin/profile/skills` rows carry `endorsements` (API-515, API-516).
 - **Not skill surface:** API-478, 493, 495, 497, 498, 499, 500, 501 and 513, each with its reason in `tests/test_upgrade_log_sync_batch7.py`.
 - **Fix, same day.** `economy/us-tenders` lists its row fields again (`data.items[]` with `solicitation_number`, `agency`, `buyer`, `contacts`, `naics`, `psc`, `set_aside`, `attachments` and the rest). The held `include=contacts` strip had removed that sentence; `economy/us-tenders` and `economy/us-tender` are now outside it (`scripts/held_surfaces.py`, `tests/test_held_tenders_contacts.py`).
-- **Still open:** API-477 (`posts_expired` on Discover resume), API-479 and API-480 (team billing on the balance routes and the 402 body) need hand-written pages; API-489 to API-492 (listening insights) wait on an owner decision; API-517 is not deployed.
+- **Still open:** API-477 (`posts_expired` on Discover resume), API-479 and API-480 (team billing on the balance routes and the 402 body) need hand-written pages; API-489 to API-492 (listening insights) waited on an owner decision. All of these were closed later the same day (the entry above); API-517 had in fact gone live during this sync.
 
 Upgrade-log cursor: API-520 (open: API-027 held, API-074 held, API-477, API-479, API-480, API-489 to API-492 decide, API-517 not deployed). Registry fingerprint `d43ece429e2fc9a07a5e2bc8e5dd73d15818f2455d2c1f9d3e45491f000f4c2b`.
 

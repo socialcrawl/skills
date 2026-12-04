@@ -10,7 +10,9 @@ d43ece42..., 95 platforms / 831 endpoints.
 Same contract as `test_upgrade_log_sync.py`: each test pins one `API-NNN` row
 by the fact it introduced, never by a whole sentence. Rows the skill does not
 carry yet are listed in OPEN with the reason, and stay `owed` (or `decide`) in
-the backend log.
+the backend log. On 04/12/2026 the hand-written follow-up closed API-477,
+API-479, API-480 and the listening insights beta (API-489 to API-492, announced
+on the public changelog on 03/12/2026), so OPEN is empty.
 """
 
 from __future__ import annotations
@@ -32,19 +34,11 @@ NOT_SKILL_SURFACE: dict[str, str] = {
     "API-500": "yelp/business/reviews job item fix; n/a in the backend log",
     "API-501": "prism/reviews/bulk queue fairness; n/a in the backend log",
     "API-513": "Quora lanes return rows again; the price and limits the text states did not move",
+    "API-517": "linkedin/profile/skills serves every skill while the primary is throttled; a behaviour fix, the text the skill generates was already right",
 }
 
 # Not in this sync. Each stays open in the backend log with this reason.
-OPEN: dict[str, str] = {
-    "API-477": "discover resume `posts_expired`: a route outside the registry, no hand-written page yet",
-    "API-479": "the team `billing` block on credits/balance and keys/current: no hand-written page yet",
-    "API-480": "a team member's 402 body: errors.md does not describe team billing yet",
-    "API-489": "listening insights routes: owner decision (decide)",
-    "API-490": "listening insights summary: owner decision (decide)",
-    "API-491": "listening insights posts: owner decision (decide)",
-    "API-492": "listening insights comments: owner decision (decide)",
-    "API-517": "linkedin/profile/skills throttled-page fix: in the backend tree, not deployed",
-}
+OPEN: dict[str, str] = {}
 
 
 def contract_tests() -> set[str]:
@@ -146,6 +140,20 @@ class Rows(unittest.TestCase):
 
     def test_api_520_monitor_chat_webhooks(self) -> None:
         self.assertIn_("monitors.md", 'webhook_format: "chat"')
+
+    # Hand-written follow-up, 04/12/2026: the rows 2.7.0 and aafba50 left owed.
+
+    def test_api_477_discover_resume_posts_expired(self) -> None:
+        self.assertIn_("api-overview.md", "data.attached.posts_expired")
+
+    def test_api_479_team_billing_block(self) -> None:
+        self.assertIn_("api-overview.md", "`data.billing`", "`own_balance_set_aside`", "`source: \"personal\"`")
+
+    def test_api_480_team_member_402(self) -> None:
+        self.assertIn_("errors.md", "credits_added_by", "never offer a top-up", "leaving the team")
+
+    def test_api_489_490_491_492_listening_insights_beta(self) -> None:
+        self.assertIn_("listening.md", "/insights/summary", "/insights/posts", "/insights/comments", 'beta_version: \"2026-12\"', "rank_off", "yes / asked")
 
 
 if __name__ == "__main__":
