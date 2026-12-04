@@ -97,8 +97,12 @@ def _strip_held_section(body: str) -> str:
 
 # Endpoints that keep their own contact options (not part of API-074).
 # `prism/profiles` names `author.ext.contacts[]` only as the shape of
-# `author.ext.insights.contacts` (API-451, live with no hold).
-UNTOUCHED_ENDPOINTS = frozenset({"prism/creators", "prism/profiles"})
+# `author.ext.insights.contacts` (API-451, live with no hold). A SAM.gov
+# tender row's `contacts` is the notice's named contacts (API-504, API-505),
+# not the walk; the 2.7.0 sync dropped its row-fields sentence (04/12/2026).
+UNTOUCHED_ENDPOINTS = frozenset(
+    {"prism/creators", "prism/profiles", "economy/us-tenders", "economy/us-tender"}
+)
 WALK_FIELD_ROW = re.compile(r"^\| `(?:author\.ext\.contacts|data\.contact_lookup)")
 
 
