@@ -5,7 +5,7 @@
 **Give your AI agent access to 95 social, commerce + research platforms through a single API**
 
 [![Platforms](https://img.shields.io/badge/Platforms-95-blue?style=flat-square)](https://socialcrawl.dev)
-[![Endpoints](https://img.shields.io/badge/Endpoints-827-green?style=flat-square)](https://socialcrawl.dev/docs)
+[![Endpoints](https://img.shields.io/badge/Endpoints-831-green?style=flat-square)](https://socialcrawl.dev/docs)
 [![skills.sh](https://img.shields.io/badge/skills.sh-listed-black?style=flat-square)](https://skills.sh)
 [![Agents](https://img.shields.io/badge/Agents-40+-blueviolet?style=flat-square)](https://skills.sh)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
@@ -18,7 +18,7 @@
 
 ## Overview
 
-`@socialcrawl` is a skill for AI coding agents (Claude Code, Cursor, Windsurf, Codex, Gemini CLI, and [40+ more](https://skills.sh)) that lets your agent fetch live social, commerce, and research data — profiles, posts, comments, search results, transcripts, ad libraries, product/app/business reviews, places & hotels, prediction markets, news, finance quotes, AI-grounded answers, job listings and salary bands, market quotes and financial statements, congressional trading disclosures, a universal cross-platform search, cross-platform **Prism** composites, scheduled **Monitors**, and audience-filtered **Cohorts** — from 95 platforms (827 endpoints) using the [SocialCrawl API](https://socialcrawl.dev).
+`@socialcrawl` is a skill for AI coding agents (Claude Code, Cursor, Windsurf, Codex, Gemini CLI, and [40+ more](https://skills.sh)) that lets your agent fetch live social, commerce, and research data — profiles, posts, comments, search results, transcripts, ad libraries, product/app/business reviews, places & hotels, prediction markets, news, finance quotes, AI-grounded answers, job listings and salary bands, market quotes and financial statements, congressional trading disclosures, a universal cross-platform search, cross-platform **Prism** composites, scheduled **Monitors**, and audience-filtered **Cohorts** — from 95 platforms (831 endpoints) using the [SocialCrawl API](https://socialcrawl.dev).
 
 One API key. One consistent response format. Every platform. Every response is wrapped in a unified envelope with transparent credit accounting. Social archetypes (`Author`, `Post`, `Comment`) go through per-platform **field maps** that normalize dozens of quirky upstream shapes into a single schema — plus four computed fields (`engagement_rate`, `language`, `content_category`, `estimated_reach`) that most data APIs don't give you. Commerce, review, place, and app-store endpoints share first-class canonical `Product` / `Review` / `Seller` / `Place` / `App` schemas.
 
@@ -32,7 +32,7 @@ One API key. One consistent response format. Every platform. Every response is w
 - Generates working code snippets that call the SocialCrawl API
 - Answers questions about endpoints, parameters, and capabilities
 - Scrapes, crawls, and monitors arbitrary web pages, and drives interactive browser sessions (`/v1/web/*`)
-- Gives exact per-endpoint pricing for all 827 endpoints — cost, tier, cache TTL, and the full rule behind every metered endpoint (bundled pricing reference)
+- Gives exact per-endpoint pricing for all 831 endpoints — cost, tier, cache TTL, and the full rule behind every metered endpoint (bundled pricing reference)
 - Quotes the cost before spending your credits, and reports the real charge afterwards
 - Checks your credit balance
 
@@ -244,7 +244,7 @@ Every response follows a unified envelope:
 | **Airbnb** | 4 | Listing search, listings with category ratings and the host profile, guest reviews (with `label=`), a night-by-night availability calendar for up to 12 months |
 | **Bing** | 7 | First results page with related searches and People Also Ask, `rank`, images, videos, shopping search and product offers, suggestions |
 | **Booking.com** | 4 | Property search, properties, guest reviews that keep liked and disliked apart (with `label=`); room options and prices |
-| **Economy** | 5 | Consumer and tourism indicators, US federal spending and contracts, and import records |
+| **Economy** | 9 | Consumer and tourism indicators, US federal spending and contracts, import records, and open tenders (World Bank and US federal) with the buyer's email address |
 | **Klarna** | 18 | Product details and every merchant offer, keyword search + suggestions, user and professional reviews with score overviews, price history, product comparison, category browsing with filters/keywords/buying guides, store listings |
 | **Tripadvisor** | 15 | Hotels, restaurants, attractions and cruise ships: search and full detail, traveler reviews up to 500 deep (visit month, traveller type, sub-ratings, owner replies), place lookup |
 | **Twitter/X** | 28 | Profiles, "About this account" (region, signup source, username changes, verification), tweets and replies, full X Article bodies, the posts that quote a post, tweet & user search, user media, followers, following, retweeters, communities, video transcripts, AI search via Grok, profile-360 |
@@ -326,7 +326,7 @@ Every response follows a unified envelope:
 | **SoundCloud** | 1 | Track detail |
 | **Yahoo Search** | 1 | Web search results page |
 
-**Total: 827 endpoints across 95 platforms** — plus two stateful families that are not counted in the endpoint total: **Monitors** (`/v1/monitors/*`, scheduled recipe runs with webhook delivery) and **Cohorts** (`/v1/cohorts/*`, audience-filtered mention search over a panel you upload).
+**Total: 831 endpoints across 95 platforms** — plus two stateful families that are not counted in the endpoint total: **Monitors** (`/v1/monitors/*`, scheduled recipe runs with webhook delivery) and **Cohorts** (`/v1/cohorts/*`, audience-filtered mention search over a panel you upload).
 
 ## Credit System
 
@@ -334,7 +334,7 @@ Every API call costs credits based on its complexity:
 
 | Tier | Cost | Endpoints | Examples |
 |------|------|-----------|----------|
-| **Standard** | 1 credit | 331 | Profiles, posts, search, comments, Naver corpora, GitHub, HN, Tavily, Perplexity, reference data |
+| **Standard** | 1 credit | 334 | Profiles, posts, search, comments, Naver corpora, GitHub, HN, Tavily, Perplexity, reference data |
 | **Advanced** | 5 credits | 181 | Audience demographics, ad libraries, trending, app data, retail catalogs, business/place reviews, Google + Naver trends, LinkedIn social graph + jobs, Instagram relationship/discovery data |
 | **Premium** | 10 credits | 23 | Video transcripts, LinkedIn people/job search + reactions, app listings search, web agent jobs |
 | **Custom (flat / request-shaped)** | varies by request | 292 | Free discovery, fixed composites, per-row batches, per-probe AI visibility, per-page crawl and search, browser sessions, and recurring monitors |
@@ -380,7 +380,7 @@ socialcrawl/
     ├── errors.md          # Every error code and what to do next
     ├── api-overview.md    # Auth, envelope, schemas, pagination, walks, caching, idempotency, events, notifications
     ├── cost-gate.md       # Mandatory request-level pricing formulas and preflight format
-    ├── pricing.md         # Exact credit cost and rule for every one of the 827 endpoints + credit packs
+    ├── pricing.md         # Exact credit cost and rule for every one of the 831 endpoints + credit packs
     ├── recipes.md         # Multi-step jobs with cost, pitfalls and code
     ├── codegen.md         # TypeScript and Python clients and the helper scripts
     ├── prism.md           # Cross-platform Prism composites, Discover and creator search (/v1/prism/*)

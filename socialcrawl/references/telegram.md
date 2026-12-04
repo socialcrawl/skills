@@ -27,7 +27,7 @@ Public Telegram channel data: channel profile, the channel's post feed, and a si
 Returns one public Telegram post by its t.me URL, including the text, publish time, view count, the per-emoji reaction breakdown, and direct media URLs. View and reaction counts on posts are rounded by Telegram's own public preview, so use them for ranking rather than for exact deltas.
 
 **Use when** you have a single post link and do not want to page the whole channel. View and reaction counts are rounded, so read them as ranking signals rather than exact figures.
-**Cost** cache 600 s
+**Cost** cache 600 s · multi-source (billed once)
 **Paging** none
 
 **Query params**
@@ -94,7 +94,7 @@ curl -G "https://www.socialcrawl.dev/v1/telegram/post/comments" \
 Returns a public Telegram channel or group profile including its display name, description, avatar URL, verification status, and subscriber count. The subscriber count is exact rather than abbreviated. Private channels, invite-only groups, and channels with no public preview return 404.
 
 **Use when** you have a handle and want the channel snapshot, or to confirm a channel is public before paging its posts.
-**Cost** cache 900 s
+**Cost** cache 900 s · multi-source (billed once)
 **Paging** none
 
 **Query params**

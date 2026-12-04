@@ -48,6 +48,7 @@ Every field the 28 field-mapped endpoints returning `ReviewList` can carry, with
 | `review.ext.tiktokshop.sku_specification` | unknown | The variant the reviewer bought. |
 | `review.ext.traveler_type` | string\|null |  |
 | `review.ext.tripadvisor` | object\|null | Tripadvisor detail on a review: the written date, the reviewer's username, badge and hometown, the photo captions. Null where the review came from a source without them. |
+| `review.ext.updated_at` | string\|null |  |
 | `review.ext.visit_month` | string\|null | The month of the reviewer's visit, as YYYY-MM. Tripadvisor reviews only. |
 | `review.ext.yelp` | object\|null | Yelp detail on a Yelp review. |
 | `review.helpful_votes` | number\|null | Helpful-vote count (Amazon; null elsewhere) |

@@ -10,7 +10,7 @@
 |----------|------|---------|----------|
 | [GET /v1/google/ad](#get-v1googlead---5-credits-advanced) | 5 credits (advanced) | Returns one Google ad from an Ads Transparency Center creative URL: the ad copy… | Use it after company/ads to expand a single creative, since the list version does not… |
 | [GET /v1/google/adlibrary/advertiser](#get-v1googleadlibraryadvertiser---5-credits-advanced) | 5 credits (advanced) | Returns the identity Google verified for an Ads Transparency advertiser: the legal name… | Use it to confirm which company really stands behind an advertiser account. Pass the AR… |
-| [GET /v1/google/adlibrary/advertisers/search](#get-v1googleadlibraryadvertiserssearch---5-credits-advanced) | 5 credits (advanced) | Returns advertisers in the Google Ads Transparency Center matching a name, each with its… | Use it first to look up the advertiser_id that company/ads needs when all you have is a… |
+| [GET /v1/google/adlibrary/advertisers/search](#get-v1googleadlibraryadvertiserssearch---5-credits-advanced) | 5 credits (advanced) | Returns advertisers in the Google Ads Transparency Center matching a name, each with its… | Use it first to look up the advertiser_id that company/ads needs from a brand name… |
 | [GET /v1/google/ai-overview](#get-v1googleai-overview---1-credit-standard) | 1 credit (standard) | Returns the AI Overview Google shows for a query: the answer text, its blocks… | Use it to track what Google's AI says about a brand or topic, see which pages it cites… |
 | [GET /v1/google/autocomplete](#get-v1googleautocomplete---1-credit-standard) | 1 credit (standard) | Returns the suggestions Google offers for a partial query, about 10 in Google's order… | Use it for keyword research, to see what people search around a topic or brand, or to… |
 | [GET /v1/google/business/contributor-reviews](#get-v1googlebusinesscontributor-reviews---1-5-credits-request-shaped) | 1-5 credits (request-shaped) | Returns the Google Maps reviews one reviewer has written across every place they… | Use it when a review looks suspicious or influential and you want to see everything that… |
@@ -111,16 +111,16 @@ curl -G "https://www.socialcrawl.dev/v1/google/adlibrary/advertiser" \
 
 ## GET /v1/google/adlibrary/advertisers/search - 5 credits (advanced)
 
-Searches the Google Ads Transparency Center for advertisers matching a query. Returns matching advertisers with `name`, `advertiser_id`, and `region`, plus their website domains. Defaults to US when `region` is omitted: pass a 2-letter country code (e.g. `AU`, `CA`) to search advertisers in another region.
+Searches the Google Ads Transparency Center for advertisers matching a query. Each advertiser comes back with its name (`author.display_name`), its advertiser id (`author.id`) and its country (`author.location`). Without `region` the search covers every country; pass a 2-letter country code (e.g. `US`, `CA`) to search one.
 
-**Use when** Use it first to look up the advertiser_id that company/ads needs when all you have is a brand name.
-**Cost** cache 120 s
+**Use when** Use it first to look up the advertiser_id that company/ads needs from a brand name. Without region it searches every country; send a country code to search one.
+**Cost** cache 120 s · multi-source (billed once)
 **Paging** single page - Fixed-window feed: upstream returns a single non-cursored result set.
 
 **Query params**
 
 - `query` (required) - Search keyword or phrase to find advertisers in the Google Ads Transparency Center. · e.g. `lululemon`
-- `region` (optional, string) - 2-letter country code to search in. Defaults to US.
+- `region` (optional, string) - 2-letter country code to search in. Without it, advertisers from every country are searched.
 
 **Response** `AuthorList` rows at `data.items[]`, each `{ author }` ([full schema](schemas/AuthorList.md))
 
@@ -630,7 +630,7 @@ curl -G "https://www.socialcrawl.dev/v1/google/business/updates" \
 Returns ads from a specific company/domain in the Google Ads Transparency Center. Each ad includes creative, format, and date range. The list carries no ad copy, so `post.content.text` is the advertiser's name and `post.ext.ad.text_kind` says `advertiser_name`; read the copy of one ad with `/v1/google/ad`. A `domain` query matches ads by where they send people, so one page can hold several advertisers: `post.ext.ad.advertiser_id` names each row's advertiser, `_warnings` says `mixed_advertisers` when a page spans more than one, and `advertiser_id` lists a single advertiser's ads. `start_date` filters on when an ad was shown, while `post.published_at` is the ad's first appearance, so a row dated before `start_date` that still ran inside the window is expected.
 
 **Use when** you want to page through an advertiser's whole ad history by domain or advertiser_id, filtered by date, placement, or format.
-**Cost** cache 1800 s
+**Cost** cache 1800 s · multi-source (billed once)
 **Paging** cursor · ≈40/page (observed once) · depth unknown · N items ≈ ceil(N/40) x 5 credits · typical 1.0-2.3 s
 
 **Query params**

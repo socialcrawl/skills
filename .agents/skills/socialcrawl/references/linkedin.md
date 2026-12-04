@@ -1910,7 +1910,7 @@ curl -G "https://www.socialcrawl.dev/v1/linkedin/profile/similar" \
 
 ## GET /v1/linkedin/profile/skills - 5 credits (advanced)
 
-List a member's skills, normalised to the SocialCrawl schema.
+Lists a LinkedIn member's skills, 20 per page in the order LinkedIn shows them, each with `skill` (its name) and `endorsements`, the number of endorsements LinkedIn shows against it. `endorsements` is null when the source that answered this page gives no count for that skill, which is the usual case; it is never a guess. For the exact endorsements of one skill, including past the 99 LinkedIn shows, page /v1/linkedin/profile/skills/endorsers to the end.
 
 **Use when** you want to score a person against a skill requirement, separately from the roles returned by profile/experiences.
 **Cost** cache 900 s · multi-source (billed once)

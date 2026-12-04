@@ -25,7 +25,7 @@
 Returns a single Bluesky post: record text, author info, embeds, replyCount, repostCount, likeCount, quoteCount, and a threaded `replies` array.
 
 **Use when** you have a post URL and want that post plus its reply thread in a single call.
-**Cost** cache 600 s
+**Cost** cache 600 s · multi-source (billed once)
 **Paging** none
 
 **Query params**

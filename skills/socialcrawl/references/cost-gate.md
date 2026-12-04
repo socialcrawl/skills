@@ -228,6 +228,7 @@ Bound the spend with the row cap param where the endpoint offers one — on thos
 | `GET /v1/google/ad` | `include=first_shown` | 5 | 0 | 5 | **5** | up to 1 rows; `limit` is not a row cap |
 | `GET /v1/instagram/location/posts` | `include=country` | 5 | 1 | 68 | **68** | up to 63 rows; `limit` is not a row cap |
 | `GET /v1/instagram/post/stats` | `include=saves` | 5 | 4 | 9 | **9** | up to 1 rows; `limit` is not a row cap |
+| `GET /v1/instagram/profile` | `include=posts` | 1 | 1 | 2 | **2** | up to 1 rows; `limit` is not a row cap |
 | `GET /v1/instagram/profile/posts` | `include=audio` | 1 | 1 | 13 | **13** | up to 12 rows; `limit` is not a row cap |
 | `GET /v1/instagram/profile/posts` | `include=tags` | 1 | 1 | 13 | **13** | up to 12 rows; `limit` is not a row cap |
 | `GET /v1/instagram/profile/posts` | `include=counts` | 1 | 1 | 13 | **13** | up to 12 rows; `limit` is not a row cap |
@@ -236,6 +237,7 @@ Bound the spend with the row cap param where the endpoint offers one — on thos
 | `GET /v1/instagram/search/hashtag` | `include=country` | 1 | 1 | 31 | **31** | up to 30 rows; `limit` is not a row cap |
 | `GET /v1/instagram/search/popular` | `include=engagement` | 1 | 1 | 13 | **13** | `limit` caps rows + credits (max 12) |
 | `GET /v1/instagram/search/profiles` | `include=about` | 1 | 2 | 17 | **25** | `limit` caps rows + credits (max 12); **defaults to top 8** |
+| `GET /v1/instagram/search/profiles` | `include=profile` | 1 | 1 | 9 | **13** | `limit` caps rows + credits (max 12); **defaults to top 8** |
 | `GET /v1/instagram/search/reels` | `include=counts` | 1 | 1 | 31 | **31** | up to 30 rows; `limit` is not a row cap |
 | `GET /v1/instagram/search/reels` | `include=engagement` | 1 | 1 | 31 | **31** | up to 30 rows; `limit` is not a row cap |
 | `GET /v1/instagram/search/reels` | `include=creator` | 1 | 2 | 61 | **61** | up to 30 rows; `limit` is not a row cap |

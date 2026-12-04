@@ -203,7 +203,7 @@ curl -G "https://www.socialcrawl.dev/v1/quora/search" \
 
 ## GET /v1/quora/spaces - 5 credits (advanced)
 
-Returns Quora Spaces matching a keyword: name, URL, description, member count, and icon. Row shape follows the space search record.
+Returns Quora Spaces matching a keyword: name, URL, description, follower count, and icon. Row shape follows the space search record.
 
 **Use when** you want to discover Spaces, then search posts inside a topic with the posts endpoint.
 **Cost** cache 120 s

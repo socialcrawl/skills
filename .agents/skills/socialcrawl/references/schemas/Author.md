@@ -233,3 +233,4 @@ Every field the 48 field-mapped endpoints returning `Author` can carry, with pat
 | `computed.estimated_reach` | number\|null | Estimated reach based on views or follower count. Null when uncomputable. |
 | `computed.language` | string\|null |  |
 | `computed.save_rate` | number\|null |  |
+| `posts` | unknown\|null | (with `include=posts`) |

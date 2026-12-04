@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-04 (tenders, Google Maps bulk reviews, the Instagram and Facebook fixes)
+
+- **Re-synced with backend UPGRADE-LOG API-476 to API-520, deployed and smoked 01/12/2026 to 04/12/2026: 95 platforms / 827 endpoints -> 95 platforms / 831 endpoints.** The bundled registry fingerprint matches production again.
+- **Four new endpoints, all Economy.** `economy/tenders` and `economy/tender` read open World Bank procurement notices, and `economy/us-tenders` and `economy/us-tender` read open US federal contract opportunities. Each row carries the buyer's submission email address and the subject line they ask for where the notice gives one, 1 credit a page, a page with no match free.
+- **Google Maps reviews in bulk (API-503).** `POST /v1/prism/reviews/bulk` takes `platform: "google_maps"`: up to 20,000 places a job as place_ids, cids or Google Maps place links, newest first, up to 100,000 reviews a place, one `languages` code for the text. 1 credit per started 4 pages of 20, so 1,000 reviews cost about 13 credits.
+- **Instagram (API-506, API-507).** `instagram/profile` takes `include=posts` (with `posts=1` to `12`) for the profile and its newest posts in one call. `instagram/search/profiles` takes `include=profile`, `min_followers` / `max_followers` and `country`.
+- **Prism (API-476, API-508, API-509).** The Discover 202 carries `progress.eta_basis` and `credits_remaining`. `prism/comments` takes `since` and `until` and reports `data.window`. `prism/post-stats` Instagram rows carry `ext.facebook_views` and the other Facebook counts.
+- **Facebook (API-510 to API-512).** A private answer is checked against a second source before the 404, and that 404 now carries `details.account_status` (`age_restricted` or `private`). A public page that cannot be read on the call, or an empty first page of posts, is a free 503 with `Retry-After: 15`.
+- **Monitors (API-502, API-514, API-520).** Deliveries carry the Standard Webhooks headers (`webhook-id`, `webhook-timestamp`, `webhook-signature`). A cron cadence takes an IANA `timezone`, and `runs_per_month` counts a cron's real runs. `webhook_format: "chat"` posts a chat tool's own body to a Slack, Teams, Google Chat or Discord incoming webhook.
+- **Other lanes.** YouTube channel tabs return up to 50 rows a page (API-487); `facebook/search/videos` fills reel avatars and its `include=details` time reads 7 to 10 seconds (API-488); `reddit/search/comments` gives a plain `comment.ext.post_url` (API-494); `g2/reviews` adds `review.ext.updated_at` (API-496); `linkedin/profile/skills/endorsers` matches the named skill list again and `linkedin/profile/skills` rows carry `endorsements` (API-515, API-516).
+- **Not skill surface:** API-478, 493, 495, 497, 498, 499, 500, 501 and 513, each with its reason in `tests/test_upgrade_log_sync_batch7.py`.
+- **Still open:** API-477 (`posts_expired` on Discover resume), API-479 and API-480 (team billing on the balance routes and the 402 body) need hand-written pages; API-489 to API-492 (listening insights) wait on an owner decision; API-517 is not deployed.
+
+Upgrade-log cursor: API-520 (open: API-027 held, API-074 held, API-477, API-479, API-480, API-489 to API-492 decide, API-517 not deployed). Registry fingerprint `d43ece429e2fc9a07a5e2bc8e5dd73d15818f2455d2c1f9d3e45491f000f4c2b`.
+
 ## 2026-12-01 (batch 5 and the brand-report wave)
 
 - **Re-synced with the fifth upstream-data batch and the brand-report wave (backend UPGRADE-LOG API-445 to API-475, deployed and smoked 30/11/2026 and 01/12/2026): 95 platforms / 820 endpoints -> 95 platforms / 827 endpoints.** The bundled registry fingerprint matches production again.

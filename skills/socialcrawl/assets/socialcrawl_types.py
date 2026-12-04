@@ -2374,6 +2374,7 @@ class ReviewExtPlace(TypedDict, total=False):
     cid: Optional[str]
 
 class ReviewExt(TypedDict, total=False):
+    updated_at: Optional[str]
     appdata: Optional[ReviewExtAppdata]
     tiktokshop: Optional[ReviewExtTiktokshop]
     naver: Optional[ReviewExtNaver]

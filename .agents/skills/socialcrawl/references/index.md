@@ -1,6 +1,6 @@
 # SocialCrawl Reference Index
 
-Built from **95 platforms, 827 endpoints** - the Freshness Check in SKILL.md compares the live `data.stats` against these totals. Pick the platform row, open its file, read the TOC at the top, then only the section you need.
+Built from **95 platforms, 831 endpoints** - the Freshness Check in SKILL.md compares the live `data.stats` against these totals. Pick the platform row, open its file, read the TOC at the top, then only the section you need.
 
 ## Platforms
 
@@ -68,7 +68,7 @@ Built from **95 platforms, 827 endpoints** - the Freshness Check in SKILL.md com
 | Google (SERP, ads, Business, hotels) | 23 | GET/POST | [google.md](google.md) |
 | Google News (news SERP search) | 1 | GET | [google_news.md](google_news.md) |
 | Finance (quotes, history, statements, options, news) | 8 | GET | [finance.md](finance.md) |
-| Economy (consumer, tourism + US federal spend, contracts, import records) | 5 | GET | [economy.md](economy.md) |
+| Economy (consumer, tourism + US federal spend, contracts, import records, World Bank tenders) | 9 | GET | [economy.md](economy.md) |
 | Google Trends (trending now, interest over time, rising) | 4 | GET | [google_trends.md](google_trends.md) |
 | Naver (Korean search corpora, Data Lab trends, brief) | 21 | GET | [naver.md](naver.md) |
 
@@ -146,7 +146,7 @@ Built from **95 platforms, 827 endpoints** - the Freshness Check in SKILL.md com
 | Yandex | 2 | GET | [yandex.md](yandex.md) |
 | Zillow | 3 | GET | [zillow.md](zillow.md) |
 
-Prism endpoints (`/v1/prism/*`) fan out across many platforms and fold the legs into one report (URL lookup, comment harvesting, reputation, share-of-voice, AI consensus answers, crisis radar, creator vetting, video/app/product intelligence). A few composites keep their platform's own path (e.g. `{platform}/profile/full`, `reddit/omni-search`) and are documented in that platform's reference. Monitors (`/v1/monitors/*`) re-run any recipe on a cadence and deliver each result to a signed webhook. Cohorts (`/v1/cohorts/*` + `/v1/cohort-queries/*`) invert social listening: you upload a panel of public identities and ask which of *them* posted your keywords. Both are stateful resource families, **not** registry endpoints, so neither is part of the 827 count, and they use POST/PUT/PATCH/DELETE in addition to GET.
+Prism endpoints (`/v1/prism/*`) fan out across many platforms and fold the legs into one report (URL lookup, comment harvesting, reputation, share-of-voice, AI consensus answers, crisis radar, creator vetting, video/app/product intelligence). A few composites keep their platform's own path (e.g. `{platform}/profile/full`, `reddit/omni-search`) and are documented in that platform's reference. Monitors (`/v1/monitors/*`) re-run any recipe on a cadence and deliver each result to a signed webhook. Cohorts (`/v1/cohorts/*` + `/v1/cohort-queries/*`) invert social listening: you upload a panel of public identities and ask which of *them* posted your keywords. Both are stateful resource families, **not** registry endpoints, so neither is part of the 831 count, and they use POST/PUT/PATCH/DELETE in addition to GET.
 
 **Withdrawn platforms:** Brave Search, Shopify are registered but soft-disabled - every endpoint returns `503 SERVICE_UNAVAILABLE` and never bills, pending a re-source. Say withdrawn, not unsupported.
 
@@ -298,7 +298,11 @@ One line per endpoint for grep, not for reading: `grep -i transcript references/
 - GET economy/government-contracts: search federal contract awards individual recipient amount awarding agency naics psc codes dates place
 - GET economy/government-spend: federal spending state county country industry product code topic total region amounts sorted largest
 - GET economy/imports: importer suppliers shipments sea freight customs record top overseas shipment counts main product headings
+- GET economy/tender: world bank text submission email subject line procurement notice buyer contact deadline submit contract
+- GET economy/tenders: search open world bank email address subject line send bid buyer deadline notice text
 - GET economy/tourism-spend: travel spending country category yearly residents trips night split transport accommodation restaurants categories euro
+- GET economy/us-tender: sam gov text contacts attachments submission email subject line notice link solicitation number contact
+- GET economy/us-tenders: search open federal sam gov email address subject line send bid agency industry codes
 - GET etsy/product: listing url title description price images shop name whether stock com listings start products
 - GET etsy/product/similar: listings considers given typically around rows price image shop name rating listing nearby alternatives
 - GET etsy/search/suggestions: autocomplete partial query expand keyword listing surface yet
@@ -384,7 +388,7 @@ One line per endpoint for grep, not for reading: `grep -i transcript references/
 - GET goodreads/series: reading order books position rating counts plus title description comes back whole lay compare
 - GET google/ad: details ads transparency center creative url copy image advertiser date published company expand since
 - GET google/adlibrary/advertiser: verified identity ads transparency legal name country beside display center confirm company really stands
-- GET google/adlibrary/advertisers/search: library ads transparency center matching name display advertiser country look company brand
+- GET google/adlibrary/advertisers/search: library ads transparency center matching name display advertiser country look company brand without region
 - GET google/ai-overview: query shows answer text blocks paragraphs tables cites track says brand topic see monitor
 - GET google/autocomplete: search suggestions partial query offers order web youtube news shopping image searches keyword research
 - GET google/business/contributor-reviews: maps review reviewer written across place reviewed plus local guide level points contributions looks ratings
@@ -611,7 +615,7 @@ One line per endpoint for grep, not for reading: `grep -i transcript references/
 - GET linkedin/profile/reactions: posts member reacted post text original author comment share counts date see person engages
 - GET linkedin/profile/recommendations: member recommender name headline recommendation text date written references set type received given choose
 - GET linkedin/profile/similar: members given groups handle headline url picture find nearby people search filters title company
-- GET linkedin/profile/skills: member listed skill name endorsements shown against score person requirement separately roles experiences
+- GET linkedin/profile/skills: member listed name endorsements count null answering source none score person against skill requirement
 - GET linkedin/profile/skills/endorsers: endorsed member skill members name headline photo url see vouches pass
 - GET linkedin/profile/stats: member follower connection counts audience size count reach numbers pull whole
 - GET linkedin/profile/test-scores: member name score written date exam assessment person chose show certifications covers licences certificates
@@ -1009,7 +1013,7 @@ One line per endpoint for grep, not for reading: `grep -i transcript references/
 - GET youtube/channel/podcasts: tab playlist title cover episode count url podcast shows pass episodes
 - GET youtube/channel/search: inside videos match keyword title url thumbnail view count duration publish date find creator
 - GET youtube/channel/shorts: published title view count thumbnail videos regular uploads
-- GET youtube/channel/videos: recent published title view count duration thumbnail publish date pass includeextras true add comment
+- GET youtube/channel/videos: recent published newest title view comment counts duration thumbnail description publish date regular uploads
 - POST youtube/channels: batch channel details ids request row object hold accepts handle url
 - GET youtube/community-post: text count comment attached images author info url channel posts whole
 - GET youtube/playlist: videos order video title thumbnail channel publish date include engagement adds views likes comments stats metrics
