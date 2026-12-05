@@ -5,7 +5,7 @@
 **Give your AI agent access to 95 social, commerce + research platforms through a single API**
 
 [![Platforms](https://img.shields.io/badge/Platforms-95-blue?style=flat-square)](https://socialcrawl.dev)
-[![Endpoints](https://img.shields.io/badge/Endpoints-831-green?style=flat-square)](https://socialcrawl.dev/docs)
+[![Endpoints](https://img.shields.io/badge/Endpoints-832-green?style=flat-square)](https://socialcrawl.dev/docs)
 [![skills.sh](https://img.shields.io/badge/skills.sh-listed-black?style=flat-square)](https://skills.sh)
 [![Agents](https://img.shields.io/badge/Agents-40+-blueviolet?style=flat-square)](https://skills.sh)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
@@ -32,7 +32,7 @@ One API key. One consistent response format. Every platform. Every response is w
 - Generates working code snippets that call the SocialCrawl API
 - Answers questions about endpoints, parameters, and capabilities
 - Scrapes, crawls, and monitors arbitrary web pages, and drives interactive browser sessions (`/v1/web/*`)
-- Gives exact per-endpoint pricing for all 831 endpoints — cost, tier, cache TTL, and the full rule behind every metered endpoint (bundled pricing reference)
+- Gives exact per-endpoint pricing for all 832 endpoints — cost, tier, cache TTL, and the full rule behind every metered endpoint (bundled pricing reference)
 - Quotes the cost before spending your credits, and reports the real charge afterwards
 - Checks your credit balance
 
@@ -279,7 +279,7 @@ Every response follows a unified envelope:
 | **Universal Search** | 6 | One query fanned out across up to 23 sources on 18 platforms (20 credits per search; stored runs, lists, watches and `more`); `search/multi` (each platform's native search in one call, metered as the sum of the pages); forums lane; multi-country news lane (metered); creator-discovery lane across TikTok/Threads/Instagram |
 | **Walmart** | 5 | Product details, reviews, keyword search, category browsing, seller offers |
 | **Yelp** | 5 | Business profiles (by encid, name slug or any /biz/ link: phone, website, amenities, neighbourhoods), reviews with sort, filters, up to 49 a page, hidden "not recommended" reviews and `review.ext.yelp`, async full review history, business search with `bbox` tiling |
-| **Bluesky** | 5 | Profiles, posts, keyword post search; followers, feed filters and cursor |
+| **Bluesky** | 6 | Profiles, posts, a post's replies in one call, keyword post search; followers, feed filters and cursor |
 | **Etsy** | 4 | Listings by id or URL, a shop's catalogue, similar listings, search suggestions |
 | **Hacker News** | 5 | Story search, story, comment tree, profile; front-page story lists |
 | **Home Depot** | 4 | Keyword search, product details by item id or URL (store/zip-aware pricing), reviews, store lookup by ZIP |
@@ -326,7 +326,7 @@ Every response follows a unified envelope:
 | **SoundCloud** | 1 | Track detail |
 | **Yahoo Search** | 1 | Web search results page |
 
-**Total: 831 endpoints across 95 platforms** — plus two stateful families that are not counted in the endpoint total: **Monitors** (`/v1/monitors/*`, scheduled recipe runs with webhook delivery) and **Cohorts** (`/v1/cohorts/*`, audience-filtered mention search over a panel you upload).
+**Total: 832 endpoints across 95 platforms** — plus two stateful families that are not counted in the endpoint total: **Monitors** (`/v1/monitors/*`, scheduled recipe runs with webhook delivery) and **Cohorts** (`/v1/cohorts/*`, audience-filtered mention search over a panel you upload).
 
 ## Credit System
 
@@ -334,7 +334,7 @@ Every API call costs credits based on its complexity:
 
 | Tier | Cost | Endpoints | Examples |
 |------|------|-----------|----------|
-| **Standard** | 1 credit | 334 | Profiles, posts, search, comments, Naver corpora, GitHub, HN, Tavily, Perplexity, reference data |
+| **Standard** | 1 credit | 335 | Profiles, posts, search, comments, Naver corpora, GitHub, HN, Tavily, Perplexity, reference data |
 | **Advanced** | 5 credits | 181 | Audience demographics, ad libraries, trending, app data, retail catalogs, business/place reviews, Google + Naver trends, LinkedIn social graph + jobs, Instagram relationship/discovery data |
 | **Premium** | 10 credits | 23 | Video transcripts, LinkedIn people/job search + reactions, app listings search, web agent jobs |
 | **Custom (flat / request-shaped)** | varies by request | 292 | Free discovery, fixed composites, per-row batches, per-probe AI visibility, per-page crawl and search, browser sessions, and recurring monitors |
@@ -380,7 +380,7 @@ socialcrawl/
     ├── errors.md          # Every error code and what to do next
     ├── api-overview.md    # Auth, envelope, schemas, pagination, walks, caching, idempotency, events, notifications
     ├── cost-gate.md       # Mandatory request-level pricing formulas and preflight format
-    ├── pricing.md         # Exact credit cost and rule for every one of the 831 endpoints + credit packs
+    ├── pricing.md         # Exact credit cost and rule for every one of the 832 endpoints + credit packs
     ├── recipes.md         # Multi-step jobs with cost, pitfalls and code
     ├── codegen.md         # TypeScript and Python clients and the helper scripts
     ├── prism.md           # Cross-platform Prism composites, Discover and creator search (/v1/prism/*)

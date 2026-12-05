@@ -15,10 +15,11 @@ live with no hold, so its published contacts are part of it; the contact walk
 
 from __future__ import annotations
 
+import json
 import re
 import unittest
 
-from test_upgrade_log_sync import endpoint_catalogue, ref, section
+from test_upgrade_log_sync import CANONICAL, endpoint_catalogue, ref, section
 from test_upgrade_log_sync_udc_batch3 import cost
 from test_upgrade_log_sync_udc_wave import NoteCase
 
@@ -168,8 +169,13 @@ class TikTokShopRows(NoteCase):
         self.assertSection("GET", "tiktokshop/product/affiliates", "`url`", "`product_id`", "at least one of `url`, `product_id`")
         self.assertSection("GET", "tiktokshop/shop/affiliates", "`url`", "`shop_id`", "at least one of `url`, `shop_id`")
         self.assertSection("GET", "tiktokshop/affiliates/similar", "`query` (required)", "3 to 500 characters")
-        # Four lanes, one shared price rule.
-        self.assertEqual({entry(l)["cost"].get("rule_ref") for l in AFFILIATE_LANES}, {"r11"})
+        # Four lanes, one shared price rule. Rule ids are positional in the
+        # catalogue (r11 became r10 on 05/12/2026 when an earlier shared rule
+        # went away), so pin the one shared id by its text, not its number.
+        refs = {entry(l)["cost"].get("rule_ref") for l in AFFILIATE_LANES}
+        self.assertEqual(len(refs), 1)
+        rules = json.loads((CANONICAL / "assets" / "endpoints.json").read_text(encoding="utf-8"))["cost_rules"]
+        self.assertIn("107 credits per creator returned", rules[next(iter(refs))])
 
 
 class PrismRows(NoteCase):

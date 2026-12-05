@@ -1,6 +1,6 @@
 # SocialCrawl Reference Index
 
-Built from **95 platforms, 831 endpoints** - the Freshness Check in SKILL.md compares the live `data.stats` against these totals. Pick the platform row, open its file, read the TOC at the top, then only the section you need.
+Built from **95 platforms, 832 endpoints** - the Freshness Check in SKILL.md compares the live `data.stats` against these totals. Pick the platform row, open its file, read the TOC at the top, then only the section you need.
 
 ## Platforms
 
@@ -18,7 +18,7 @@ Built from **95 platforms, 831 endpoints** - the Freshness Check in SKILL.md com
 | Reddit | 16 | GET | [reddit.md](reddit.md) |
 | Threads | 6 | GET | [threads.md](threads.md) |
 | Pinterest | 7 | GET | [pinterest.md](pinterest.md) |
-| Bluesky | 5 | GET | [bluesky.md](bluesky.md) |
+| Bluesky | 6 | GET | [bluesky.md](bluesky.md) |
 | Spotify | 7 | GET | [spotify.md](spotify.md) |
 | Rumble | 5 | GET | [rumble.md](rumble.md) |
 | Kwai | 3 | GET | [kwai.md](kwai.md) |
@@ -146,7 +146,7 @@ Built from **95 platforms, 831 endpoints** - the Freshness Check in SKILL.md com
 | Yandex | 2 | GET | [yandex.md](yandex.md) |
 | Zillow | 3 | GET | [zillow.md](zillow.md) |
 
-Prism endpoints (`/v1/prism/*`) fan out across many platforms and fold the legs into one report (URL lookup, comment harvesting, reputation, share-of-voice, AI consensus answers, crisis radar, creator vetting, video/app/product intelligence). A few composites keep their platform's own path (e.g. `{platform}/profile/full`, `reddit/omni-search`) and are documented in that platform's reference. Monitors (`/v1/monitors/*`) re-run any recipe on a cadence and deliver each result to a signed webhook. Cohorts (`/v1/cohorts/*` + `/v1/cohort-queries/*`) invert social listening: you upload a panel of public identities and ask which of *them* posted your keywords. Both are stateful resource families, **not** registry endpoints, so neither is part of the 831 count, and they use POST/PUT/PATCH/DELETE in addition to GET.
+Prism endpoints (`/v1/prism/*`) fan out across many platforms and fold the legs into one report (URL lookup, comment harvesting, reputation, share-of-voice, AI consensus answers, crisis radar, creator vetting, video/app/product intelligence). A few composites keep their platform's own path (e.g. `{platform}/profile/full`, `reddit/omni-search`) and are documented in that platform's reference. Monitors (`/v1/monitors/*`) re-run any recipe on a cadence and deliver each result to a signed webhook. Cohorts (`/v1/cohorts/*` + `/v1/cohort-queries/*`) invert social listening: you upload a panel of public identities and ask which of *them* posted your keywords. Both are stateful resource families, **not** registry endpoints, so neither is part of the 832 count, and they use POST/PUT/PATCH/DELETE in addition to GET.
 
 **Withdrawn platforms:** Brave Search, Shopify are registered but soft-disabled - every endpoint returns `503 SERVICE_UNAVAILABLE` and never bills, pending a re-source. Say withdrawn, not unsupported.
 
@@ -258,7 +258,8 @@ One line per endpoint for grep, not for reading: `grep -i transcript references/
 - GET bing/shopping/search: products query seller price rating review count thumbnails product compare prices sellers track find
 - GET bing/suggestions: search partial query completions suggests see people finish keyword ideas autocomplete
 - GET bing/videos: search hosting site channel duration age view count thumbnail find topic across sites
-- GET bluesky/post: text author attachments reply repost quote counts along replies underneath url plus thread price stock
+- GET bluesky/post: text author attachments reply repost quote counts url replies underneath comments price stock
+- GET bluesky/post/comments: replies reply levels deep parent depth time written thread rebuilt whole conversation example see
 - GET bluesky/profile: account public display name description avatar follower following post counts join date verified status
 - GET bluesky/search: posts public matching keyword text author reply repost counts post link find people topic
 - GET bluesky/user/followers: accounts follow did handle display name avatar bio verification walk account cursor profile follower audience
@@ -991,11 +992,11 @@ One line per endpoint for grep, not for reading: `grep -i transcript references/
 - GET weibo/trending: hot search live topic rank title heat score category new badge joined see china
 - GET wikipedia/article: plain text language link revision whether disambiguation research summaries entity lookups grounding answer source
 - GET wikipedia/search: articles matching terms language title link passage word count find topic person company reading
-- GET xiaohongshu/post: note body images video creator engagement counts url search rows carry short summary stats metrics
+- GET xiaohongshu/post: note body images video creator engagement counts link carries xsec token url pass opens stats metrics
 - GET xiaohongshu/post/comments: note top level text commenter likes reply count province reaction threads separate included
 - GET xiaohongshu/profile: creator rednote bio avatar followers following notes posted likes received pull pass url user audience
-- GET xiaohongshu/profile/posts: creator notes newest title summary engagement cover image published summaries truncated open note text stats metrics
-- GET xiaohongshu/search: notes matching keyword title summary creator likes comments saves shares cover image find topic
+- GET xiaohongshu/profile/posts: creator notes newest title summary engagement cover image published rows carry xsec token open stats metrics
+- GET xiaohongshu/search: notes matching keyword title summary creator engagement counts cover image note link carries xsec stats metrics
 - GET xiaohongshu/trending: hot search board live rank topic value see searching right now lower limit top
 - GET yahoo/search: web organic query position title link domain snippet date shows compare engines track site
 - GET yandex/images: search image query size pixels bytes thumbnail title snippet site collect colour type file

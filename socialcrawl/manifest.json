@@ -1,9 +1,9 @@
 {
   "name": "socialcrawl",
-  "registry_fingerprint": "d43ece429e2fc9a07a5e2bc8e5dd73d15818f2455d2c1f9d3e45491f000f4c2b",
-  "generated_at": "2026-12-03",
+  "registry_fingerprint": "7378120cea0f7704d9a09c343a4c08ab42b66c01f2ca6b8047a80bab6367dac5",
+  "generated_at": "2026-12-05",
   "platforms": 95,
-  "endpoints": 831,
+  "endpoints": 832,
   "freshness_check": "GET https://www.socialcrawl.dev/v1/utility/endpoints?fingerprint=1 returns data.fingerprint; a different value means this copy is behind the live API.",
   "generator": "packages/social-api/src/docs/generate-skills.ts"
 }

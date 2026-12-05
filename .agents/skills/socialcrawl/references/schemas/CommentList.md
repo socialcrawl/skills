@@ -1,6 +1,6 @@
 # CommentList fields
 
-Every field the 33 field-mapped endpoints returning `CommentList` can carry, with paths exactly as returned (relative to the row; each endpoint's **Response** line says where its rows sit). One endpoint fills only some of them: its own section lists its top fields, fill rates, never-filled fields and opt-in fields.
+Every field the 34 field-mapped endpoints returning `CommentList` can carry, with paths exactly as returned (relative to the row; each endpoint's **Response** line says where its rows sit). One endpoint fills only some of them: its own section lists its top fields, fill rates, never-filled fields and opt-in fields.
 
 | Field | Type | Meaning |
 |---|---|---|
@@ -20,6 +20,7 @@ Every field the 33 field-mapped endpoints returning `CommentList` can carry, wit
 | `comment.ext.author_karma` | number\|null | (on some endpoints only when the fallback source serves) |
 | `comment.ext.author_language` | string\|null | TikTok: the commenter's app language, for example `es`; filled by the first source, null on the backups. |
 | `comment.ext.author_location` | string\|null | Location the commenter set on their profile, as free text. X only. |
+| `comment.ext.author_opted_out` | boolean |  |
 | `comment.ext.author_posts_count` | number\|null | The commenter's post count as embedded in this row. Same snapshot caveat as `author_followers`. |
 | `comment.ext.author_profile_token` | string\|null | Facebook's `pfbid0...` profile token for a commenter with no public numeric id, case sensitive and the same on every page that lists them; null when the commenter has a numeric id (`comment.ext.author_id`). Never a username. Facebook only. (seen in a sample response) |
 | `comment.ext.author_region` | string\|null | TikTok: the commenter's account region, for example `MX`; filled by the first source, null on the backups. |

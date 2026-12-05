@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-05 (Bluesky replies, Facebook page posts, signed web webhooks)
+
+- **Re-synced with backend UPGRADE-LOG API-521 to API-535, deployed 04/12/2026 to 05/12/2026 (production `382de600e`): 95 platforms / 831 -> 832 endpoints.** The bundled registry fingerprint matches production again.
+- **Bluesky (API-531, API-532).** New `bluesky/post/comments` returns every reply under a post in one call, up to 10 levels deep, as one list with `comment.parent_id` and `comment.ext.depth`, 1 credit. `bluesky/post` no longer mentions a `replies` array, which its response never carried. Bluesky rows carry `author_opted_out`, true when the author asked apps not to show their posts to signed-out readers.
+- **Facebook page posts (API-525 to API-528).** By `pageId`, a Page hidden from signed-out readers is a final free 404 `account_private`, and a public Page with no posts is a 200 with `empty_reason: no_matches`. `include=author` fills `author.avatar_url`, `author.username` and `author.verified` from the Page's profile for 1 more credit, refunded when the profile cannot be read. `errors.md` adds the posts 503's `error.details.reason`: `posts_not_read` or `posts_unconfirmed`.
+- **Web webhooks (API-533).** `web/crawl` and web monitors deliver their own signed events (`crawl.started`, `crawl.page`, `crawl.completed`; `monitor.check.completed`, `monitor.page`) with `x-socialcrawl-signature` and the secret on `webhook.secret`. A receiver built on the old backend payload must change.
+- **Other lanes.** Xiaohongshu rows carry `post.ext.xsec_token` and `post.url` keeps the token (API-524); `instagram/following` says a page is about 50 to 75 accounts, or about 200 in Instagram's larger view (API-534).
+- **Not skill surface:** API-521, 522, 523 (LinkedIn walk ends and time budget), 529 (new-format Facebook Pages by pageId), 530 (Instagram `download_media` with `trim`) and 535 (Threads empty-window check), each with its reason in `tests/test_upgrade_log_sync_batch8.py`.
+
+Upgrade-log cursor: API-535 (open: API-027 held, API-074 held). Registry fingerprint `7378120cea0f7704d9a09c343a4c08ab42b66c01f2ca6b8047a80bab6367dac5`.
+
 ## 2026-12-04 (listening insights, team billing, Discover resume)
 
 - **Listening insights (beta), API-489 to API-492.** `references/listening.md` rule 13 covers `GET /v1/listening/streams/{id}/insights`, `/insights/summary`, `/insights/posts` and `/insights/comments`: the periods (`days`, `period`, `tz`), the summary's `summary=write` and its 20 writes a day, the row pages' filters, the free reads at 30 a minute, `beta_version: "2026-12"`, sentiment as counts of posts (net sentiment is deprecated), no ranking on a `rank_off` period and a question's `share` as `yes / asked`. The routes went live on 03/12/2026 and the public changelog announced them.

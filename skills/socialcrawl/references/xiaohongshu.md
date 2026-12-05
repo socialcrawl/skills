@@ -8,11 +8,11 @@
 
 | Endpoint | Cost | Returns | Use when |
 |----------|------|---------|----------|
-| [GET /v1/xiaohongshu/post](#get-v1xiaohongshupost---5-credits-advanced) | 5 credits (advanced) | Returns one Xiaohongshu note with its full body, images or video, creator and engagement… | Use it when you already have a note URL or note id. Search rows only carry a short… |
+| [GET /v1/xiaohongshu/post](#get-v1xiaohongshupost---5-credits-advanced) | 5 credits (advanced) | Returns one Xiaohongshu note with its full body, images or video, creator, engagement… | Use it when you have a note URL or note id. Pass the id of a note from a creator's list… |
 | [GET /v1/xiaohongshu/post/comments](#get-v1xiaohongshupostcomments---5-100-credits-request-shaped) | 5-100 credits (request-shaped) | Returns top level comments on a Xiaohongshu note with text, commenter, likes, reply… | Use it to read reaction to a note. Reply threads are a separate read and are not… |
 | [GET /v1/xiaohongshu/profile](#get-v1xiaohongshuprofile---5-credits-advanced) | 5 credits (advanced) | Returns one Xiaohongshu creator with RedNote id, bio, avatar, followers, following… | Use it to read a creator before you pull their notes. Pass a profile URL or the user id… |
-| [GET /v1/xiaohongshu/profile/posts](#get-v1xiaohongshuprofileposts---5-100-credits-request-shaped) | 5-100 credits (request-shaped) | Returns a Xiaohongshu creator's notes, newest first, with title, summary, engagement and… | Use it to read what a creator has published. Summaries are truncated, so open a note for… |
-| [GET /v1/xiaohongshu/search](#get-v1xiaohongshusearch---5-100-credits-request-shaped) | 5-100 credits (request-shaped) | Returns Xiaohongshu notes matching a keyword, with title, summary, creator, likes… | Use it to find a topic on Xiaohongshu. Search text is a short summary, so open the note… |
+| [GET /v1/xiaohongshu/profile/posts](#get-v1xiaohongshuprofileposts---5-100-credits-request-shaped) | 5-100 credits (request-shaped) | Returns a Xiaohongshu creator's notes, newest first, with title, summary, engagement and… | Use it to read what a creator has published. Rows carry no xsec_token, so open a note by… |
+| [GET /v1/xiaohongshu/search](#get-v1xiaohongshusearch---5-100-credits-request-shaped) | 5-100 credits (request-shaped) | Returns Xiaohongshu notes matching a keyword, with title, summary, creator, engagement… | Use it to find a topic on Xiaohongshu. Search text is a short summary, so open the note… |
 | [GET /v1/xiaohongshu/trending](#get-v1xiaohongshutrending---5-100-credits-request-shaped) | 5-100 credits (request-shaped) | Returns the live Xiaohongshu hot search board with rank, topic and hot value. | Use it to see what Xiaohongshu is searching right now. A lower limit returns the top of… |
 
 <!-- END:GENERATED:TOC -->
@@ -23,15 +23,15 @@ Xiaohongshu (RedNote), the Chinese lifestyle network. It is not Douyin and not T
 
 ## GET /v1/xiaohongshu/post - 5 credits (advanced)
 
-Returns one Xiaohongshu note from its URL or note id: full body, images or video, creator, likes, comments, saves, shares and the IP province. post.ext.text_truncated is false. Search rows are only a summary. Xiaohongshu does not publish view counts, so post.engagement.views is null. The video link in post.content.media_urls downloads with no extra headers. Xiaohongshu's image servers refuse a download whose User-Agent does not start with Mozilla/5.0, so send a browser User-Agent when you fetch the images.
+Returns one Xiaohongshu note from its URL or note id: full body, images or video, creator, likes, comments, saves, shares and the IP province. post.ext.text_truncated is false. Search rows are only a summary. post.url is the note link with its xsec_token, which Xiaohongshu requires before it opens a note, and post.ext.xsec_token holds the token on its own. The token is issued by Xiaohongshu and expires, so store the note id and fetch a fresh link when you need one. Xiaohongshu does not publish view counts, so post.engagement.views is null. The video link in post.content.media_urls downloads with no extra headers. Xiaohongshu's image servers refuse a download whose User-Agent does not start with Mozilla/5.0, so send a browser User-Agent when you fetch the images.
 
-**Use when** you already have a note URL or note id. Search rows only carry a short summary.
+**Use when** you have a note URL or note id. Pass the id of a note from a creator's list to get its full body and a link that opens.
 **Cost** cache 600 s
 **Paging** none
 
 **Query params**
 
-- `url` (required) - Note URL, for example https://www.xiaohongshu.com/explore/6aac8143000000002a007389, or the bare note id. · e.g. `https://www.xiaohongshu.com/explore/6aac8143000000002a007389`
+- `url` (required) - Note URL, for example https://www.xiaohongshu.com/explore/6adf1cee000000001500931c, or the bare note id. · e.g. `https://www.xiaohongshu.com/explore/6adf1cee000000001500931c`
 
 **Response** `Post` object at `data`, `{ computed, post }` ([full schema](schemas/Post.md))
 
@@ -50,7 +50,7 @@ Returns one Xiaohongshu note from its URL or note id: full body, images or video
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/xiaohongshu/post" \
-  --data-urlencode "url=https://www.xiaohongshu.com/explore/6aac8143000000002a007389" \
+  --data-urlencode "url=https://www.xiaohongshu.com/explore/6adf1cee000000001500931c" \
   -H "x-api-key: $SOCIALCRAWL_API_KEY"
 ```
 
@@ -66,7 +66,7 @@ Returns top level comments on a Xiaohongshu note: text, commenter, likes, reply 
 
 **Query params**
 
-- `url` (required) - Note URL or the bare note id the comments sit under. · e.g. `https://www.xiaohongshu.com/explore/6aac8143000000002a007389`
+- `url` (required) - Note URL or the bare note id the comments sit under. · e.g. `https://www.xiaohongshu.com/explore/6adf1cee000000001500931c`
 - `limit` (optional, integer, 1-20) - Rows to return, 1 to 20. Default 10. Each row costs 5 credits and you are charged only for rows returned.
 - `cursor` (optional, string) - Continuation token from a previous response's pagination block. Omit for the first page.
 - `sort` (optional, enum: relevance | latest | most_liked) - Comment ordering: relevance, latest, or most_liked. Default relevance.
@@ -88,7 +88,7 @@ Returns top level comments on a Xiaohongshu note: text, commenter, likes, reply 
 
 ```bash
 curl -G "https://www.socialcrawl.dev/v1/xiaohongshu/post/comments" \
-  --data-urlencode "url=https://www.xiaohongshu.com/explore/6aac8143000000002a007389" \
+  --data-urlencode "url=https://www.xiaohongshu.com/explore/6adf1cee000000001500931c" \
   -H "x-api-key: $SOCIALCRAWL_API_KEY"
 ```
 
@@ -132,9 +132,9 @@ curl -G "https://www.socialcrawl.dev/v1/xiaohongshu/profile" \
 
 ## GET /v1/xiaohongshu/profile/posts - 5-100 credits (request-shaped)
 
-Returns a Xiaohongshu creator's notes, newest first. Each row has a title, a short summary (post.ext.text_truncated is true) and engagement counts. Pinned notes set post.flags.pinned. Pass the returned cursor to read further. Xiaohongshu does not publish view counts, so post.engagement.views is null.
+Returns a Xiaohongshu creator's notes, newest first. Each row has a title, a short summary (post.ext.text_truncated is true) and engagement counts. Pinned notes set post.flags.pinned. These rows come without an xsec_token, so post.url is the bare note link and post.ext.xsec_token is null; pass the note id to GET /v1/xiaohongshu/post for a link that opens. Pass the returned cursor to read further. Xiaohongshu does not publish view counts, so post.engagement.views is null.
 
-**Use when** you want to read what a creator has published. Summaries are truncated, so open a note for the full text.
+**Use when** you want to read what a creator has published. Rows carry no xsec_token, so open a note by its id on the note endpoint for the full text and a link that opens.
 **Cost** price moves with `limit` · cache 900 s
 **Pricing** 5 credits per row RETURNED. The call holds `limit x 5` up front and settles down to the rows actually delivered. With `max_pages`, `max_items` or `max_credits`, each page walked is billed at this price (a cached page is free), and `max_credits` caps the total.
 **Empty results** An upstream 404 means "zero items", not "not found" - you get `200 {items: []}` and a refund.
@@ -176,7 +176,7 @@ curl -G "https://www.socialcrawl.dev/v1/xiaohongshu/profile/posts" \
 
 ## GET /v1/xiaohongshu/search - 5-100 credits (request-shaped)
 
-Returns Xiaohongshu notes matching a keyword. Each row has a title, a short summary in post.content.text (post.ext.text_truncated is true; the full body is on GET /v1/xiaohongshu/post), the creator, likes, comments, saves, shares and a cover image. Xiaohongshu does not publish view counts, so post.engagement.views is null. Pass the returned cursor to read the next page.
+Returns Xiaohongshu notes matching a keyword. Each row has a title, a short summary in post.content.text (post.ext.text_truncated is true; the full body is on GET /v1/xiaohongshu/post), the creator, likes, comments, saves, shares and a cover image. post.url is the note link with its xsec_token, which Xiaohongshu requires before it opens a note, and post.ext.xsec_token holds the token on its own. Xiaohongshu does not publish view counts, so post.engagement.views is null. Pass the returned cursor to read the next page.
 
 **Use when** you want to find a topic on Xiaohongshu. Search text is a short summary, so open the note when you need the full body.
 **Cost** price moves with `limit` · cache 120 s

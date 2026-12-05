@@ -221,6 +221,7 @@ Bound the spend with the row cap param where the endpoint offers one — on thos
 | `GET /v1/facebook/profile/events` | `include=details` | 1 | 1 | 9 | **9** | up to 8 rows; `limit` is not a row cap |
 | `GET /v1/facebook/profile/photos` | `include=details` | 1 | 1 | 9 | **9** | up to 8 rows; `limit` is not a row cap |
 | `GET /v1/facebook/profile/posts` | `include=engagement` | 1 | 1 | 4 | **4** | up to 3 rows; `limit` is not a row cap |
+| `GET /v1/facebook/profile/posts` | `include=author` | 1 | 1 | 2 | **2** | up to 1 rows; `limit` is not a row cap |
 | `GET /v1/facebook/search/groups` | `include=details` | 1 | 1 | 11 | **11** | up to 10 rows; `limit` is not a row cap |
 | `GET /v1/facebook/search/pages` | `include=details` | 1 | 1 | 11 | **11** | up to 10 rows; `limit` is not a row cap |
 | `GET /v1/facebook/search/posts` | `include=country` | 1 | 1 | 9 | **9** | up to 8 rows; `limit` is not a row cap |

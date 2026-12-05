@@ -121,7 +121,7 @@ Starts an async crawl job and returns a SocialCrawl job id (job_...). Poll or ca
 - `allow_external_links` (optional, boolean) - Follow links off the domain. Off by default, and easy to make expensive: `limit` is the only thing bounding it.
 - `include_paths` (optional, string) - CSV of URL path patterns to crawl, e.g. '/blog/.*,/docs/.*'. Everything else is skipped, which is the cheapest way to narrow a crawl.
 - `exclude_paths` (optional, string) - CSV of URL path patterns to skip, e.g. '/tag/.*'. Applied after include_paths.
-- `webhook_url` (optional, string) - Optional URL the crawl backend calls directly with its own progress events. SocialCrawl does not sign or filter that callback, and its payload carries the backend's own job id, not your job_... id; poll GET /v1/web/jobs/{job_id} for the authoritative status.
+- `webhook_url` (optional, string) - Optional https URL SocialCrawl POSTs the crawl's progress to: `crawl.started` once, `crawl.page` with the pages scraped since the last check (in order, at most 25 pages or 256 KB a delivery), then `crawl.completed` or `crawl.failed`. Each event carries your job_... id and is signed in the `x-socialcrawl-signature` header (`t=<unix>,v1=<hmac-sha256 hex of t.body>`) with the job's own secret, answered as `webhook.secret` on the job. One delivery per event; poll GET /v1/web/jobs/{job_id} for the authoritative status.
 - `formats` (optional, string) - CSV of output formats for each crawled page, e.g. 'markdown' (default) or 'markdown,html'.
 - `goal` (optional, string) - Optional. What you are looking for on the site, in your own words. SocialCrawl maps the site, scrapes the URLs that likely hold it (always at least two), and lists every skipped URL with p. Without this param the crawl follows links by depth only.
 
@@ -333,7 +333,7 @@ Creates an upstream-backed monitor. Creation is free; every scheduled check bill
 - `schedule_text` (optional, string) - Plain-language schedule, such as every 15 minutes.
 - `schedule_cron` (optional, string) - Cron schedule. Mutually exclusive with schedule_text.
 - `timezone` (optional, string) - IANA timezone for the schedule.
-- `webhook_url` (optional, string) - Optional URL the monitoring backend calls directly with its own check payloads. SocialCrawl does not sign or deliver that callback, and the ids in it are the backend's own, not your wm_... id; read GET /v1/web/monitors/{monitor_id}/checks for the authoritative record.
+- `webhook_url` (optional, string) - Optional https URL SocialCrawl POSTs to after each check it records: one `monitor.check.completed` event per check and, when a page changed, one `monitor.page` event with the judged changes. Each event carries your wm_... id and is signed in the `x-socialcrawl-signature` header (`t=<unix>,v1=<hmac-sha256 hex of t.body>`) with the monitor's own secret, answered as `webhook.secret` on the monitor. One delivery per event; GET /v1/web/monitors/{monitor_id}/checks stays the authoritative record.
 - `query` (optional, string) - Search query the monitor re-runs, used only when mode=search. On a scrape monitor the url is the target instead.
 - `goal` (optional, string) - Plain-language description of what a meaningful change looks like, used by the judge to decide whether a check is worth notifying about. A search monitor needs this unless judge_enabled is false.
 - `retention_days` (optional, integer) - How long to keep each check's captured result, 1 to 365 days. Older checks are dropped.
