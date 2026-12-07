@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-07 (web search by meaning, Google result dates, date windows)
+
+- **Re-synced with backend UPGRADE-LOG API-536 to API-565, deployed 05/12/2026 to 06/12/2026 (production `72effcbce`): 95 platforms / 832 -> 837 endpoints.** The bundled registry fingerprint matches production again.
+- **Web (API-563, API-564).** Five new endpoints: `web/search/semantic` and `web/search/news` search by meaning, `web/similar` finds pages about the same thing as a URL, and `web/research` and `web/lists` are jobs read at `web/jobs/{job_id}` (an answer with citations, and up to 100 rows with the columns you name). `web/search` with `include_content=true` and `web/scrape` answer from a second web index when the first cannot.
+- **Date windows (API-561).** A page your `since` or `until` emptied while the list goes on is free, with a `_warnings` line, and on a list that pages by number it leads on to the next page; the page where `since` ends a newest-first list is still billed.
+- **Other lanes.** `google/search` results carry `published_at` when Google prints a date (API-565); `bluesky/search` fills `post.ext.author_followers` (API-538); `twitter/user/followers` walks go on through a second source (API-552); `youtube/channel/about` no longer waits for an email still being revealed (API-556); `instagram/following?mark_new=true` marks the accounts new since the last read (API-558).
+- **Not skill surface:** API-548 to API-551, 553, 554, 555, 557, 559 and 562 (routing, error bodies and warning lines; the generated text did not change), each with its reason in `tests/test_upgrade_log_sync_batch9.py`.
+- **Still open:** API-536, 537 and 539 to 547 (listening streams and web monitors: `references/listening.md` and the monitors description do not cover them yet), and API-560 (held).
+
+Upgrade-log cursor: API-565 (open: API-027 held, API-074 held, API-536, API-537, API-539 to API-547, API-560 held). Registry fingerprint `d52a695abd96816305b91b11176290bfb05ef030d3a32fb7c6ec715df39e6190`.
+
 ## 2026-12-05 (Bluesky replies, Facebook page posts, signed web webhooks)
 
 - **Re-synced with backend UPGRADE-LOG API-521 to API-535, deployed 04/12/2026 to 05/12/2026 (production `382de600e`): 95 platforms / 831 -> 832 endpoints.** The bundled registry fingerprint matches production again.

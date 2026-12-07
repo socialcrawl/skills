@@ -5,7 +5,7 @@
 **Give your AI agent access to 95 social, commerce + research platforms through a single API**
 
 [![Platforms](https://img.shields.io/badge/Platforms-95-blue?style=flat-square)](https://socialcrawl.dev)
-[![Endpoints](https://img.shields.io/badge/Endpoints-832-green?style=flat-square)](https://socialcrawl.dev/docs)
+[![Endpoints](https://img.shields.io/badge/Endpoints-837-green?style=flat-square)](https://socialcrawl.dev/docs)
 [![skills.sh](https://img.shields.io/badge/skills.sh-listed-black?style=flat-square)](https://skills.sh)
 [![Agents](https://img.shields.io/badge/Agents-40+-blueviolet?style=flat-square)](https://skills.sh)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
@@ -32,7 +32,7 @@ One API key. One consistent response format. Every platform. Every response is w
 - Generates working code snippets that call the SocialCrawl API
 - Answers questions about endpoints, parameters, and capabilities
 - Scrapes, crawls, and monitors arbitrary web pages, and drives interactive browser sessions (`/v1/web/*`)
-- Gives exact per-endpoint pricing for all 832 endpoints — cost, tier, cache TTL, and the full rule behind every metered endpoint (bundled pricing reference)
+- Gives exact per-endpoint pricing for all 837 endpoints — cost, tier, cache TTL, and the full rule behind every metered endpoint (bundled pricing reference)
 - Quotes the cost before spending your credits, and reports the real charge afterwards
 - Checks your credit balance
 
@@ -236,7 +236,7 @@ Every response follows a unified envelope:
 | **TikTok** | 39 | Profiles, videos, comments & replies, on-screen text extraction, keyword/hashtag/user/music search + suggestions, hashtag details, trending, audience, followers, similar accounts, liked videos, playlists & collections, place feeds, effects, live, songs, transcripts, Ad Library, profile-360 |
 | **Facebook** | 35 | Pages, Ad Library advertiser profiles and placement/category filters, groups & group posts, posts, comments (and a post's whole thread with every reply), photos, reels (incl. full reels feed with view counts), events, Marketplace, keyword search over posts/videos/pages/people/groups, transcripts, full Ad Library; group events and event details |
 | **YouTube** | 32 | Channels, videos, shorts, comments & replies, sponsors, playlists & items, community posts, search (advanced + autocomplete), trending, live streams, channel contact email lookup, media files (audio/video/subtitles/thumbnails), transcripts, batch videos/channels/transcripts, profile-360; channel search, podcasts, lives and playlists with sorts |
-| **Web Scraping** | 22 | Scrape, web search, site map, LLM extract, async crawl/batch-scrape/agent jobs with per-page error feeds, change monitors, interactive browser sessions, document parse |
+| **Web Scraping** | 27 | Scrape, web search, site map, LLM extract, async crawl/batch-scrape/agent jobs with per-page error feeds, change monitors, interactive browser sessions, document parse |
 | **US Congress Trades** | 19 | US Congress STOCK Act disclosures — trade feeds (all/48h/7d), members, per-politician and per-ticker stats and trades, state delegations, and the full statistics suite (party, sectors, issuers, volume, unusual activity, buy/sell ratio, late filings) |
 | **Goodreads** | 10 | Books with the 1-5 star breakdown, reviews filtered by rating/language/phrase (with `label=`), review comments, editions, search, authors and their books, quotes, series, Listopia lists |
 | **Weibo** | 8 | Accounts (gender, birthday, IP location), posts, comments and replies, account search, the hot-search list, post search back for years with `since`/`until` |
@@ -326,7 +326,7 @@ Every response follows a unified envelope:
 | **SoundCloud** | 1 | Track detail |
 | **Yahoo Search** | 1 | Web search results page |
 
-**Total: 832 endpoints across 95 platforms** — plus two stateful families that are not counted in the endpoint total: **Monitors** (`/v1/monitors/*`, scheduled recipe runs with webhook delivery) and **Cohorts** (`/v1/cohorts/*`, audience-filtered mention search over a panel you upload).
+**Total: 837 endpoints across 95 platforms** — plus two stateful families that are not counted in the endpoint total: **Monitors** (`/v1/monitors/*`, scheduled recipe runs with webhook delivery) and **Cohorts** (`/v1/cohorts/*`, audience-filtered mention search over a panel you upload).
 
 ## Credit System
 
@@ -380,7 +380,7 @@ socialcrawl/
     ├── errors.md          # Every error code and what to do next
     ├── api-overview.md    # Auth, envelope, schemas, pagination, walks, caching, idempotency, events, notifications
     ├── cost-gate.md       # Mandatory request-level pricing formulas and preflight format
-    ├── pricing.md         # Exact credit cost and rule for every one of the 832 endpoints + credit packs
+    ├── pricing.md         # Exact credit cost and rule for every one of the 837 endpoints + credit packs
     ├── recipes.md         # Multi-step jobs with cost, pitfalls and code
     ├── codegen.md         # TypeScript and Python clients and the helper scripts
     ├── prism.md           # Cross-platform Prism composites, Discover and creator search (/v1/prism/*)

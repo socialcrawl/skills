@@ -1,6 +1,6 @@
 # SocialCrawl Reference Index
 
-Built from **95 platforms, 832 endpoints** - the Freshness Check in SKILL.md compares the live `data.stats` against these totals. Pick the platform row, open its file, read the TOC at the top, then only the section you need.
+Built from **95 platforms, 837 endpoints** - the Freshness Check in SKILL.md compares the live `data.stats` against these totals. Pick the platform row, open its file, read the TOC at the top, then only the section you need.
 
 ## Platforms
 
@@ -93,7 +93,7 @@ Built from **95 platforms, 832 endpoints** - the Freshness Check in SKILL.md com
 | Jobs (LinkedIn/Indeed/Bing/Xing listings + salaries) | 18 | GET | [jobs.md](jobs.md) |
 | US Congress Trades (STOCK Act disclosures + statistics) | 19 | GET | [us_congress_trades.md](us_congress_trades.md) |
 | On-Page (single-URL SEO audit) | 1 | GET | [on_page.md](on_page.md) |
-| Web Scraping (scrape, search, crawl, map, agent, sessions) | 22 | GET/POST/PATCH/DELETE | [web.md](web.md) |
+| Web Scraping (scrape, search, crawl, map, agent, sessions) | 27 | GET/POST/PATCH/DELETE | [web.md](web.md) |
 | Universal Search (all platforms at once) | 6 | GET/POST | [search.md](search.md) |
 
 **Link-in-bio:**
@@ -146,7 +146,7 @@ Built from **95 platforms, 832 endpoints** - the Freshness Check in SKILL.md com
 | Yandex | 2 | GET | [yandex.md](yandex.md) |
 | Zillow | 3 | GET | [zillow.md](zillow.md) |
 
-Prism endpoints (`/v1/prism/*`) fan out across many platforms and fold the legs into one report (URL lookup, comment harvesting, reputation, share-of-voice, AI consensus answers, crisis radar, creator vetting, video/app/product intelligence). A few composites keep their platform's own path (e.g. `{platform}/profile/full`, `reddit/omni-search`) and are documented in that platform's reference. Monitors (`/v1/monitors/*`) re-run any recipe on a cadence and deliver each result to a signed webhook. Cohorts (`/v1/cohorts/*` + `/v1/cohort-queries/*`) invert social listening: you upload a panel of public identities and ask which of *them* posted your keywords. Both are stateful resource families, **not** registry endpoints, so neither is part of the 832 count, and they use POST/PUT/PATCH/DELETE in addition to GET.
+Prism endpoints (`/v1/prism/*`) fan out across many platforms and fold the legs into one report (URL lookup, comment harvesting, reputation, share-of-voice, AI consensus answers, crisis radar, creator vetting, video/app/product intelligence). A few composites keep their platform's own path (e.g. `{platform}/profile/full`, `reddit/omni-search`) and are documented in that platform's reference. Monitors (`/v1/monitors/*`) re-run any recipe on a cadence and deliver each result to a signed webhook. Cohorts (`/v1/cohorts/*` + `/v1/cohort-queries/*`) invert social listening: you upload a panel of public identities and ask which of *them* posted your keywords. Both are stateful resource families, **not** registry endpoints, so neither is part of the 837 count, and they use POST/PUT/PATCH/DELETE in addition to GET.
 
 **Withdrawn platforms:** Brave Search, Shopify are registered but soft-disabled - every endpoint returns `503 SERVICE_UNAVAILABLE` and never bills, pending a re-source. Say withdrawn, not unsupported.
 
@@ -259,7 +259,7 @@ One line per endpoint for grep, not for reading: `grep -i transcript references/
 - GET bing/suggestions: search partial query completions suggests see people finish keyword ideas autocomplete
 - GET bing/videos: search hosting site channel duration age view count thumbnail find topic across sites
 - GET bluesky/post: text author attachments reply repost quote counts url replies underneath comments price stock
-- GET bluesky/post/comments: replies reply levels deep parent depth time written thread rebuilt whole conversation example see
+- GET bluesky/post/comments: replies thread url top level levels deep parent depth time written rebuilt whole see
 - GET bluesky/profile: account public display name description avatar follower following post counts join date verified status
 - GET bluesky/search: posts public matching keyword text author reply repost counts post link find people topic
 - GET bluesky/user/followers: accounts follow did handle display name avatar bio verification walk account cursor profile follower audience
@@ -967,6 +967,7 @@ One line per endpoint for grep, not for reading: `grep -i transcript references/
 - GET web/jobs: async crawl batch scrape agent created key kind current status find job did keep
 - GET web/jobs/{job_id}: async current status progress credits charged once finished poll crawl batch scrape agent starting
 - DELETE web/jobs/{job_id}: cancel async cancels running crawl batch scrape agent stops remaining work refunds credits held
+- POST web/lists: start async building job starts builds rows matching criteria columns name sources row build
 - GET web/map: urls site exist without fetching content discover choosing ones scrape crawl batch
 - GET web/monitors: created key target schedule current status review currently monitoring look monitor
 - POST web/monitors: create monitor starts rechecks search schedule set records check track something changes time look
@@ -975,13 +976,17 @@ One line per endpoint for grep, not for reading: `grep -i transcript references/
 - DELETE web/monitors/{monitor_id}: delete deletes stops future checks past check records stay available longer stop temporarily pause
 - GET web/monitors/{monitor_id}/checks: run check recorded see thing watches changed
 - POST web/parse: uploaded document text upload pdf clean markdown along count file itself normal scrape
+- POST web/research: start async job starts searches several steps answer structured output ask sources behind part
 - GET web/scrape: content clean markdown html resolved url status code metadata optional screenshot whole sites start
 - GET web/search: ranked news image query normalized title url snippet yet urls once scrape batch
+- GET web/search/news: articles meaning ranked query means publication date author names passages match follow story brand
+- GET web/search/semantic: meaning ranked query means title url publication date passages match keywords miss strict window
 - GET web/sessions: interactive browser created key status expiry time find open session check still running
 - POST web/sessions: create interactive session starts short lived browser opens url send interactions clicking typing logging
 - GET web/sessions/{session_id}: interactive browser status expiry time billing details check whether still open sending interactions
 - DELETE web/sessions/{session_id}: close interactive closes browser settles credits still held soon done waiting expire
 - POST web/sessions/{session_id}/execute: interaction running code open browser success stdout stderr exit killed flag final expression value
+- GET web/similar: find url thing closest publication date passages match good coverage story rival products related
 - GET weibo/comment/replies: oldest naming answers province posted likes author post comments passing thread
 - GET weibo/post: complete text author time posted repost comment counts topics photos video row shows shortened
 - GET weibo/post/comments: liked newest text time province likes reply count author follower audience reaction chain comment
@@ -1007,7 +1012,7 @@ One line per endpoint for grep, not for reading: `grep -i transcript references/
 - GET yelp/search: businesses matching term location placelist name rating review count fields provider rows sort ads
 - GET yelp/search/full: businesses cards placelist path documented carry fuller business query location sort ads cursor card
 - GET youtube/channel: info public profile subscriber count author followers rounded above video view totals description banner audience
-- GET youtube/channel/about: contact email country try credit carries some channels charged address behind view button take
+- GET youtube/channel/about: contact email country try credit carries some channels charged address behind view button takes
 - GET youtube/channel/community-posts: tab post url text images attached video count publish time info image bulk batch
 - GET youtube/channel/lives: live streams past tab title url thumbnail view count publish time duration track streaming
 - GET youtube/channel/playlists: tab playlist title thumbnail video count info url discover pass items videos inside

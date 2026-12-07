@@ -64,7 +64,7 @@ Returns the comments on a Gab post, up to 25 a page, in the unified Comment shap
 - `url` (required) - Gab post URL (`https://gab.com/<handle>/posts/<id>`). A bare numeric post id is accepted too. · e.g. `https://gab.com/a/posts/117445750063805239`
 - `cursor` (optional, string) - The `next_cursor` value from the previous page (a page number), passed back unchanged.
 - `sort` (optional, enum: newest | oldest | top) - `newest` (the default), `oldest`, or `top` (Gab's own ranking, which favours the most liked comments).
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`. A page left with no rows is free, and `_warnings` says so. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `max_pages` (1-50) → [walks](api-overview.md#search-filters-and-multi-page-walks); `max_items` (1-5000) · `max_credits` (1-100000) → [one-call walks](api-overview.md#get-more-in-one-call-max_items-max_credits-max_pages); `until` → [date window](api-overview.md#date-window-since-until)
 
 **Response** `CommentList` rows at `data.items[]`, each `{ comment, computed }` ([full schema](schemas/CommentList.md))
@@ -129,7 +129,7 @@ Searches public Gab posts by keyword, newest first, up to 25 a page, in the unif
 
 - `query` (required) - Search terms matched against post text. · e.g. `RNLI`
 - `cursor` (optional, string) - The `next_cursor` value from the previous page (a page number), passed back unchanged.
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`. A page left with no rows is free, and `_warnings` says so. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `max_pages` (1-50) → [walks](api-overview.md#search-filters-and-multi-page-walks); `max_items` (1-5000) · `max_credits` (1-100000) → [one-call walks](api-overview.md#get-more-in-one-call-max_items-max_credits-max_pages); `until` → [date window](api-overview.md#date-window-since-until)
 
 **Response** `PostList` rows at `data.items[]`, each `{ computed, post }` ([full schema](schemas/PostList.md))
@@ -163,7 +163,7 @@ Returns a Gab account's timeline, newest first, up to 20 posts a page, in the un
 
 - `handle` (required) - Gab username without the @ (letters, digits and underscores, up to 30 characters), as in gab.com/<handle>. · e.g. `a`
 - `cursor` (optional, string) - The `next_cursor` value from the previous page, passed back unchanged to fetch the next older page.
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`. A page left with no rows is free, and `_warnings` says so. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `max_pages` (1-50) → [walks](api-overview.md#search-filters-and-multi-page-walks); `max_items` (1-5000) · `max_credits` (1-100000) → [one-call walks](api-overview.md#get-more-in-one-call-max_items-max_credits-max_pages); `until` → [date window](api-overview.md#date-window-since-until)
 
 **Response** `PostList` rows at `data.items[]`, each `{ computed, post }` ([full schema](schemas/PostList.md))

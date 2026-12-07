@@ -257,7 +257,7 @@ Returns written customer reviews for a Sephora product, 10 per page by default, 
 - `limit` (optional, integer, 1-100) - Reviews per page, 1 to 100. Default 10.
 - `sort_by` (optional, enum: most_helpful | highest_rating | lowest_rating | oldest | newest) - Review ordering: most_helpful, highest_rating, lowest_rating, oldest, newest.
 - `rating` (optional, integer, 1-5) - Keep only reviews with this star value, 1 to 5.
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`. A page left with no rows is free, and `_warnings` says so. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `label` (sentiment | issue | reports | incentivized | injection; paid: reports, incentivized, injection) · `label_evidence` (1) · `reports` → [labels](api-overview.md#labels-relevance-and-quality); `max_pages` (1-50) → [walks](api-overview.md#search-filters-and-multi-page-walks); `max_items` (1-5000) · `max_credits` (1-100000) → [one-call walks](api-overview.md#get-more-in-one-call-max_items-max_credits-max_pages); `until` → [date window](api-overview.md#date-window-since-until)
 
 **Constraints**

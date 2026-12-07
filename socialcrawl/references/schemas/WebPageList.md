@@ -1,10 +1,11 @@
 # WebPageList fields
 
-Every field the 2 field-mapped endpoints returning `WebPageList` can carry, with paths exactly as returned (relative to the row; each endpoint's **Response** line says where its rows sit). One endpoint fills only some of them: its own section lists its top fields, fill rates, never-filled fields and opt-in fields.
+Every field the 5 field-mapped endpoints returning `WebPageList` can carry, with paths exactly as returned (relative to the row; each endpoint's **Response** line says where its rows sit). One endpoint fills only some of them: its own section lists its top fields, fill rates, never-filled fields and opt-in fields.
 
 | Field | Type | Meaning |
 |---|---|---|
 | `page.answer` | unknown | The source's answer to a question about the page, when you asked for the `answer` format. Null otherwise. Its shape follows the format, so it has no single fixed shape. |
+| `page.author` | string\|null | The page's author as the page names them. Only on `web/search/semantic`, `web/search/news` and `web/similar`; null when the page names none. |
 | `page.change_tracking` | unknown | What changed on the page since the last scrape of it, when you asked for the `changeTracking` format. Null otherwise. Its shape follows the format, so it has no single fixed shape. |
 | `page.content.html` | string\|null | HTML body. |
 | `page.content.markdown` | string\|null | Markdown body. |
@@ -23,6 +24,7 @@ Every field the 2 field-mapped endpoints returning `WebPageList` can carry, with
 | `page.fetched_at` | string\|null | Fetch timestamp when reported. |
 | `page.final_url` | string\|null | Final resolved URL after redirects. |
 | `page.highlights` | unknown | The passages the source picked out of the page, when you asked for the `highlights` format. Null otherwise. Its shape follows the format, so it has no single fixed shape. |
+| `page.image_url` | string\|null | The page's lead image URL as the page declares it. Only on `web/search/semantic`, `web/search/news` and `web/similar`; null when the page declares none. |
 | `page.media.audio_url` | string\|null | Audio URL. |
 | `page.media.screenshot_url` | string\|null | Screenshot URL when requested. |
 | `page.media.video_url` | string\|null | Video URL. |

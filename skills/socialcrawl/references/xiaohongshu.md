@@ -70,7 +70,7 @@ Returns top level comments on a Xiaohongshu note: text, commenter, likes, reply 
 - `limit` (optional, integer, 1-20) - Rows to return, 1 to 20. Default 10. Each row costs 5 credits and you are charged only for rows returned.
 - `cursor` (optional, string) - Continuation token from a previous response's pagination block. Omit for the first page.
 - `sort` (optional, enum: relevance | latest | most_liked) - Comment ordering: relevance, latest, or most_liked. Default relevance.
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`. A page left with no rows is free, and `_warnings` says so. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `max_pages` (1-50) → [walks](api-overview.md#search-filters-and-multi-page-walks); `max_items` (1-5000) · `max_credits` (1-100000) → [one-call walks](api-overview.md#get-more-in-one-call-max_items-max_credits-max_pages); `until` → [date window](api-overview.md#date-window-since-until)
 
 **Response** `CommentList` rows at `data.items[]`, each `{ comment, computed }` ([full schema](schemas/CommentList.md))
@@ -146,7 +146,7 @@ Returns a Xiaohongshu creator's notes, newest first. Each row has a title, a sho
 - `id` (optional, string) - User id, the author_user_id on a note. Not the RedNote id.
 - `limit` (optional, integer, 1-20) - Rows to return, 1 to 20. Default 10. Each row costs 5 credits and you are charged only for rows returned.
 - `cursor` (optional, string) - Continuation token from a previous response's pagination block. Omit for the first page.
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`. A page left with no rows is free, and `_warnings` says so. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `max_pages` (1-50) → [walks](api-overview.md#search-filters-and-multi-page-walks); `max_items` (1-5000) · `max_credits` (1-100000) → [one-call walks](api-overview.md#get-more-in-one-call-max_items-max_credits-max_pages); `until` → [date window](api-overview.md#date-window-since-until)
 
 **Constraints**
@@ -192,7 +192,7 @@ Returns Xiaohongshu notes matching a keyword. Each row has a title, a short summ
 - `sort` (optional, enum: relevance | latest | most_liked | most_commented | most_collected) - Result ordering: relevance, latest, most_liked, most_commented, or most_collected. Default relevance.
 - `type` (optional, enum: all | image | video) - Note type: all, image, or video. Default all.
 - `published` (optional, enum: all | day | week | half_year) - Recency window: all, day, week, or half_year. Default all.
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`. A page left with no rows is free, and `_warnings` says so. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `max_pages` (1-50) → [walks](api-overview.md#search-filters-and-multi-page-walks); `max_items` (1-5000) · `max_credits` (1-100000) → [one-call walks](api-overview.md#get-more-in-one-call-max_items-max_credits-max_pages); `until` → [date window](api-overview.md#date-window-since-until)
 
 **Response** `PostList` rows at `data.items[]`, each `{ computed, post }` ([full schema](schemas/PostList.md))

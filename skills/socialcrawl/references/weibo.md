@@ -35,7 +35,7 @@ Returns the replies under one Weibo comment, oldest first, each naming the comme
 - `comment_id` (required) - The comment id, comment.id on GET /v1/weibo/post/comments. · e.g. `5361992540099003`
 - `limit` (optional, integer, 1-20) - Replies to return, 1 to 20. Default 20.
 - `cursor` (optional, string) - Continuation token from a previous response's pagination block, passed back with the same parameters. Omit for the first page.
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`. A page left with no rows is free, and `_warnings` says so. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `max_pages` (1-50) → [walks](api-overview.md#search-filters-and-multi-page-walks); `max_items` (1-5000) · `max_credits` (1-100000) → [one-call walks](api-overview.md#get-more-in-one-call-max_items-max_credits-max_pages); `until` → [date window](api-overview.md#date-window-since-until)
 
 **Response** `CommentList` rows at `data.items[]`, each `{ comment, computed }` ([full schema](schemas/CommentList.md))
@@ -103,7 +103,7 @@ Returns the comments on a Weibo post, most liked first (hot) or newest first (la
 - `sort` (optional, enum: hot | latest) - hot (most liked first) or latest (newest first). Default hot.
 - `limit` (optional, integer, 1-40) - Comments to return, 1 to 40. Default 40.
 - `cursor` (optional, string) - Continuation token from a previous response's pagination block, passed back with the same parameters. Omit for the first page.
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`. A page left with no rows is free, and `_warnings` says so. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `max_pages` (1-50) → [walks](api-overview.md#search-filters-and-multi-page-walks); `max_items` (1-5000) · `max_credits` (1-100000) → [one-call walks](api-overview.md#get-more-in-one-call-max_items-max_credits-max_pages); `until` → [date window](api-overview.md#date-window-since-until)
 
 **Response** `CommentList` rows at `data.items[]`, each `{ comment, computed }` ([full schema](schemas/CommentList.md))
@@ -179,7 +179,7 @@ Returns a Weibo account's posts, newest first, up to 50 a page, with exact repos
 - `media_only` (optional, boolean) - true to list only posts with photos or video. Default false.
 - `limit` (optional, integer, 1-50) - Posts to return, 1 to 50. Default 50.
 - `cursor` (optional, string) - Continuation token from a previous response's pagination block, passed back with the same parameters. Omit for the first page.
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`. A page left with no rows is free, and `_warnings` says so. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `max_pages` (1-50) → [walks](api-overview.md#search-filters-and-multi-page-walks); `max_items` (1-5000) · `max_credits` (1-100000) → [one-call walks](api-overview.md#get-more-in-one-call-max_items-max_credits-max_pages); `until` → [date window](api-overview.md#date-window-since-until)
 
 **Constraints**

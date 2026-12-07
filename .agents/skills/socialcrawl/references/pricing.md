@@ -1,6 +1,6 @@
 # SocialCrawl Pricing Reference
 
-Complete per-endpoint credit pricing for all 832 active endpoints across 95 platforms. Auto-derived from the live endpoint registry - the same registry the router uses to charge your balance.
+Complete per-endpoint credit pricing for all 837 active endpoints across 95 platforms. Auto-derived from the live endpoint registry - the same registry the router uses to charge your balance.
 
 ## How billing works
 
@@ -25,9 +25,9 @@ Most endpoints sit on a simple 1 / 5 / 10 ladder. A set of bundle and fan-out en
 | standard | 1 credit | 335 | Profiles, posts, comments, search, reference data |
 | advanced | 5 credits | 181 | Ad libraries, trending, audience analytics, app/product/business/place reviews, retail catalogs, LinkedIn social graph + jobs |
 | premium | 10 credits | 23 | Video transcripts, LinkedIn people/job search + reactions, app-listings search |
-| **custom (flat/metered)** | **varies (0-126,375)** | 293 | Prism composites, `{platform}/profile/full`, `search/everywhere` (20), `search/forums` (10), `search/news` (2-62 metered), `naver/brief` (10), the free `/v1/utility/*` endpoints (`utility/ai-detection` is a standard 1 credit), web scrape/crawl/agent/sessions; `prism/discover` and `prism/creators` are capped by the caller's `max_credits` |
+| **custom (flat/metered)** | **varies (0-126,375)** | 298 | Prism composites, `{platform}/profile/full`, `search/everywhere` (20), `search/forums` (10), `search/news` (2-62 metered), `naver/brief` (10), the free `/v1/utility/*` endpoints (`utility/ai-detection` is a standard 1 credit), web scrape/crawl/agent/sessions; `prism/discover` and `prism/creators` are capped by the caller's `max_credits` |
 
-Two groupings, both totalling 832: the table above counts endpoints **by pricing rule** (a custom override is its own row); counted instead **by base tier** (custom endpoints folded back into the ladder tier they sit on) the split is **509 standard · 272 advanced · 51 premium = 832**. Exact per-endpoint costs are in the tables below.
+Two groupings, both totalling 837: the table above counts endpoints **by pricing rule** (a custom override is its own row); counted instead **by base tier** (custom endpoints folded back into the ladder tier they sit on) the split is **509 standard · 275 advanced · 53 premium = 837**. Exact per-endpoint costs are in the tables below.
 
 ## Credit packs
 
@@ -93,7 +93,7 @@ When a pull would cost more than a user's likely balance, say so and offer the c
 
 ## Metered and custom-priced endpoints
 
-230 endpoints do not charge a flat ladder price. Each one holds an upfront ceiling and refunds the unused portion, so the response `credits_used` is always the real charge. Quote the RANGE to a user before calling, then report the actual charge afterwards.
+235 endpoints do not charge a flat ladder price. Each one holds an upfront ceiling and refunds the unused portion, so the response `credits_used` is always the real charge. Quote the RANGE to a user before calling, then report the actual charge afterwards.
 
 | Endpoint | Range | How it is charged |
 |----------|-------|-------------------|
@@ -298,9 +298,14 @@ When a pull would cost more than a user's likely balance, say so and offer the c
 | `POST /v1/web/batch-scrape` | N credits for N submitted URLs | 1 credit per URL submitted, held up front and refunded down to the URLs actually scraped when the job settles |
 | `POST /v1/web/crawl` | 1-10,000 credits | 1 credit per page crawled. Submitting holds `limit` credits up front (default limit 10, max 10,000) and the unused portion is refunded when the job settles |
 | `GET /v1/web/extract` | 5 credits | A flat 5 credits. It runs through the metered pricer for consistency with the rest of the web surface, but nothing in your query changes the charge |
+| `POST /v1/web/lists` | 12-500 credits | A flat price by effort: 12 credits (minimal), 25 (low), 100 (medium) or 500 (high), held when the job starts. The whole hold is refunded when the run fails or the list comes back empty. |
+| `POST /v1/web/research` | 12-500 credits | A flat price by effort: 12 credits (minimal), 25 (low), 100 (medium) or 500 (high), held when the job starts. The whole hold is refunded when the run fails. |
 | `GET /v1/web/scrape` | 1-5 credits | 1 credit for a standard scrape. `proxy=auto`, `proxy=enhanced` and `pdf_parse=true` hold 5 credits and settle to what the fetch actually used, so a page a plain request could read still costs 1. Nothing else moves the price: screenshots, tag filters, `wait_for` and a mobile viewport are included. A page that comes back as the site's own block or error page (HTTP 400 or more), a CAPTCHA, a sign-in wall or an empty shell is returned with `page_state` saying so and a `_warnings` line, and is not charged. When the page scrapers cannot open a LinkedIn, Instagram, Facebook, Reddit, TikTok, YouTube, X or Threads profile or post, the page is read through that platform's own endpoint and costs that endpoint's price instead: 5 credits for a LinkedIn profile, company page or post, 1 credit for the others. The scrape's own charge is refunded to 0, so you pay the platform price once, and Activity Logs show the platform call as its own row |
 | `GET /v1/web/search` | 2-120 credits | 2 credits per 10 results, so `limit` up to 10 costs 2, 11-20 costs 4, and the 100 maximum costs 20. `include_content=true` adds 1 credit per result, because it scrapes each result page as well as reading the SERP row - that is what takes a 100-result content search to the 120-credit ceiling. The hold settles down to the work actually done |
+| `GET /v1/web/search/news` | 4-102 credits | 7 credits for up to 10 results (4 with mode=fast, 12 with mode=deep), then 1 credit for each result above 10. The hold is on limit; you pay for the results returned, and an empty answer costs 0. |
+| `GET /v1/web/search/semantic` | 4-102 credits | 7 credits for up to 10 results (4 with mode=fast, 12 with mode=deep), then 1 credit for each result above 10. The hold is on limit; you pay for the results returned, and an empty answer costs 0. |
 | `POST /v1/web/sessions` | 5-20 credits | 20 credits per browser-hour, minimum 5. The hold is taken from `ttl_seconds` when the session is created (60s default = 5, the 3,600s maximum = 20) and settled when it closes |
+| `GET /v1/web/similar` | 4-94 credits | 4 credits for up to 10 results, then 1 credit for each result above 10. The hold is on limit; you pay for the results returned, and an empty answer costs 0. |
 | `GET /v1/xiaohongshu/post/comments` | 5-100 credits | 5 credits per row RETURNED. The call holds `limit x 5` up front and settles down to the rows actually delivered. With `max_pages`, `max_items` or `max_credits`, each page walked is billed at this price (a cached page is free), and `max_credits` caps the total. |
 | `GET /v1/xiaohongshu/profile/posts` | 5-100 credits | 5 credits per row RETURNED. The call holds `limit x 5` up front and settles down to the rows actually delivered. With `max_pages`, `max_items` or `max_credits`, each page walked is billed at this price (a cached page is free), and `max_credits` caps the total. |
 | `GET /v1/xiaohongshu/search` | 5-100 credits | 5 credits per row RETURNED. The call holds `limit x 5` up front and settles down to the rows actually delivered. With `max_pages`, `max_items` or `max_credits`, each page walked is billed at this price (a cached page is free), and `max_credits` caps the total. |
@@ -436,7 +441,7 @@ When a pull would cost more than a user's likely balance, say so and offer the c
 | Endpoint | Method | What it returns | Credits | Tier | Cache |
 |----------|--------|-----------------|---------|------|-------|
 | `/v1/bluesky/post` | GET | Get a Bluesky post | 1 | standard | 600s |
-| `/v1/bluesky/post/comments` | GET | List the replies to a Bluesky post | 1 | standard | 300s |
+| `/v1/bluesky/post/comments` | GET | List the replies in a Bluesky thread | 1 | standard | 300s |
 | `/v1/bluesky/profile` | GET | Get a Bluesky profile | 1 | standard | 900s |
 | `/v1/bluesky/search` | GET | Search Bluesky posts | 1 | standard | 120s |
 | `/v1/bluesky/user/followers` | GET | List a Bluesky user's followers | 1 | standard | 300s |
@@ -1513,7 +1518,7 @@ When a pull would cost more than a user's likely balance, say so and offer the c
 | `/v1/wayfair/reviews` | GET | Get Wayfair product reviews | 5-9 (metered) | advanced | 300s |
 | `/v1/wayfair/search` | GET | Search Wayfair products | 5 | advanced | 120s |
 
-### Web Scraping (22)
+### Web Scraping (27)
 
 | Endpoint | Method | What it returns | Credits | Tier | Cache |
 |----------|--------|-----------------|---------|------|-------|
@@ -1524,6 +1529,7 @@ When a pull would cost more than a user's likely balance, say so and offer the c
 | `/v1/web/jobs` | GET | List async web jobs | 0 | custom | none |
 | `/v1/web/jobs/{job_id}` | GET | Get an async web job | 0 | custom | none |
 | `/v1/web/jobs/{job_id}` | DELETE | Cancel an async web job | 0 | custom | none |
+| `/v1/web/lists` | POST | Start an async list-building job | 12-500 (metered) | custom | none |
 | `/v1/web/map` | GET | Map URLs on a site | 1 | custom | 120s |
 | `/v1/web/monitors` | GET | List web monitors | 0 | custom | none |
 | `/v1/web/monitors` | POST | Create a web monitor | 0 | custom | none |
@@ -1532,13 +1538,17 @@ When a pull would cost more than a user's likely balance, say so and offer the c
 | `/v1/web/monitors/{monitor_id}` | DELETE | Delete a web monitor | 0 | custom | none |
 | `/v1/web/monitors/{monitor_id}/checks` | GET | List web monitor checks | 0 | custom | none |
 | `/v1/web/parse` | POST | Parse an uploaded document | 1 | custom | none |
+| `/v1/web/research` | POST | Start an async web research job | 12-500 (metered) | custom | none |
 | `/v1/web/scrape` | GET | Scrape a web page | 1-5 (metered) | custom | none |
 | `/v1/web/search` | GET | Search the web | 2-120 (metered) | custom | 120s |
+| `/v1/web/search/news` | GET | Search news articles by meaning | 4-102 (metered) | custom | 300s |
+| `/v1/web/search/semantic` | GET | Search the web by meaning | 4-102 (metered) | custom | 300s |
 | `/v1/web/sessions` | GET | List interactive web sessions | 0 | custom | none |
 | `/v1/web/sessions` | POST | Create an interactive web session | 5-20 credits (request-shaped) | custom | none |
 | `/v1/web/sessions/{session_id}` | GET | Get an interactive web session | 0 | custom | none |
 | `/v1/web/sessions/{session_id}` | DELETE | Close an interactive web session | 0 | custom | none |
 | `/v1/web/sessions/{session_id}/execute` | POST | Execute an interaction in a web session | 0 | custom | none |
+| `/v1/web/similar` | GET | Find pages similar to a URL | 4-94 (metered) | custom | 300s |
 
 ### Weibo (8)
 
@@ -1599,7 +1609,7 @@ When a pull would cost more than a user's likely balance, say so and offer the c
 | Endpoint | Method | What it returns | Credits | Tier | Cache |
 |----------|--------|-----------------|---------|------|-------|
 | `/v1/youtube/channel` | GET | Get YouTube channel info | 1 | standard | 900s |
-| `/v1/youtube/channel/about` | GET | Get a YouTube channel's contact email and country. Try the 1-credit youtube/channel first: it already carries the email for some channels, and you are charged here only when an address is returned. A first read of an address behind the View email address button can take up to 5 minutes, so set your HTTP timeout to at least 300s; on a 503, retry after the Retry-After seconds | 25 | custom | 900s |
+| `/v1/youtube/channel/about` | GET | Get a YouTube channel's contact email and country. Try the 1-credit youtube/channel first: it already carries the email for some channels, and you are charged here only when an address is returned. An address behind the View email address button takes minutes to read, and the call does not wait for it: until it is read, the call answers a free 503, so retry after its Retry-After seconds | 25 | custom | 900s |
 | `/v1/youtube/channel/community-posts` | GET | List a YouTube channel's community posts | 1-2 (metered) | standard | 600s |
 | `/v1/youtube/channel/lives` | GET | List a YouTube channel's live streams | 1-7 (metered) | standard | 600s |
 | `/v1/youtube/channel/playlists` | GET | List a YouTube channel's playlists | 1 | standard | 600s |

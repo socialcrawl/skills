@@ -145,7 +145,7 @@ curl -G "https://www.socialcrawl.dev/v1/google/adlibrary/advertisers/search" \
 Returns the AI Overview Google shows at the top of its results for a query. `answer` is the text, `blocks` keep Google's layout (paragraphs, headings, lists with their items, tables as rows) with the sources each block rests on, and `sources` lists the cited pages numbered from 1 (index, url, title, site, snippet), the shape GET /v1/perplexity/research answers in. A query Google shows no AI Overview for returns 404 and is not charged. An answer takes about 10 to 15 seconds. Two identical queries in flight at once share one upstream read: the second waits for the first and can take as long, yet reports `cached: true`.
 
 **Use when** you want to track what Google's AI says about a brand or topic, see which pages it cites, or monitor answers by country.
-**Cost** cache 120 s
+**Cost** cache 120 s · multi-source (billed once)
 **Paging** none
 
 **Query params**
@@ -645,7 +645,7 @@ Returns ads from a specific company/domain in the Google Ads Transparency Center
 - `format` (optional, enum: text | image | video) - Ad format to filter by: text, image, or video
 - `get_ad_details` (optional, string) - Set to true to get the ad details. Will cost 25 credits.
 - `cursor` (optional, string) - Cursor to paginate through results
-- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`, and each page costs what a page costs even when every row on it is filtered out. Aliases: [date window](api-overview.md#date-window-since-until).
+- `since` (optional, string) - Rows published from this date: YYYY-MM-DD (midnight UTC) or ISO 8601. Rows older than it are left off each page. This list is not in date order, so the walk does not stop at the date: keep following `next_cursor`. A page left with no rows is free, and `_warnings` says so. Aliases: [date window](api-overview.md#date-window-since-until).
 - **Shared controls** `max_pages` (1-50) → [walks](api-overview.md#search-filters-and-multi-page-walks); `max_items` (1-5000) · `max_credits` (1-100000) → [one-call walks](api-overview.md#get-more-in-one-call-max_items-max_credits-max_pages); `until` → [date window](api-overview.md#date-window-since-until)
 
 **Constraints**
@@ -829,7 +829,7 @@ curl -G "https://www.socialcrawl.dev/v1/google/patents" \
 
 ## GET /v1/google/search - 1 credit (standard)
 
-Returns Google search results for a query. Each result includes title, URL, and a text snippet. Google's own operators work in the query: `site:theqoo.net 다한증` returns only pages from that site (measured 09/10/2026: every row on the named domain), which makes this the cheapest way to find posts on one forum or community before reading them with /v1/web/scrape. Ten results a page; `page` walks further. A query with no results (common for a `site:` search) is a free `200` with `items: []` and `empty_reason: "no_matches"`, never a 404.
+Returns Google search results for a query. Each result includes title, URL, and a text snippet. Google's own operators work in the query: `site:theqoo.net 다한증` returns only pages from that site (measured 09/10/2026: every row on the named domain), which makes this the cheapest way to find posts on one forum or community before reading them with /v1/web/scrape. Ten results a page; `page` walks further. A query with no results (common for a `site:` search) is a free `200` with `items: []` and `empty_reason: "no_matches"`, never a 404. A result carries `published_at` when Google prints a date before its snippet: the printed day (`2026-11-12`), or, for a label such as `6 days ago`, the time worked out from the moment of the search. A result without such a label has no `published_at`; `description` keeps the label as Google printed it.
 
 **Use when** you want it for general web results; for Korean web pages use naver/webkr/search, and for news headlines use google_news/search.
 **Cost** cache 120 s · multi-source (billed once)

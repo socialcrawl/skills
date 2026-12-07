@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CANONICAL = Path(os.environ.get("SOCIALCRAWL_SKILL_ROOT") or ROOT / ".agents" / "skills" / "socialcrawl")
 REFS = CANONICAL / "references"
 
-SYNC_CURSOR = "API-535"
+SYNC_CURSOR = "API-565"
 
 # Rows the skill has nothing to say about, with the reason.
 NOT_SKILL_SURFACE = {

@@ -1785,6 +1785,8 @@ class WebPagePage(TypedDict, total=False):
     scrape_id: Optional[str]
     fetched_at: Optional[str]
     published_at: Optional[str]
+    author: Optional[str]
+    image_url: Optional[str]
     content: WebPagePageContent
     media: WebPagePageMedia
     title: Optional[str]

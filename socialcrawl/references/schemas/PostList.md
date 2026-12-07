@@ -102,8 +102,8 @@ Every field the 127 field-mapped endpoints returning `PostList` can carry, with 
 | `post.ext.ad.video_sd_url` | unknown\|null | Link to the standard-definition video. |
 | `post.ext.ad.video_url_360p` | unknown | Link to the 360p video. |
 | `post.ext.ad.video_url_540p` | unknown | Link to the 540p video. |
-| `post.ext.all_media_urls` | array\|null | Every media URL on the post in source order. Present only when there is more than one. X only. (seen in a sample response) |
-| `post.ext.alt_text` | string\|null | A description of the image, never the post's own text: Pinterest's machine caption, or on X the alt text the author wrote for the post's first photo or video (null when they wrote none). |
+| `post.ext.all_media_urls` | array\|null | Every media URL on the post in source order. Present only when there is more than one. X only. (on some endpoints only when the fallback source serves) |
+| `post.ext.alt_text` | string\|null | A description of the image, never the post's own text: Pinterest's machine caption, or on X the alt text the author wrote for the post's first photo or video (null when they wrote none). (on some endpoints only when the fallback source serves) |
 | `post.ext.apple_music.artist_id` | unknown | The artist's id. |
 | `post.ext.apple_music.artist_url` | unknown | Link to the artist's page. |
 | `post.ext.apple_music.content_advisory` | unknown\|null | Content advisory label, such as `explicit`. |
@@ -112,8 +112,8 @@ Every field the 127 field-mapped endpoints returning `PostList` can carry, with 
 | `post.ext.apple_music.release_date` | unknown | Release date, as YYYY-MM-DD. |
 | `post.ext.archived` | boolean\|null | Whether a Reddit post is archived, so it can no longer be voted on or commented on. Null where the source that answered does not report it. (on some endpoints only when the fallback source serves) |
 | `post.ext.article` | object\|null | The article a link post shares. |
-| `post.ext.article_preview` | string\|null | The opening text of the X Article the post publishes, as X previews it (a few hundred characters). Null when the post is no article or the source sends no preview. twitter/article returns the whole body. X only. (seen in a sample response) |
-| `post.ext.article_url` | string\|null | The X Article the post publishes, as its x.com/i/article link. Null when the post is no article. X only. (seen in a sample response) |
+| `post.ext.article_preview` | string\|null | The opening text of the X Article the post publishes, as X previews it (a few hundred characters). Null when the post is no article or the source sends no preview. twitter/article returns the whole body. X only. (on some endpoints only when the fallback source serves) |
+| `post.ext.article_url` | string\|null | The X Article the post publishes, as its x.com/i/article link. Null when the post is no article. X only. (on some endpoints only when the fallback source serves) |
 | `post.ext.article.source` | string | The article's publisher or domain. (seen in a sample response) |
 | `post.ext.article.title` | string | Title of the shared article. (seen in a sample response) |
 | `post.ext.article.url` | string | Link to the article. (seen in a sample response) |
@@ -126,7 +126,7 @@ Every field the 127 field-mapped endpoints returning `PostList` can carry, with 
 | `post.ext.author_followers` | number\|null | The creator's follower count as embedded in the search payload itself, when the search source happens to carry one. On `instagram/search/reels` it is null on a plain call, because Instagram stopped sending follower counts in its search payload in August 2026; send `include=creator` (or `country`) and it is filled from the creator's profile, 2 credits per creator looked up. It stays null when that lookup does not resolve. (with `include=channel`, `include=creator` on some endpoints) (on some endpoints only when the fallback source serves) |
 | `post.ext.author_following` | number\|null | Accounts the author follows, as of when the list source captured the row. Not live. (with `include=creator` on some endpoints) (on some endpoints only when the fallback source serves) |
 | `post.ext.author_headline` | string\|null | The author's profile headline. LinkedIn only. |
-| `post.ext.author_id` | string\|null | The creator's platform-native numeric user id. On TikTok search and list items, pass to `/v1/tiktok/profile?user_id=` for the creator's current follower count (survives username changes). On Instagram `/v1/instagram/search/reels`, `/v1/instagram/search/hashtag` and `/v1/instagram/location/posts` items it is present on every row, accepted by `/v1/instagram/profile/country?user_id=` and `/v1/instagram/basic-profile?userId=`. On Facebook it appears when the upstream exposed a numeric actor id and no real handle. On X post endpoints it is the author's numeric account id, the same as `author.id` on `/v1/twitter/profile`. (with `include=details` on some endpoints) |
+| `post.ext.author_id` | string\|null | The creator's platform-native numeric user id. On TikTok search and list items, pass to `/v1/tiktok/profile?user_id=` for the creator's current follower count (survives username changes). On Instagram `/v1/instagram/search/reels`, `/v1/instagram/search/hashtag` and `/v1/instagram/location/posts` items it is present on every row, accepted by `/v1/instagram/profile/country?user_id=` and `/v1/instagram/basic-profile?userId=`. On Facebook it appears when the upstream exposed a numeric actor id and no real handle. On X post endpoints it is the author's numeric account id, the same as `author.id` on `/v1/twitter/profile`. (with `include=details` on some endpoints) (on some endpoints only when the fallback source serves) |
 | `post.ext.author_instagram_handle` | string\|null | TikTok: the Instagram handle the author links on their profile, null when none. |
 | `post.ext.author_is_premium` | boolean\|null | True when LinkedIn marks the author as a Premium member. Null otherwise: LinkedIn sends the mark only when it is true, so null does not mean the author is not Premium. LinkedIn post search. |
 | `post.ext.author_joined_at` | string\|null | When the author's account was created, as YYYY-MM-DD. On every row of `/v1/twitter/tweet`, `/v1/twitter/user/tweets`, `/v1/twitter/search/tweets`, `/v1/twitter/user/media` and `/v1/twitter/community/tweets`, not on replies. X only. |
@@ -153,14 +153,11 @@ Every field the 127 field-mapped endpoints returning `PostList` can carry, with 
 | `post.ext.board_name` | string\|null | Name of the board the pin was saved to. Pinterest only. |
 | `post.ext.caption` | string\|null | Whether the video owner uploaded a caption track, as the string true or false. Captions YouTube makes automatically do not count, so `false` does not mean the video has no transcript. YouTube only. (seen in a sample response) |
 | `post.ext.captions` | array\|null | TikTok's caption files for the video, each `{ language, auto_generated, format, url, expires_at }`; `[]` when it has none, null when the row says nothing. The signed `url` stops working at `expires_at`. |
-| `post.ext.card` | object\|null | The card X shows for the post. A link card gives type (summary, summary_large_image or player), url (the destination), title, description, domain, image_url and site_username (the linked site's X account). A live broadcast card gives type broadcast, url, title, state as X reports it (for example ENDED or TIMED_OUT), broadcaster_username and image_url. Null when the post has no card, on other card kinds, and where the source that answered sends no card; a part the source does not send is null. X only. (seen in a sample response) |
+| `post.ext.card` | object\|null | The card X shows for the post. A link card gives type (summary, summary_large_image or player), url (the destination), title, description, domain, image_url and site_username (the linked site's X account). A live broadcast card gives type broadcast, url, title, state as X reports it (for example ENDED or TIMED_OUT), broadcaster_username and image_url. Null when the post has no card, on other card kinds, and where the source that answered sends no card; a part the source does not send is null. X only. (on some endpoints only when the fallback source serves) |
 | `post.ext.card.broadcaster_username` | unknown\|null | The X handle of the account broadcasting. (seen in a sample response) |
-| `post.ext.card.description` | string\|null | The linked page's summary. (seen in a sample response) |
-| `post.ext.card.domain` | string\|null | The linked site's domain, lowercased, without `www.`. (seen in a sample response) |
-| `post.ext.card.image_url` | string\|unknown\|null | Link to the card's image. (seen in a sample response) |
-| `post.ext.card.site_username` | string\|null | The X handle of the linked site, when X names one. (seen in a sample response) |
+| `post.ext.card.image_url` | unknown\|null | Link to the card's image. (seen in a sample response) |
 | `post.ext.card.state` | unknown\|null | The broadcast's state as X sends it, such as `ENDED` or `TIMED_OUT`. (seen in a sample response) |
-| `post.ext.card.title` | string\|unknown\|null | The card's title. (seen in a sample response) |
+| `post.ext.card.title` | unknown\|null | The card's title. (seen in a sample response) |
 | `post.ext.card.type` | string\|null | The card kind: `summary`, `summary_large_image` or `player` for a link card, `broadcast` for a live broadcast. (seen in a sample response) |
 | `post.ext.card.url` | string\|null | The link the card opens, expanded from X's short link. (seen in a sample response) |
 | `post.ext.carousel_count` | number\|null | Number of slides in an Instagram carousel. Present only when media_type is carousel. (seen in a sample response) |
@@ -188,7 +185,7 @@ Every field the 127 field-mapped endpoints returning `PostList` can carry, with 
 | `post.ext.dsp_ids.apple_music` | string\|null | (seen in a sample response) |
 | `post.ext.dsp_ids.spotify` | string\|null | (seen in a sample response) |
 | `post.ext.duration` | string\|null | Video length as an ISO 8601 duration, for example PT3M33S. (seen in a sample response) |
-| `post.ext.edit_history_ids` | array\|null | The ids X keeps for each version of the post, oldest first; the post's own id alone when it was never edited. Null where the source that answered does not report it. X only. (seen in a sample response) |
+| `post.ext.edit_history_ids` | array\|null | The ids X keeps for each version of the post, oldest first; the post's own id alone when it was never edited. Null where the source that answered does not report it. X only. (on some endpoints only when the fallback source serves) |
 | `post.ext.edited_at` | string\|null | When a Reddit post was last edited, as an ISO-8601 UTC time. Null if it was never edited or the source that answered does not report it. (on some endpoints only when the fallback source serves) |
 | `post.ext.event` | object\|null | Event detail for a post that is an event. |
 | `post.ext.event.address` | unknown\|null | Street address. (with `include=details`) |
@@ -225,7 +222,7 @@ Every field the 127 field-mapped endpoints returning `PostList` can carry, with 
 | `post.ext.in_reply_to_id` | string\|null | Id of the post this row replies to. Null when it answers nothing. |
 | `post.ext.in_reply_to_username` | string\|null | Handle of the account this row replies to. |
 | `post.ext.ip_location` | string\|null | Province the note was published from. Xiaohongshu only, not a self declared location. |
-| `post.ext.is_edited` | boolean\|null | True when the post was edited: LinkedIn shows it as edited, or X keeps more than one version of it. Null where the source that answered does not report it. |
+| `post.ext.is_edited` | boolean\|null | True when the post was edited: LinkedIn shows it as edited, or X keeps more than one version of it. Null where the source that answered does not report it. (on some endpoints only when the fallback source serves) |
 | `post.ext.is_repost_quote` | boolean\|null | Whether a reshare added commentary (true) or was a plain repost (false). LinkedIn reposts only. (seen in a sample response) |
 | `post.ext.job` | object\|null | The job a job post shares. |
 | `post.ext.langs` | array\|null |  |
@@ -234,7 +231,7 @@ Every field the 127 field-mapped endpoints returning `PostList` can carry, with 
 | `post.ext.live_broadcast` | string\|null | youtube/search/advanced: `live`, `upcoming` or `none`, from the search row. (seen in a sample response) |
 | `post.ext.locked` | boolean\|null | Whether a Reddit post is locked, so nobody can comment on it. Null where the source that answered does not report it. (on some endpoints only when the fallback source serves) |
 | `post.ext.madeForKids` | boolean\|null | Whether the video is marked as made for kids. YouTube only. (seen in a sample response) |
-| `post.ext.media` | array\|null | The slides of an Instagram carousel, in order; on X, each photo or video of the post with its width and height (a video's `url` is its best mp4), null on a post with no media. (with `include=media` on some endpoints) |
+| `post.ext.media` | array\|null | The slides of an Instagram carousel, in order; on X, each photo or video of the post with its width and height (a video's `url` is its best mp4), null on a post with no media. (with `include=media` on some endpoints) (on some endpoints only when the fallback source serves) |
 | `post.ext.media_type` | string\|null | Media kind: image, video or carousel. |
 | `post.ext.mentioned_accounts` | array\|null | The accounts LinkedIn links in the post's text, in order. Our parse of `@handles` in the caption stays in `mentions`. |
 | `post.ext.mentioned_user_ids` | array\|null | Numeric ids of the accounts TikTok links in the row, in order and once each. Null when none. |
@@ -275,7 +272,7 @@ Every field the 127 field-mapped endpoints returning `PostList` can carry, with 
 | `post.ext.published_precision` | string\|null | How precise published_at is when the source gave only a relative label: minute, hour, day, week, month or year. (seen in a sample response) |
 | `post.ext.pushed_at` | string\|null | When code was last pushed to the repository, as an ISO 8601 UTC time. GitHub only. |
 | `post.ext.quote_count` | number\|null | How many times the post was quoted. X and Threads. |
-| `post.ext.quoted_post` | object\|null | Threads quote posts: the post this one quotes, as `{ id, url, author: { id, username }, text, media_urls, thumbnail_url }`. A quote post usually carries no caption or media of its own, and the text and video you see on the post's page belong to this attachment, by a different author. It is returned here rather than merged into `post.content`, so `content.*` always stays the outer post's own content and one account's media is never attributed to another. Absent on posts that are not quote posts. On LinkedIn feeds, `/v1/linkedin/search/posts` and `/v1/linkedin/search/hashtag`, the post a quote post quotes, in the same shape with the author's `display_name`, `engagement` and `published_at`; there the leaf is present on every post and null when the post quotes none. |
+| `post.ext.quoted_post` | object\|null | Threads quote posts: the post this one quotes, as `{ id, url, author: { id, username }, text, media_urls, thumbnail_url }`. A quote post usually carries no caption or media of its own, and the text and video you see on the post's page belong to this attachment, by a different author. It is returned here rather than merged into `post.content`, so `content.*` always stays the outer post's own content and one account's media is never attributed to another. Absent on posts that are not quote posts. On LinkedIn feeds, `/v1/linkedin/search/posts` and `/v1/linkedin/search/hashtag`, the post a quote post quotes, in the same shape with the author's `display_name`, `engagement` and `published_at`; there the leaf is present on every post and null when the post quotes none. (on some endpoints only when the fallback source serves) |
 | `post.ext.ran_as_ad` | boolean\|null | TikTok: true when TikTok marks the video as having run as an ad, false when the source says it did not, null when it does not say. |
 | `post.ext.reacted_at` | string\|null | When the member reacted, as an ISO 8601 UTC timestamp; published_at stays the post's own time. Profile reactions endpoint only. |
 | `post.ext.reaction` | string\|null | The member's reaction to the post as LinkedIn's code: LIKE, PRAISE, EMPATHY, APPRECIATION, INTEREST or ENTERTAINMENT. Null on a reaction to a comment, and where reaction_type holds a sentence that is not one of LinkedIn's English forms for a reaction to the post. Profile reactions endpoint only. |
@@ -291,7 +288,7 @@ Every field the 127 field-mapped endpoints returning `PostList` can carry, with 
 | `post.ext.reposted_at` | string\|null | When the feed's member or page reposted this post, as an ISO 8601 UTC timestamp. LinkedIn feeds. |
 | `post.ext.reposted_by` | object\|null | Who reposted this post into the feed you asked for. |
 | `post.ext.reshare_count` | number\|null | The boosted reshare figure Threads shows in the app. |
-| `post.ext.retweeted_post` | object | The original post behind a retweet. It is a different post by a different author. |
+| `post.ext.retweeted_post` | object\|null | The original post behind a retweet. It is a different post by a different author. (on some endpoints only when the fallback source serves) |
 | `post.ext.retweeted_post.author.display_name` | string | The author's display name. (seen in a sample response) |
 | `post.ext.retweeted_post.author.id` | string | The author's id on the platform. (seen in a sample response) |
 | `post.ext.retweeted_post.author.username` | string | The author's handle. (seen in a sample response) |
