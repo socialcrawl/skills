@@ -8,6 +8,7 @@ Every field the 19 field-mapped endpoints returning `Place` can carry, with path
 | `place.categories` | array\|null | Additional categories beyond the primary one. |
 | `place.category` | string\|null | Primary category (e.g. "Coffee shop", "Hotel") |
 | `place.description` | string\|null | Description of the place. (on some endpoints only when the fallback source serves) |
+| `place.ext.address_parts` | object\|null | On GET /v1/apple_maps/places: the address below the street line (street, neighbourhood, districts, areas of interest, county, country). (only when the fallback source serves) |
 | `place.ext.apartments` | object\|null |  |
 | `place.ext.attributes` | object\|null | The place's attributes: what it offers and what it does not, grouped by kind. (only when the fallback source serves) |
 | `place.ext.blog_reviews_count` | number\|null | Number of blog reviews. Naver only. |
@@ -38,7 +39,7 @@ Every field the 19 field-mapped endpoints returning `Place` can carry, with path
 | `place.ext.listing.views_count` | number\|null | (with `include=details`) |
 | `place.ext.meal_types` | array\|null | The meals a restaurant serves as Tripadvisor lists them, for example Lunch or Dinner. |
 | `place.ext.menu_url` | string\|null | URL of the place's menu. (only when the fallback source serves) |
-| `place.ext.neighborhoods` | array\|null | Neighbourhoods the source lists for the place, for example Nolita. (only when the fallback source serves) |
+| `place.ext.neighborhoods` | array\|null | Neighbourhoods the source lists for the place, for example Nolita. |
 | `place.ext.place_id` | string\|null | Google Maps place id (ChIJ...). place.id holds the cid. |
 | `place.ext.popular_dishes` | array\|null | The dishes the page lists as popular, each with its rating and how many reviews and photos mention it. (only when the fallback source serves) |
 | `place.ext.popular_times` | object\|null | How busy the place is, on GET /v1/google/business/popular-times: the live reading and each day's hours. |
@@ -56,7 +57,8 @@ Every field the 19 field-mapped endpoints returning `Place` can carry, with path
 | `place.ext.status_description` | string\|null | The line under status, for example the next opening time. Naver only. |
 | `place.ext.timezone` | string\|null | IANA timezone of the place, for example America/New_York. (seen in a sample response) |
 | `place.ext.visitor_reviews_count` | number\|null | Number of visitor reviews. Naver only. |
-| `place.ext.website` | string\|null | `/v1/instagram/location` only: the venue's own website (`place.url` is its Instagram page). (on some endpoints only when the fallback source serves) |
+| `place.ext.website` | string\|null | `/v1/instagram/location` only: the venue's own website (`place.url` is its Instagram page). |
+| `place.ext.weekly_hours` | object\|null | On the apple_maps endpoints: opening hours by weekday (monday to sunday), each day a list of ranges such as 07:00 - 19:00 in the place's own time zone. |
 | `place.ext.year_established` | number\|null | The year the business was established. |
 | `place.hotel.amenities` | array\|null | Amenities the hotel lists. |
 | `place.hotel.check_in_time` | string\|null | Check in time as the hotel prints it. |
@@ -70,10 +72,10 @@ Every field the 19 field-mapped endpoints returning `Place` can carry, with path
 | `place.latitude` | number\|null | Latitude in decimal degrees. |
 | `place.longitude` | number\|null | Longitude in decimal degrees. |
 | `place.name` | string\|null | Business / hotel name |
-| `place.phone` | string\|null | Phone number as the source prints it. (on some endpoints only when the fallback source serves) |
+| `place.phone` | string\|null | Phone number as the source prints it. |
 | `place.price_level` | string\|null | Price band ("inexpensive" / "$$" / null) |
 | `place.rating.max` | number\|null | Highest possible rating value, normally 5. (on some endpoints only when the fallback source serves) |
 | `place.rating.value` | number\|null | Average rating from 0 to the rating max. |
 | `place.reviews_count` | number\|null | Number of ratings |
 | `place.url` | string\|null | Website or canonical URL (on some endpoints only when the fallback source serves) |
-| `place.verified` | boolean\|null | Claimed-business flag (Google is_claimed) (on some endpoints only when the fallback source serves) |
+| `place.verified` | boolean\|null | Claimed-business flag (Google is_claimed) |

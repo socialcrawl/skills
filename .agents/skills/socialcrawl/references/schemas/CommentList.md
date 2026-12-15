@@ -70,7 +70,7 @@ Every field the 34 field-mapped endpoints returning `CommentList` can carry, wit
 | `comment.ext.views` | number\|null | View count for this comment, when the source reports it. On X a reply is a tweet and the count is public on posts from ~2022 onward. |
 | `comment.flags.deleted` | boolean | Whether the comment is tombstoned (always present, even when false) |
 | `comment.flags.liked_by_creator` | boolean\|null | `/v1/instagram/post/comments` only: true when the post's creator liked (hearted) the comment, false when not, null when the source that served the call could not tell. Absent on every other endpoint. |
-| `comment.flags.pinned` | boolean\|null | Pinned flag (null when platform does not surface) (on some endpoints only when the fallback source serves) |
+| `comment.flags.pinned` | boolean\|null | Pinned flag (null when platform does not surface) |
 | `comment.id` | string | Platform-specific comment ID (always a string) |
 | `comment.parent_id` | string\|null | Parent comment ID for nested replies, or null for top-level comments |
 | `comment.post_id` | string\|null | ID of the post this comment belongs to |

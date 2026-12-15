@@ -101,7 +101,8 @@ class Rows(unittest.TestCase):
         self.assertIn_("web.md", "crawl.started", "crawl.page", "monitor.check.completed", "monitor.page", "webhook.secret", "x-socialcrawl-signature")
 
     def test_api_534_instagram_following_page_size(self) -> None:
-        self.assertIn_("instagram.md", "about 200 in Instagram's larger view")
+        # Reworded when API-567 (08/12/2026) made each walk one row per account.
+        self.assertIn_("instagram.md", "a page of about 200 accounts")
 
 
 if __name__ == "__main__":

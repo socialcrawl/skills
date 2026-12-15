@@ -1,5 +1,44 @@
 # Changelog
 
+## 2026-12-15 (Google Maps and Yelp)
+
+- For `GET /v1/google/business/reviews`, set `depth=1` through `20` to hold 3 base credits. With no depth, the request holds 5 credits for 100 reviews. Paid labels cost extra. History jobs keep their existing rates.
+- Google Maps and Yelp review pages can return `data.review_dates` on the first unfiltered page sorted by newest. Either date can be null. Google ratings and edits can affect the dates.
+- Both platforms expose address components and more photo details where available. The guide covers split opening hours, the local Yelp review date and Google's claimed status.
+- Facebook profile checks now document the retry interval when the API cannot verify page access.
+
+Upgrade-log cursor: API-595 (open: API-027 held, API-074 held, API-536, API-537, API-539 to API-547, API-560 held, API-570). Registry fingerprint `da35d3220070e7df8569d8f02fd87c538b79d29acd9c034935e840d65d5d7605`.
+
+## 2026-12-12 (TikTok WhatsApp shares)
+
+- **Re-synced with backend UPGRADE-LOG API-582, deployed 12/12/2026 (backend `433f8e879`, production `36f701107`): 95 platforms / 837 endpoints, unchanged.** The callable registry fingerprint did not move; the response facts did.
+- **TikTok WhatsApp shares (API-582).** Every video row of `tiktok/search`, `search/top`, `search/hashtag`, `profile/videos`, `playlist/videos`, `user/liked`, `location/posts` and `effect/videos` carries `post.ext.whatsapp_share_count`, TikTok's count of shares to WhatsApp and part of `post.engagement.shares`. `tiktok/post` does not carry it. No parameter, same price. In `references/schemas/PostList.md` and both type files.
+- `scripts/sc.py` and `scripts/sclib.py` are LF again in the published tree (a Windows build had written CRLF).
+
+Upgrade-log cursor: API-582 (open: API-027 held, API-074 held, API-536, API-537, API-539 to API-547, API-560 held, API-570). Registry fingerprint `c23d2cee87d0c902084c0e24a5415e5b89343d60b9f8bb033882f2d06e44f803`.
+
+## 2026-12-11 (Threads account posts page back, Amazon reviews past 10)
+
+- **Re-synced with backend UPGRADE-LOG API-572 to API-581, deployed 08/12/2026 to 11/12/2026 (production `2a583ac43`): 95 platforms / 837 endpoints, unchanged.** Built from the deployed commit; the bundled registry fingerprint matches production again.
+- **Threads account posts page back to the first post (API-581).** `threads/user/posts` carries `pagination.next_cursor` on every page while the account has older posts; pass it back as `cursor` for the next 15, newest first, 1 credit a page, and an empty last page is free. `max_items` / `max_pages` walk several pages in one call and `since` stops at a date. `cursor` with a `limit` above 15 is a free 400. In `cohorts.md` and `cost-gate.md`, a Threads or Bluesky member now reads up to `max_pages_per_identity` pages and holds 1 x `max_pages_per_identity` in the ceiling (Bluesky has paged since 20/11/2026); only Twitch stays at one page.
+- **Amazon reviews (API-576 to API-578).** `amazon/reviews` takes `depth` (up to 100 reviews in one call; the first 10 at the usual price, each further 10 at 14 credits), `sort=recent` (newest first) and `rating` (`1` to `5`, `positive`, `critical`). `data.total` is on the default view only, and `page` or `cursor` is a free 400 that points to `depth`.
+- **Instagram unfollows (API-573).** `instagram/following` with `mark_new=true` lists confirmed unfollows in `data.mark_new.unfollowed` and counts the rest in `unconfirmed_count`; walk with `max_pages=50`, then `cursor` if it stops.
+- **Our own outage 503s and the key release (API-574, API-575)** are in `references/errors.md`, carried from the 09/12/2026 entry below.
+- **Not skill surface:** API-572 (in tree, not deployed), API-579 and API-580 (latency only), each with its reason in `tests/test_upgrade_log_sync_batch11.py`. Two older pins moved to the current wording: API-471 (Amazon reviews) and API-534 (Instagram following page size).
+
+Upgrade-log cursor: API-581 (open: API-027 held, API-074 held, API-536, API-537, API-539 to API-547, API-560 held, API-570). Registry fingerprint `c23d2cee87d0c902084c0e24a5415e5b89343d60b9f8bb033882f2d06e44f803`.
+
+## 2026-12-09 (LinkedIn places by name, X search follower counts)
+
+- **Re-synced with backend UPGRADE-LOG API-566 to API-571, deployed 07/12/2026 to 08/12/2026 (production `433e961c2`): 95 platforms / 837 endpoints, unchanged.** The bundled registry fingerprint matches production again; eight endpoints' text moved.
+- **LinkedIn places by name (API-568).** The location filters (`geocode_location` on `linkedin/search/people`, `geocode` on `linkedin/search/jobs`, `linkedin/search/companies` and `linkedin/company/employees-count`) take a country or city by name (`Brazil`, `Brasil`, `BR`, `São Paulo, Brazil`), up to 10 comma-separated, at no extra cost. `_warnings` names the place used, and numeric geocode ids still work.
+- **X search (API-566).** With `author_stats=required`, `twitter/search/tweets` looks up each author whose row arrived without a follower count. A page on which some rows still have no follower count carries one `data._warnings` line starting `author_stats_unavailable` that says on how many rows `post.ext.author_followers` is null, with or without the parameter. Read a null count as unknown, not as zero.
+- **Other generated text.** `instagram/following` with `mark_new=true` also lists the accounts the profile stopped following in `data.mark_new.unfollowed` (API-573); `reddit/subreddit` and `reddit/profile/posts` take `stop_at_id`, the newest post you already hold, and end the page just before it.
+- **Not skill surface:** API-567, 569 and 571 (a walk's repeats, a cost quote and a run's next-step line; the generated text did not change), each with its reason in `tests/test_upgrade_log_sync_batch10.py`. **Still open:** API-570 (the `prism/discover` `max_credits` text does not yet say 0 is accepted on a stored-run page).
+- **Our own outage 503s (API-574, API-575, backend `433e961c2`, ahead of the cursor).** `references/errors.md` names the two reasons a 503 carries when our own service was briefly unavailable, `idempotency_store_unavailable` (`Retry-After: 1`) and `balance_unreadable` (`Retry-After: 5`); neither is charged, and the retry keeps the same `Idempotency-Key`. A key that a failed call held is freed within a few seconds of our database answering again.
+
+Upgrade-log cursor: API-571 (open: API-027 held, API-074 held, API-536, API-537, API-539 to API-547, API-560 held, API-570). Registry fingerprint `4e4ea5086bb289b48fe387141b0f31c7a71c41e1c8ce346d605a9a0a6115416a`.
+
 ## 2026-12-07 (web search by meaning, Google result dates, date windows)
 
 - **Re-synced with backend UPGRADE-LOG API-536 to API-565, deployed 05/12/2026 to 06/12/2026 (production `72effcbce`): 95 platforms / 832 -> 837 endpoints.** The bundled registry fingerprint matches production again.

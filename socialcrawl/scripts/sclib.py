@@ -210,6 +210,27 @@ def joins_on(ep: dict | None, params: dict) -> list:
             if csv_has(params.get(lane.get("param") or "include"), lane["token"])]
 
 
+def google_review_hold(ep: dict, params: dict):
+    """Use only the known GET rule. Unknown versions retain the catalogue ceiling."""
+    cost = ep["cost"]
+    match = re.match(r"Set `depth` to 1 through (\d+) for (\d+) credits\. Otherwise, (\d+) credits per started (\d+) reviews returned\. The default depth of (\d+) holds (\d+) credits\.", cost.get("rule") or "")
+    if not match or "holds 4 extra credits" not in cost["rule"]:
+        return cost["max"]
+    limit, small, unit, block, default, base = map(int, match.groups())
+    if (not block or not unit or small != cost["min"] or not 0 < limit < default
+            or base != math.ceil(default / block) * unit
+            or math.ceil(1000 / block) * unit + 4 != cost["max"]):
+        return cost["max"]
+    raw = str(params.get("depth", default)).strip()
+    if len(raw) > 4 or not raw.isascii() or not raw.isdecimal() or not 1 <= int(raw) <= 1000:
+        return cost["max"]
+    depth = int(raw)
+    price = small if depth <= limit else math.ceil(depth / block) * unit
+    label = str(params.get("label", "")).split(",")
+    paid = any(token.strip() not in ("", "sentiment", "issue") for token in label)
+    return min(cost["max"], price + (4 if paid else 0))
+
+
 def call_ceiling(ep: dict | None, params: dict | None = None):
     """The most one call can hold, from the catalogue: cost.max without the joins this request
     does not turn on, plus the ceiling of each join it does. None when the catalogue has no
@@ -218,6 +239,8 @@ def call_ceiling(ep: dict | None, params: dict | None = None):
     hi = cost.get("max")
     if hi is None:
         return None
+    if ep.get("id") == "google/business/reviews" and ep.get("method") == "GET":
+        return google_review_hold(ep, params or {})
     lanes = (ep or {}).get("hydration") or []
     if not lanes:
         return hi

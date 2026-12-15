@@ -446,7 +446,7 @@ curl -G "https://www.socialcrawl.dev/v1/linkedin/company/by-domain" \
 
 ## GET /v1/linkedin/company/employees-count - 5 credits (advanced)
 
-Returns how many LinkedIn members list the company as employer, optionally broken down by location ids from `/v1/linkedin/search/location`. The headline headcount is also on `/v1/linkedin/company` as `author.ext.employee_count`.
+Returns how many LinkedIn members list the company as employer, optionally for one place: send `geocode` as a country or city name (`Germany`) or ids from `/v1/linkedin/search/location`. The headline headcount is also on `/v1/linkedin/company` as `author.ext.employee_count`.
 
 **Use when** you want it for a headcount by city or country; company.ext.employee_count is the headline total.
 **Cost** cache 1800 s
@@ -455,7 +455,7 @@ Returns how many LinkedIn members list the company as employer, optionally broke
 **Query params**
 
 - `company_id` (required) - LinkedIn numeric company ID (from /v1/linkedin/company). · e.g. `1441`
-- `geocode` (optional, string) - Comma-separated location ids from /v1/linkedin/search/location.
+- `geocode` (optional, string) - Filter by location: a country name or ISO code (`Brazil`, `BR`), a city or region as LinkedIn names it (`São Paulo, Brazil`), or a geocode id from /v1/linkedin/search/location (`geocode`). Comma-separated for several, up to 10. A name is read as its geocode before the call, and `_warnings` names the place used.
 
 **Response** `Analytics` object at `data`, `{ byGroup, total }` (inferred from a sample): `byGroup.Current Function[]` {Engineering number, Information Technology number}; `byGroup.Field of Study[]` {Computer Science number, Computational Science number}; `byGroup.Locations[]` {United States number, California, United States number}; `byGroup.School[]` {University of California, Berkeley number, Stanford University number}; `byGroup.Service categories[]` {Consulting number, Marketing number}; `byGroup.Skill Explicit[]` {Python (Programming Language) number, Java number}; {total number}.
 
@@ -2115,7 +2115,7 @@ curl -G "https://www.socialcrawl.dev/v1/linkedin/profile/with-posts" \
 
 ## GET /v1/linkedin/search/companies - 10 credits (premium)
 
-Returns company pages matching a keyword, as a canonical AuthorList: `username`, `display_name`, `bio` (tagline), `url`, `avatar_url`, and `author.ext.company_id` (the numeric id the other `/company/*` endpoints take). Optional filters: `company_size` (LinkedIn headcount buckets), `has_jobs`, `industry_ids` (comma-separated ids from `/v1/linkedin/search/industry`), `geocode` (ids from `/v1/linkedin/search/location`). Page with `page`. When the main source is unavailable, the first page is answered by a second source with the same fields; a later page or `has_jobs=true` has no second source and returns an error to retry. A search with no matches is free, and that empty answer is cached for 6 hours; send `Cache-Control: no-cache` to search again sooner.
+Returns company pages matching a keyword, as a canonical AuthorList: `username`, `display_name`, `bio` (tagline), `url`, `avatar_url`, and `author.ext.company_id` (the numeric id the other `/company/*` endpoints take). Optional filters: `company_size` (LinkedIn headcount buckets), `has_jobs`, `industry_ids` (comma-separated ids from `/v1/linkedin/search/industry`), `geocode` (a country or city by name, such as `Germany`, or ids from `/v1/linkedin/search/location`). Page with `page`. When the main source is unavailable, the first page is answered by a second source with the same fields; a later page or `has_jobs=true` has no second source and returns an error to retry. A search with no matches is free, and that empty answer is cached for 6 hours; send `Cache-Control: no-cache` to search again sooner.
 
 **Use when** you want to find companies by name and optional size, industry, location, or open-jobs filters, then pass a result to company.
 **Cost** cache 120 s · multi-source (billed once)
@@ -2128,7 +2128,7 @@ Returns company pages matching a keyword, as a canonical AuthorList: `username`,
 - `company_size` (optional, enum: 1-10 | 11-50 | 51-200 | 201-500 | 501-1000 | 1001-5000 | 5001-10000 | 10001+) - Headcount bucket. One of `1-10`, `11-50`, `51-200`, `201-500`, `501-1000`, `1001-5000`, `5001-10000`, `10001+`.
 - `has_jobs` (optional, boolean) - When true, return only companies that currently have open jobs.
 - `industry_ids` (optional, string) - Comma-separated industry ids from /v1/linkedin/search/industry.
-- `geocode` (optional, string) - Comma-separated location ids from /v1/linkedin/search/location.
+- `geocode` (optional, string) - Filter by location: a country name or ISO code (`Brazil`, `BR`), a city or region as LinkedIn names it (`São Paulo, Brazil`), or a geocode id from /v1/linkedin/search/location (`geocode`). Comma-separated for several, up to 10. A name is read as its geocode before the call, and `_warnings` names the place used.
 - **Shared controls** `max_pages` (1-50) → [walks](api-overview.md#search-filters-and-multi-page-walks); `max_items` (1-5000) · `max_credits` (1-100000) → [one-call walks](api-overview.md#get-more-in-one-call-max_items-max_credits-max_pages)
 
 **Response** `AuthorList` rows at `data.items[]`, each `{ author }` ([full schema](schemas/AuthorList.md))
@@ -2229,7 +2229,7 @@ Search LinkedIn jobs, normalised to the SocialCrawl schema.
 - `easy_apply` (optional, boolean) - When true, return only jobs that support LinkedIn Easy Apply.
 - `sort_by` (optional, enum: recent | relevant) - Result ordering.
 - `company` (optional, string) - Filter by company, using a numeric company id from /v1/linkedin/company (`author.id`). · e.g. `1035`
-- `geocode` (optional, string) - Filter by location, using a geocode id from /v1/linkedin/search/location. · e.g. `103644278`
+- `geocode` (optional, string) - Filter by location: a country name or ISO code (`Brazil`, `BR`), a city or region as LinkedIn names it (`São Paulo, Brazil`), or a geocode id from /v1/linkedin/search/location (`geocode`). Comma-separated for several, up to 10. A name is read as its geocode before the call, and `_warnings` names the place used. · e.g. `United States`
 - `industry_ids` (optional, string) - Comma-separated industry ids from /v1/linkedin/search/industry. · e.g. `4`
 - **Shared controls** `max_pages` (1-50) → [walks](api-overview.md#search-filters-and-multi-page-walks); `max_items` (1-5000) · `max_credits` (1-100000) → [one-call walks](api-overview.md#get-more-in-one-call-max_items-max_credits-max_pages)
 
@@ -2278,7 +2278,7 @@ curl -G "https://www.socialcrawl.dev/v1/linkedin/search/location" \
 
 ## GET /v1/linkedin/search/people - 10-50 credits (request-shaped)
 
-Searches LinkedIn members by name and B2B filters (title, current/past company, school, industry, location, language). Returns a paginated list of matching profiles with handle, headline, location, follower count, and the member URN for follow-up enrichment calls. Each page is 10 members. On a plain call `author.followers` is LinkedIn's rounded display bucket, and only on the rows that show one (flagged `author.ext.followers_approximate: true`), and `author.following` is null on every row. Send `include=profile` and every row is joined, in the same call, to the member's profile lookup (`/v1/linkedin/profile`): `author.followers` becomes the exact follower count and `author.ext.followers_approximate` reads false on every row the lookup filled, whether the row arrived with LinkedIn's rounded bucket or with no count at all, `author.following` is filled with the member's connection count (on LinkedIn a member's `following` is the number of connections), and the location, the joined date (`author.joined_at`), and the country, website, cover image and profile flags on `author.ext` land where the row lacks them. Cost: 10 credits for the list; include=profile holds 4 credits per row and keeps only the rows filled from a fresh lookup, so a call costs at most 50; rows already in cache are free and unfilled rows are refunded. Pass `limit` (1 to 10) to join only the top rows: `limit=3&include=profile` costs at most 22. Time: the lookups run in parallel, about 1 second for 10 rows, up to 3 on a slow second, and never more than 8 seconds. The response carries a `hydration` block itemising rows, lookups, cache hits, credits and milliseconds.
+Searches LinkedIn members by keyword (matched across the profile, headline included) or name, and by B2B filters (title, current/past company, school, industry, location, language). Filter by place by name: `geocode_location=Brazil` (or `BR`, `São Paulo, Brazil`, or several comma-separated). Returns a paginated list of matching profiles with handle, headline, location, follower count, and the member URN for follow-up enrichment calls. Each page is 10 members. One search reaches at most 100 pages (1,000 members), LinkedIn's own ceiling; page 101 returns `empty_reason: end_of_list` at no charge, so a larger list is split into narrower searches by location, title or company. On a plain call `author.followers` is LinkedIn's rounded display bucket, and only on the rows that show one (flagged `author.ext.followers_approximate: true`), and `author.following` is null on every row. Send `include=profile` and every row is joined, in the same call, to the member's profile lookup (`/v1/linkedin/profile`): `author.followers` becomes the exact follower count and `author.ext.followers_approximate` reads false on every row the lookup filled, whether the row arrived with LinkedIn's rounded bucket or with no count at all, `author.following` is filled with the member's connection count (on LinkedIn a member's `following` is the number of connections), and the location, the joined date (`author.joined_at`), and the country, website, cover image and profile flags on `author.ext` land where the row lacks them. Cost: 10 credits for the list; include=profile holds 4 credits per row and keeps only the rows filled from a fresh lookup, so a call costs at most 50; rows already in cache are free and unfilled rows are refunded. Pass `limit` (1 to 10) to join only the top rows: `limit=3&include=profile` costs at most 22. Time: the lookups run in parallel, about 1 second for 10 rows, up to 3 on a slow second, and never more than 8 seconds. The response carries a `hydration` block itemising rows, lookups, cache hits, credits and milliseconds.
 
 **Use when** you want to build a prospect list by job title, company, school, or location; use company/people to list one employer's staff.
 **Cost** price moves with `include` · cache 120 s · multi-source (billed once)
@@ -2287,7 +2287,7 @@ Searches LinkedIn members by name and B2B filters (title, current/past company, 
 
 **Query params**
 
-- `query` (required) - Name or display-name keyword to search for (e.g. 'Bill Gates'). · e.g. `Bill Gates`
+- `query` (required) - Keyword to search for. LinkedIn matches it across the member's profile, headline included (e.g. 'stealth', 'climate tech'), or as a name (e.g. 'Bill Gates'). · e.g. `Bill Gates`
 - `page` (optional, integer, min 1) - Page number for pagination (default 1).
 - `first_name` (optional, string) - Filter by first name.
 - `last_name` (optional, string) - Filter by last name.
@@ -2296,7 +2296,7 @@ Searches LinkedIn members by name and B2B filters (title, current/past company, 
 - `past_company` (optional, string) - Filter by a previously-worked company, using a numeric company id from /v1/linkedin/company (`author.id`). · e.g. `1035`
 - `school` (optional, string) - Filter by school, using a school id from /v1/linkedin/search/schools (`id`). · e.g. `1792`
 - `industry` (optional, string) - Filter by industry, using an industry id from /v1/linkedin/search/industry (`industry_id`). · e.g. `4`
-- `geocode_location` (optional, string) - Filter by location, using a geocode id from /v1/linkedin/search/location (`geocode`). · e.g. `103644278`
+- `geocode_location` (optional, string) - Filter by location: a country name or ISO code (`Brazil`, `BR`), a city or region as LinkedIn names it (`São Paulo, Brazil`), or a geocode id from /v1/linkedin/search/location (`geocode`). Comma-separated for several, up to 10. A name is read as its geocode before the call, and `_warnings` names the place used. · e.g. `Brazil`
 - `profile_language` (optional, string) - Filter by profile language (ISO 2-letter code, e.g. 'en').
 - `service_category` (optional, string) - Filter by service category, using a numeric service-category id. No endpoint resolves these, so pass one you already hold. · e.g. `1`
 - `follower_of` (optional, string) - Return people who follow a specific member, using the member's URN from /v1/linkedin/profile (`author.ext.urn`). This one is a URN and not a numeric id. · e.g. `ACoAAA8BYqEBCGLg_vT_ca6mMEqkpp9nVffJ3hc`

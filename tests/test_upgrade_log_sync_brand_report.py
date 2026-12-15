@@ -256,8 +256,10 @@ class PlatformLanes(NoteCase):
     def test_api_471_amazon_review_total(self) -> None:
         self.assertSection(
             "GET", "amazon/reviews",
-            "`data.total` is the product's full review count", "Amazon shows 10 reviews per product without sign-in",
-            "there is no page 2",
+            # API-576 (09/12/2026) reworded these: the default view is "the 10 Amazon shows without
+            # sign-in", and `depth` replaced paging ("There is no page 2: depth replaces paging").
+            "`data.total` is the product's full review count", "the 10 Amazon shows without sign-in",
+            "There is no page 2",
         )
 
     def test_api_472_explore_several_places(self) -> None:

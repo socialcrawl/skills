@@ -279,8 +279,8 @@ Each queried member is read through its platform's **endpoints**: existing regis
 
 | Platform | Registry endpoints | Credits per page | Pages per endpoint |
 |----------|---------------------------|------------------|----------------|
-| bluesky | `bluesky/user/posts` | 1 | always 1 (no cursor) |
-| threads | `threads/user/posts` | 1 | always 1 (no cursor) |
+| bluesky | `bluesky/user/posts` | 1 | up to `max_pages_per_identity` |
+| threads | `threads/user/posts` | 1 | up to `max_pages_per_identity` |
 | twitch | `twitch/user/videos` | 1 | always 1 (no cursor) |
 | linkedin | `linkedin/profile/posts` (identity sent as `url`) | **5** | always 1 (no cursor) |
 | twitter | `twitter/user/tweets` | 1 | up to `max_pages_per_identity` |
@@ -328,9 +328,9 @@ Per queried member, that works out to:
 
 | Platform | Credits per member in the ceiling |
 |----------|-----------------------------------|
-| bluesky, threads, twitch | **1**, fixed |
+| twitch | **1**, fixed |
 | linkedin | **5**, fixed. A bigger page budget neither deepens nor raises it. |
-| twitter, tiktok, kwai, truth-social | **1 x `max_pages_per_identity`** |
+| twitter, tiktok, kwai, truth-social, bluesky, threads | **1 x `max_pages_per_identity`** |
 | instagram, youtube | **2 x `max_pages_per_identity`** |
 
 - Only members on the queried `platforms` count. `max_items_per_identity` does not enter the ceiling.
@@ -354,7 +354,7 @@ Per queried member, that works out to:
 | 400 instagram + 300 tiktok + 200 twitter + 100 linkedin | 3 | 400x2x3 + 300x1x3 + 200x1x3 + 100x5 = 2,400 + 900 + 600 + 500 = **4,400** |
 | same panel, `platforms: ["tiktok","twitter"]` | 3 | 900 + 600 = **1,500** |
 | same panel | 1 | 800 + 300 + 200 + 500 = **1,800** |
-| 10,000 bluesky / threads / twitch | any | **10,000** |
+| 10,000 twitch | any | **10,000** |
 | 10,000 youtube | 20 | **400,000** (the maximum) |
 
 If the first query (4,400 held) ends having used 1,730 credits of successful pages, it charges 1,730 and refunds 2,670. On a verified 1,000-identity production run, 1,000 credits were held: 20 were charged and 980 refunded, because 980 dead handles came back `not_found` at zero cost. Quote the ceiling to the user before submitting. Afterwards, report `reserved_credits` and, once terminal, `actual_credits` / `refunded_credits`.

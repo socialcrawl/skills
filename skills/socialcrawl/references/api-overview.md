@@ -219,6 +219,14 @@ List endpoints return `{ items: [...], next_cursor?, total? }` regardless of the
 
 Research/analytics endpoints (Tavily, Perplexity, Polymarket, Content Analysis aggregates, twitter ai-search) are passthrough. They keep their upstream's native top-level keys.
 
+## Google Maps and Yelp
+
+Use `business/info` for a place and `business/reviews` for reviews. Both platforms return `place.ext.address_parts` when available. On Google Maps, read every interval in `place.ext.hours` for a split shift. Check `place.ext.people_also_search[].rating` for a related place's rating and review count. Yelp uses `place.ext.weekly_hours` for its opening periods.
+
+For a small Google Maps review page, set `depth=20` to hold 3 base credits. Omitting `depth` requests 100 and holds 5. Paid labels cost extra. Ratings without text count towards the limit. Look under `review.ext.google` for `author_photos_count`, `author_contribution_count` and `photos[].uploaded_at`. Yelp exposes `review.ext.yelp.published_at_local` and `photos[].thumbnail_url` where available.
+
+On the first unfiltered page sorted by newest, read `data.review_dates`. Either timestamp can be null. A Google edit can affect `last_review_at`. Leave an unknown `first_review_at` blank even when you have a full page of reviews.
+
 ## Computed Fields
 
 When a field map applies (the Author/Post endpoints, which is most of the social surface), four derived signals are added under `data.computed`:

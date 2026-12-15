@@ -37,7 +37,7 @@ Every field the 28 field-mapped endpoints returning `ReviewList` can carry, with
 | `review.ext.google` | object\|null | Google detail on a Google Maps review. |
 | `review.ext.naver` | object\|null | What a Naver visitor review carries beyond the shared fields. |
 | `review.ext.place` | object\|null | The place a review is about, on GET /v1/google/business/contributor-reviews (one reviewer's reviews across many places). |
-| `review.ext.published_relative` | string\|null | (only when the fallback source serves) |
+| `review.ext.published_relative` | string\|null | (on some endpoints only when the fallback source serves) |
 | `review.ext.room_type` | string\|null |  |
 | `review.ext.stay_check_in` | string\|null |  |
 | `review.ext.stay_check_out` | string\|null |  |

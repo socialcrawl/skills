@@ -226,7 +226,7 @@ One line per endpoint for grep, not for reading: `grep -i transcript references/
 - GET amazon/deals: current title deal price savings asin offer sale now look product
 - GET amazon/product: asin title brand description price rating image gallery specifications variant asins detail search reviews ratings
 - GET amazon/product-search: products keyword title price rating image asin marketplace pick find asins detail
-- GET amazon/reviews: product customer shown around asin text star rating reviewer verified purchase flag photos shoppers ratings
+- GET amazon/reviews: product customer asin default depth text star rating reviewer verified purchase flag photos shoppers ratings
 - GET amazon/search/suggestions: box shows partial query link storefront pick keyword expansion product see shoppers type word
 - GET amazon/seller: profile name store url rating ratings count sellers offer rows offers asin
 - GET amazon/sellers: offers product seller offering asin name price rating condition new refurbished including buy box
@@ -486,9 +486,9 @@ One line per endpoint for grep, not for reading: `grep -i transcript references/
 - GET instagram/profile/country: account declares user panel month joined looked numeric check creators search based credit passing
 - GET instagram/profile/full: recent posts computed analytics plus latest metrics engagement rate views followers posting cadence top stats audience
 - GET instagram/profile/posts: user public newest caption comment counts media url type timestamp share cursor through whole
-- GET instagram/profile/posts/full: views likes comments post share counts available user recent count second source exposes plus
+- GET instagram/profile/posts/full: views likes comments post share save counts available user recent count second source exposes
 - GET instagram/profile/reels: user view comment counts thumbnail share included collab author ext coauthors whole post feed
-- GET instagram/profile/reels/full: views likes comments reel share counts available user count second source exposes plus coverage
+- GET instagram/profile/reels/full: views likes comments reel share save counts available user count second source exposes plus
 - GET instagram/profile/reposts: posts account reposted tab originally published caption media engagement counts see creators brands amplifies stats metrics
 - GET instagram/reels/trending: public shortcode url caption media urls engagement counts shown account sample global trends takes batch stats metrics
 - GET instagram/search: accounts hashtags places mixed matches query payload box shows profiles hashtag location split types
