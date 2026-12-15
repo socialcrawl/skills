@@ -2,10 +2,17 @@
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".agents" / "skills" / "socialcrawl" / "scripts"))
-import estimate
-import sclib
+SCRIPTS = Path(__file__).resolve().parents[1] / ".agents" / "skills" / "socialcrawl" / "scripts"
+
+# These modules live inside the published tree. Keep its bytes and file list
+# unchanged when unittest imports this module during discovery.
+with patch.object(sys, "dont_write_bytecode", True), patch.object(
+    sys, "path", [str(SCRIPTS), *sys.path]
+):
+    import estimate
+    import sclib
 
 
 class GooglePriceTests(unittest.TestCase):
@@ -18,7 +25,6 @@ class GooglePriceTests(unittest.TestCase):
             call = {"id": "google/business/reviews", "params": {"cid": "3545819340560108778", **params}}
             with self.subTest(params=params):
                 self.assertEqual(estimate.quote_call(cat, call)["hold"], hold)
-
 
     def test_unknown_rule_remains_conservative(self):
         ep = {"id": "google/business/reviews", "method": "GET", "cost": {"min": 3, "max": 54, "rule": "changed"}}
