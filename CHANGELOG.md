@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15 (Google Maps review checks)
+
+On `GET /v1/google/business/reviews`, a verified empty page is free. A free 503 includes `Retry-After` when the check is unavailable. Keep the place ID and retry after that interval. A confirmed missing place still returns 404.
+
+Upgrade-log cursor: API-596 (open: API-027 held, API-074 held, API-536, API-537, API-539 to API-547, API-560 held, API-570). Registry fingerprint `da35d3220070e7df8569d8f02fd87c538b79d29acd9c034935e840d65d5d7605`.
+
 ## 2026-12-15 (Google Maps and Yelp)
 
 - For `GET /v1/google/business/reviews`, set `depth=1` through `20` to hold 3 base credits. With no depth, the request holds 5 credits for 100 reviews. Paid labels cost extra. History jobs keep their existing rates.

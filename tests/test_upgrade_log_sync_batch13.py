@@ -1,11 +1,11 @@
-"""Contract facts for API-583 through API-595, including the review discount."""
+"""Contract facts for API-583 through API-596, including the review discount."""
 
 import re
 import unittest
 
 from test_upgrade_log_sync import ref
 
-FIRST, LAST = 583, 595
+FIRST, LAST = 583, 596
 NOT_SKILL_SURFACE = {"API-585": "Capacity routing only. No customer-visible change."}
 OPEN = {}
 
@@ -30,6 +30,10 @@ class ReleasedFacts(unittest.TestCase):
     def test_api_584_facebook_access_check(self):
         for item in ["facebook/profile/posts", "verification_unavailable", "Retry-After: 900"]:
             self.assertIn(item, ref("errors.md"))
+
+    def test_api_596_google_verifier_outage(self):
+        self.assertIn("a free 503", ref("google.md"))
+        self.assertIn("Retry-After", ref("google.md"))
 
     def test_api_586_587_verified_empty_and_missing(self):
         self.assertIn("zero_unverified", ref("prism.md"))
